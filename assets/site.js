@@ -1,7 +1,24 @@
+/** 纯解析首页片段；未知键、旧中文键、非法类型均回默认首页，不接触DOM。 */
+function parseBlogHash(hash = '') {
+  let params = new URLSearchParams(hash.replace(/^#/, ''));
+  const known = new Set(['type', 'party', 'archive', 'page', 'q']);
+  if ([...params.keys()].some(key => !known.has(key)) || (params.has('type') && !['record', 'report'].includes(params.get('type')))) params = new URLSearchParams();
+  const page = Number(params.get('page') || 1);
+  return { type: params.get('type') || '', party: params.get('party') || '', archived: params.has('archive'), query: params.get('q') || '',
+    page: Number.isSafeInteger(page) && page > 0 ? page : 1, params: params.toString() };
+}
+
+/** 纯筛选判定；只读机器类型、网址段及标题摘要，显示身份不进入地址片段。 */
+function matchesBlogArticle(article, state) {
+  const term = state.query.trim().toLowerCase();
+  return (!state.type || article.type === state.type) && (!state.party || article.party === state.party)
+    && (!term || (article.title + '\n' + article.summary).toLowerCase().includes(term));
+}
+
 /* 共用站点脚本：头部同步设配色，其余等DOM就绪；只操作当前页面和配色记录，不发网络请求。
  * 片段采用URLSearchParams语法，单一筛选链接不携带旧页码；浏览器历史由hash原生维护。
  */
-(() => {
+if (typeof document !== 'undefined') (() => {
   'use strict';
   // root、key、media：根元素、配色记录键和系统明暗；preference：当前页手动选择，存储故障时仍保留。
   const root = document.documentElement, key = '冒险者集会所配色', media = matchMedia('(prefers-color-scheme: dark)');
@@ -59,17 +76,12 @@
       parent.appendChild(node);
     };
     const view = () => {
-      // params、known：当前片段与允许键；非法键或非法分类回默认首页。
-      let params = new URLSearchParams(location.hash.slice(1));
-      const known = new Set(['分类', '期团', '页', '搜', '归档']);
-      if ([...params.keys()].some(name => !known.has(name)) || (params.has('分类') && !['战役记录', '进度报告'].includes(params.get('分类')))) params = new URLSearchParams();
-      const archived = params.has('归档'), category = params.get('分类') || '', party = params.get('期团') || '', query = params.get('搜') || '';
-      const term = query.trim().toLowerCase();
-      const filtered = cards.filter(card => (!category || card.getAttribute('data-分类') === category)
-        && (!party || card.getAttribute('data-战役') + ' ' + card.getAttribute('data-期团') === party)
-        && (!term || (card.querySelector('h2').textContent + '\n' + card.querySelector('.摘').textContent).toLowerCase().includes(term)));
+      const state = parseBlogHash(location.hash), params = new URLSearchParams(state.params);
+      const { archived, type: category, party, query } = state, term = query.trim().toLowerCase();
+      const filtered = cards.filter(card => matchesBlogArticle({ type: card.getAttribute('data-type'), party: card.getAttribute('data-party'),
+        title: card.querySelector('h2').textContent, summary: card.querySelector('.摘').textContent }, state));
       const pages = Math.ceil(filtered.length / size);
-      let page = Number(params.get('页') || 1);
+      let page = state.page;
       if (!Number.isInteger(page) || page < 1 || page > pages) page = 1;
       // visible：当前页文章集合；HTML中原头条仅在默认首页第1页出现。
       const visible = new Set(filtered.slice((page - 1) * size, page * size));
@@ -83,15 +95,15 @@
       empty.hidden = archived || filtered.length > 0;
       pager.hidden = archived || pages <= 1;
       description.hidden = false;
-      description.textContent = archived ? '全部文章，按战役和期团归档' : (category || party || (term ? '搜索：' + query : '全部文章')) + ' · ' + filtered.length + ' 篇';
+      description.textContent = archived ? '全部文章，按战役和期团归档' : ((category === 'record' ? '战役记录' : category === 'report' ? '进度报告' : '') || (party ? (() => { const card = cards.find(item => item.getAttribute('data-party') === party); return card ? card.getAttribute('data-campaign') + ' ' + card.getAttribute('data-party-name') : party; })() : '') || (term ? '搜索：' + query : '全部文章')) + ' · ' + filtered.length + ' 篇';
       search.value = query;
       // current：顶栏视图高亮，归档优先。
       document.querySelectorAll('.顶栏 nav a').forEach((link, index) => {
-        const current = archived ? index === 3 : category ? index === (category === '战役记录' ? 1 : 2) : index === 0;
+        const current = archived ? index === 3 : category ? index === (category === 'record' ? 1 : 2) : index === 0;
         if (current) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
       });
       // href：保留筛选与搜索，只改变页码；页数不写入任何文件。
-      const href = number => { const next = new URLSearchParams(params); next.delete('归档'); next.set('页', number); return '#' + next.toString(); };
+      const href = number => { const next = new URLSearchParams(params); next.delete('archive'); next.set('page', number); return '#' + next.toString(); };
       const previous = document.getElementById('上一页'), numbers = document.getElementById('页码'), next = document.getElementById('下一页');
       [previous, numbers, next].forEach(node => node.replaceChildren());
       if (page > 1) append(previous, '页码链接', '← 上一页', href(page - 1));
@@ -103,7 +115,7 @@
       }
       if (page < pages) append(next, '页码链接', '下一页 →', href(page + 1));
     };
-    form.addEventListener('submit', event => { event.preventDefault(); location.hash = search.value.trim() ? '搜=' + encodeURIComponent(search.value.trim()) : ''; });
+    form.addEventListener('submit', event => { event.preventDefault(); location.hash = search.value.trim() ? 'q=' + encodeURIComponent(search.value.trim()) : ''; });
     addEventListener('hashchange', view);
     view();
   });
