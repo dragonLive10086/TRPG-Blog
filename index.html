@@ -1,358 +1,147 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DND5E 招募：风骸岛之龙</title>
-    <style>
-        /* --- 全局字体引入 --- */
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Cinzel:wght@400;700&display=swap');
-
-        :root {
-            --bg-color: #0f172a; /* 深海蓝 */
-            --text-color: #cbd5e1; /* 灰白 */
-            --accent-gold: #f59e0b; /* 龙息金 */
-            --accent-red: #ef4444; /* 警告红 */
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --border-color: #475569;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Noto Serif SC', serif;
-            background-color: var(--bg-color);
-            background-image: linear-gradient(to bottom, #0f172a, #020617);
-            color: var(--text-color);
-            line-height: 1.8;
-            overflow-x: hidden;
-        }
-
-        /* --- 装饰性背景 (模拟海浪/风暴) --- */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://images.unsplash.com/photo-1500293392418-c0cb4906eb43?q=80&w=2000&auto=format&fit=crop') no-repeat center center/cover;
-            opacity: 0.15;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-
-        /* --- 标题区 --- */
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding: 4rem 0;
-            border-bottom: 2px solid var(--accent-gold);
-            position: relative;
-        }
-
-        header h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 3.5rem;
-            color: var(--accent-gold);
-            text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
-            margin-bottom: 0.5rem;
-        }
-
-        header .subtitle {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* --- 通用卡片样式 --- */
-        section {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            backdrop-filter: blur(5px);
-            transition: transform 0.2s;
-        }
-
-        h2 {
-            font-family: 'Cinzel', serif;
-            color: #e2e8f0;
-            font-size: 1.8rem;
-            border-left: 4px solid var(--accent-gold);
-            padding-left: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* --- 剧情简介 --- */
-        .lore p {
-            margin-bottom: 1.2rem;
-            text-indent: 2em;
-            text-align: justify;
-        }
-        
-        .lore blockquote {
-            border-left: 3px solid var(--accent-gold);
-            padding-left: 1rem;
-            margin: 1.5rem 0;
-            font-style: italic;
-            color: #94a3b8;
-        }
-
-        /* --- 基本信息网格 --- */
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .info-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1rem;
-            border-radius: 4px;
-            border: 1px solid #334155;
-        }
-
-        .info-item strong {
-            display: block;
-            color: var(--accent-gold);
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-        }
-
-        /* --- 列表样式 --- */
-        ul {
-            list-style-position: inside;
-            margin-left: 0.5rem;
-        }
-        
-        ul li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* --- 警告区域 --- */
-        .warning-section {
-            border: 1px solid var(--accent-red);
-            background: rgba(239, 68, 68, 0.05);
-        }
-        
-        .warning-section h2 {
-            border-left-color: var(--accent-red);
-            color: var(--accent-red);
-        }
-
-        .columns {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-        
-        .column {
-            flex: 1;
-            min-width: 280px;
-        }
-
-        /* --- 页脚联系方式 --- */
-        footer {
-            text-align: center;
-            padding: 3rem 0;
-            margin-top: 2rem;
-        }
-
-        .contact-btn {
-            background: var(--accent-gold);
-            color: #0f172a;
-            padding: 1rem 2rem;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .contact-btn:hover {
-            transform: scale(1.05);
-            background: #fbbf24;
-            box-shadow: 0 0 25px rgba(245, 158, 11, 0.6);
-        }
-
-        /* --- 响应式调整 --- */
-        @media (max-width: 600px) {
-            header h1 { font-size: 2.5rem; }
-            .container { padding: 1rem; }
-            section { padding: 1.5rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战役记录</title>
+<meta name="description" content="各期团的战役记录：跑过的人物、线索和故事线，按回次回看。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--页:#E8EAEC;--面:#F6F7F8;--字:#191C20;--次:#596069;--线:#C8CDD2;--黑:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--宋:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
+html{scroll-behavior:smooth}
+body{background:var(--页);color:var(--字);font:400 15px/1.7 var(--黑)}
+a{color:inherit}
+.隐{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.页框{max-width:1120px;margin:0 auto;padding:0 28px}
+.刊头{padding:64px 0 28px;border-bottom:2px solid var(--字)}
+.刊头 h1{font:700 48px/1.15 var(--宋);letter-spacing:4px}
+.刊头 p{margin-top:12px;max-width:34em;color:var(--次);font-size:16px}
+.刊头 .总{margin-top:18px;display:flex;gap:20px;color:var(--次);font-size:13px}
+.身{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:56px;padding:40px 0 80px}
+.流{display:flex;flex-direction:column;gap:40px}
+.t1{--头底:#17130F;--头字:#F4ECDA;--头距:0px;--衬:"Noto Serif SC","Source Han Serif SC","SimSun",serif;--纸:#FBF6E9;--墨:#1C1814;--灰:#6B6157;--金:#B8892B;--圆:3px;--底色:#D8B988;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22candle%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20153.64)%20scale(395.979797%20255.067558)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D8B988%22%2F%3E%3Cstop%20offset%3D%220.06%22%20stop-color%3D%22%23D8B988%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236A4E31%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23candle)%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(4%204)%20scale(.42)%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2746%27%20fill%3D%27%23B8892B%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27none%27%20stroke%3D%27%236D4D17%27%20stroke-width%3D%274%27%2F%3E%3Cpath%20d%3D%27M36%2026v48m0-44%2029%2014-29%2010m12-6%2019%2025%27%20fill%3D%27none%27%20stroke%3D%27%236D4D17%27%20stroke-width%3D%276%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.t2{--头底:#08090E;--头字:#F0ECFA;--头距:0px;--衬:"KaiTi","STKaiti","Kaiti SC",serif;--纸:#D8D4CB;--墨:#17181B;--灰:#55534F;--金:#D07A3A;--圆:0px;--底色:#12151A;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%20%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(291.2%20143.62)%20scale(411.81899%20269.238)%22%3E%3Cstop%20offset%3D%220.12%22%20stop-color%3D%22%2312151A%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%23202936%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23566779%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22lower%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%234B5765%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fog0%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(0%20135.2)%20scale(168%2062.48)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220.4196078431372549%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog1%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(532%20192)%20scale(212.8%2042.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.403921568627451%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog2%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(44.8%20234.6)%20scale(246.4%2022.72)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%220.98%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog3%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(145.6%20299.92)%20scale(324.8%2025.56)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog4%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(560%20334)%20scale(168%20113.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220.23921568627450981%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23night)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23lower)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog4)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog3)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog2)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog1)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog0)%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(-2%202)%20scale(.5)%27%3E%3Cpath%20d%3D%27M67%204C36%208%2020%2033%2029%2059S62%2094%2084%2080C57%2085%2039%2065%2041%2045C42%2026%2050%2013%2067%204Z%27%20fill%3D%27%23B8CDD7%27%2F%3E%3Cpath%20d%3D%27M65%208C49%2020%2043%2029%2043%2043%27%20fill%3D%27none%27%20stroke%3D%27%23D6E1E4%27%20stroke-width%3D%273%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.t3{--头底:#101D30;--头字:#FCF8F6;--头距:0.4px;--衬:"Noto Serif SC","Source Han Serif SC","SimSun",serif;--纸:#ECEAE4;--墨:#12141A;--灰:#5B5961;--金:#C23A2B;--圆:0px;--底色:#0E1420;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22133.6%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20133.6)%20scale(395.9797974644666%20283.4083978995683)%20translate(-280%20-133.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E1420%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22edges%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.017857142857142856%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.9571428571428572%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v1%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2210.135225065445582%22%20y1%3D%22-15.026089089121513%22%20x2%3D%22549.8647749345544%22%20y2%3D%22349.0260890891215%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.2975%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.14901960784313725%22%2F%3E%3Cstop%20offset%3D%220.3025%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v2%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%226.7758242562308055%22%20y1%3D%22344.43385437313486%22%20x2%3D%22553.2241757437691%22%20y2%3D%22-10.433854373134835%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.6575000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.1411764705882353%22%2F%3E%3Cstop%20offset%3D%220.6625%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v3%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22-2.828823757332202%22%20y1%3D%22162.06320451774437%22%20x2%3D%22562.8288237573322%22%20y2%3D%22171.93679548225563%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.7675000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.77%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.12549019607843137%22%2F%3E%3Cstop%20offset%3D%220.772%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fade%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22183.7%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20183.7)%20scale(395.9797974644666%20259.79103140793757)%20translate(-280%20-183.7)%22%3E%3Cstop%20offset%3D%220.36%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cmask%20id%3D%22veins%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23fade)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23night)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23edges)%22%2F%3E%3Cg%20mask%3D%22url(%23veins)%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v3)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v2)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v1)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(1%201)%20scale(.4)%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2758%27%20fill%3D%27%23B74036%27%20opacity%3D%270.13%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2750%27%20fill%3D%27%23B74036%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2749.5%27%20fill%3D%27none%27%20stroke%3D%27%23C66A5D%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%272%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.t4{--头底:#D0D8DE;--头字:#172026;--头距:1px;--衬:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--纸:#FAFAF6;--墨:#172026;--灰:#5B636C;--金:#E0A040;--圆:10px;--底色:#BCC2C7;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%220%22%20y%3D%22200.4%22%20width%3D%22560%22%20height%3D%22133.6%22%20fill%3D%22%238C9399%22%2F%3E%3Cpolygon%20points%3D%220%2C199.7%2067.2%2C202.7%20134.4%2C199.4%20207.2%2C203.75%20280%2C201.05%20352.8%2C205.25%20431.2%2C202.1%20498.4%2C205.55%20560%2C202.55%20560%2C208.4%20498.4%2C211.4%20431.2%2C207.8%20352.8%2C210.8%20280%2C206.75%20207.2%2C209.15%20134.4%2C204.8%2067.2%2C208.1%200%2C205.4%22%20fill%3D%22%23606D76%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(-75%2016)%20scale(.5)%27%3E%3Cpath%20d%3D%27M0%2060%2028%2054%2060%2056%2095%2043%20131%2045%20158%2029%20184%2030%20184%2016%20193%2016%20193%209%20202%209%20202%2016%20214%2016%20214%2030%20228%2030%20228%2020%20237%2020%20237%2030%20254%2030%20254%2037%20282%2037%20305%2046%20329%2045%20351%2051%20385%2050%20420%2060Z%27%20fill%3D%27%2356646B%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.文{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;scroll-margin-top:24px}
+.封{display:flex;flex-direction:column;align-self:start;overflow:hidden;border-radius:4px;text-decoration:none;box-shadow:0 1px 2px rgba(20,24,28,.22),0 12px 24px -14px rgba(20,24,28,.5)}
+.封头{display:flex;align-items:center;min-height:44px;padding:0 12px 0 50px;background:var(--徽) 3px 2px/40px 40px no-repeat,var(--头底);color:var(--头字);font:700 15px/1.3 var(--衬);letter-spacing:var(--头距)}
+.封面{display:flex;align-items:center;justify-content:center;height:150px;background:var(--底图) 0 0/100% 100% no-repeat,var(--底色)}
+.封签{display:flex;flex-direction:column;align-items:flex-start;min-width:120px;padding:10px 16px 10px 20px;border-radius:var(--圆);background:var(--纸);color:var(--墨);box-shadow:inset 5px 0 0 var(--条,var(--金)),0 2px 6px rgba(0,0,0,.3);transition:transform .15s}
+.封签 b{font:700 19px/1.3 var(--衬)}
+.封签 small{color:var(--灰);font-size:12px}
+.文:hover .封签{transform:translateY(-2px) rotate(-1deg)}
+.文体{min-width:0;padding-top:2px}
+.文体 h2{font:700 24px/1.35 var(--宋)}
+.文体 h2 a{text-decoration:none}
+.文体 h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.元{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px;color:var(--次);font-size:13px}
+.摘{margin-top:12px;font:400 15.5px/1.9 var(--宋);text-align:justify;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.队{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-size:13px}
+.队名{flex:none;color:var(--次)}
+.队 ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.队 li{padding:1px 9px;border:1px solid var(--线);border-radius:999px;background:var(--面)}
+.计{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;color:var(--次);font-size:12.5px}
+.开{display:inline-block;margin-top:16px;padding:7px 18px;border:1px solid var(--字);border-radius:3px;font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+.开:hover{background:var(--字);color:var(--页)}
+a:focus-visible{outline:3px solid #2F6FB5;outline-offset:3px;border-radius:3px}
+.侧{align-self:start;position:sticky;top:28px;display:flex;flex-direction:column;gap:32px}
+.侧 h3{padding-bottom:8px;border-bottom:1px solid var(--线);font:700 15px/1.4 var(--宋);letter-spacing:2px}
+.侧 ul{list-style:none}
+.目{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--线);text-decoration:none}
+.目徽{grid-row:span 2;width:32px;height:32px;border-radius:3px;background:var(--徽) center/30px 30px no-repeat,var(--头底)}
+.目名{font:700 15px/1.4 var(--宋)}
+.目数{color:var(--次);font-size:12px}
+.目:hover .目名{text-decoration:underline;text-underline-offset:4px}
+.侧 p{margin-top:12px;color:var(--次);font-size:13.5px;line-height:1.8}
+.脚{padding:20px 0 40px;border-top:1px solid var(--线);color:var(--次);font-size:12.5px}
+@media (max-width:960px){.身{grid-template-columns:1fr;gap:40px}.侧{position:static;order:-1;gap:20px}.侧 .关{display:none}.侧 ul{display:flex;flex-wrap:wrap;gap:8px}.目{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--线);border-radius:999px;background:var(--面)}.目徽{width:24px;height:24px;border-radius:50%;background-size:22px 22px}.目数{display:none}}
+@media (max-width:640px){.页框{padding:0 18px}.刊头{padding-top:40px}.刊头 h1{font-size:36px}.文{grid-template-columns:1fr;gap:16px}.封面{height:120px}.文体 h2{font-size:21px}.摘{-webkit-line-clamp:5}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.封签,.开{transition:none}.文:hover .封签{transform:none}}
+</style>
 </head>
 <body>
-
-    <div class="container">
-        <!-- 头部 -->
-        <header>
-            <h1>风骸岛之龙</h1>
-            <div class="subtitle">Dragon of Stormwreck Isle</div>
-            <p style="margin-top: 1rem; color: #64748b;">D&D 5E 剑湾冒险模组</p>
-        </header>
-
-        <!-- 剧情简介 -->
-        <section class="lore">
-            <h2>冒险缘起</h2>
-            <p>
-                根据传说，两支龙族存在于世界存在的第一天。善良的铂金龙巴哈姆特创造了金属龙，邪恶的五头龙后提亚马特则创造了色彩龙。这些金属龙和色彩龙和他们的创造者一样有着世仇，在剑湾进行着长久不息的争斗。
-            </p>
-            <p>
-                很久以前，远古红龙夏洛丝在剑湾上下肆虐。三条金属龙与其战斗并将她囚禁在海床之下。他们相信海水会熄灭她的火焰并将她永远禁锢，但是夏洛丝的怒火让海底火山爆发以至于形成<strong>风骸岛</strong>。
-            </p>
-            <blockquote>
-                “所有的公开历史书籍都记录着夏洛丝已经死在了风骸岛之下，但是色彩龙及其追随者始终低语着她还活着，并总有一天将从牢笼中脱出。”
-            </blockquote>
-            <p>
-                六十年前，精灵贤者茹娜拉为了平息岛上因红龙魔法而狂暴的能量，在此建立了名为“巨龙休息处”的修道院。在她的指导下，这里成为了剑湾寻求宁静与开悟之人的圣地。
-            </p>
-            <p>
-                <strong>但不幸的是，如今的风骸岛正处于多事之秋。</strong>附近海域船难频发，更有传闻蓝龙盘踞于此。在这样的情况下，各怀目的的你们在1491DR的深秋，接受了红色人鱼号船长罗德的委托，护送物资前往风骸岛，由此拉开这场冒险的帷幕……
-            </p>
-        </section>
-
-        <!-- 基本信息 -->
-        <section class="info">
-            <h2>冒险情报</h2>
-            <div class="info-grid">
-                <div class="info-item">
-                    <strong>规则版本</strong>
-                    DND 5E (2014)
-                </div>
-                <div class="info-item">
-                    <strong>预估等级</strong>
-                    LV 1 - 6
-                </div>
-                <div class="info-item">
-                    <strong>游玩平台</strong>
-                    FVTT + Discord (语音)
-                </div>
-                <div class="info-item">
-                    <strong>开团时间</strong>
-                    每周三、周五 19:00-22:00
-                </div>
-                <div class="info-item">
-                    <strong>期望人数</strong>
-                    5人 (招满即止)
-                </div>
-                <div class="info-item">
-                    <strong>预计时长</strong>
-                    5-8次聚会 (+第0回)
-                </div>
-            </div>
-        </section>
-
-        <!-- 建卡与环境 -->
-        <section class="requirements">
-            <h2>车卡与环境要求</h2>
-            <div class="columns">
-                <div class="column">
-                    <h3 style="color:var(--accent-gold); margin-bottom:1rem;">建卡规则</h3>
-                    <ul>
-                        <li><strong>属性：</strong>采用27buy购点或固定数组。</li>
-                        <li><strong>种族/职业：</strong>默认只开剑眼塔扩展。</li>
-                        <li><strong>限制：</strong>背景禁邪恶、禁粉红（色情相关）。</li>
-                        <li><strong>扩展：</strong>如需骰点或开其他书目请单独商量。</li>
-                    </ul>
-                </div>
-                <div class="column">
-                    <h3 style="color:var(--accent-gold); margin-bottom:1rem;">硬件需求</h3>
-                    <ul>
-                        <li>电脑端操作FVTT。</li>
-                        <li>清晰的麦克风，环境安静。</li>
-                        <li>懂得科学上网或肉身在国外（连接FVTT与Discord需要）。</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 注意事项与警告 -->
-        <section class="warning-section">
-            <h2>注意事项 (必读)</h2>
-            <div class="columns">
-                <div class="column">
-                    <h3 style="color:var(--accent-red); margin-bottom:1rem;">以下情况介意勿入</h3>
-                    <ul style="color:#fca5a5;">
-                        <li>第一次带团 (新手DM)</li>
-                        <li>存在房规与模组内容魔改</li>
-                        <li>渣文笔、尬聊、口胡</li>
-                        <li>部分文本和图片由AI生成</li>
-                    </ul>
-                </div>
-                <div class="column">
-                    <h3 style="color:var(--accent-red); margin-bottom:1rem;">不欢迎以下玩家</h3>
-                    <ul style="color:#fca5a5;">
-                        <li>不遵守基本礼仪 / 攻击性强</li>
-                        <li>规则律师 / 杠精</li>
-                        <li>自闭人 (拒绝交流)</li>
-                        <li>时间不稳定 / 经常鸽子</li>
-                        <li>粉红人 / 寻找艳遇者</li>
-                        <li>过度COSPLAY (戏精导致无法推进)</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 备注与公约 -->
-        <section class="contract">
-            <h2>冒险公约</h2>
-            <ul>
-                <li><strong>共同目标：</strong>默认将共同完成战役作为最终目标，不应偏离。</li>
-                <li><strong>沟通为先：</strong>如果想玩特殊BD或整活，请务必先与我沟通。</li>
-                <li><strong>第0回：</strong>我们将进行相性确认，探讨不应出现的内容（雷点）。</li>
-                <li><strong>基本礼仪：</strong>互相尊重，禁止性别/种族歧视、色情、虐待等过激内容。</li>
-                <li><strong>新手友好：</strong>即使没用过FVTT也欢迎，团内有教程。</li>
-            </ul>
-            <p style="margin-top:1rem; font-size:0.9rem; color:#64748b;">* 进群后请先查看群文件房规，若无法接受可自行退出。</p>
-        </section>
-
-        <!-- 页脚联系 -->
-        <footer>
-            <p style="margin-bottom: 1.5rem;">准备好踏上风骸岛了吗？</p>
-            <button class="contact-btn" onclick="copyContact()">
-                <span>联系烛龙：81428758</span>
-            </button>
-            <div id="toast" style="visibility: hidden; margin-top: 10px; color: #4ade80;">已复制到剪贴板！</div>
-        </footer>
-    </div>
-
-    <script>
-        function copyContact() {
-            const qq = "81428758";
-            navigator.clipboard.writeText(qq).then(() => {
-                const toast = document.getElementById('toast');
-                toast.style.visibility = 'visible';
-                setTimeout(() => {
-                    toast.style.visibility = 'hidden';
-                }, 2000);
-            }).catch(err => {
-                console.error('复制失败:', err);
-                alert('复制失败，请手动添加QQ：81428758');
-            });
-        }
-    </script>
+<div class="页框">
+<header class="刊头">
+<h1>战役记录</h1>
+<p>各期团的战役记录：跑过的人物、线索和故事线，都能按回次回看。</p>
+<p class="总"><span>4 个战役</span><span>6 个期团</span></p>
+</header>
+<div class="身">
+<main class="流">
+<article class="文 t1" id="c1" style="" aria-labelledby="a1-1">
+<a class="封" href="深水城：龙金劫/1期团/战役记录/【战役记录】深水城：龙金劫%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">深水城：龙金劫</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
+<div class="文体">
+<h2 id="a1-1"><a href="深水城：龙金劫/1期团/战役记录/【战役记录】深水城：龙金劫%201期团.html" target="_blank" rel="noopener">深水城：龙金劫　1期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 37 回，最新一回「奇瓶混合物」</span><span>游戏内 1492DR·夏潮之月·6日·晚间（约20时）</span></p>
+<p class="摘">小队因救回雷纳·无烬与福卢恩·布拉格玛取得巨魔颅骨大宅，召回幽魂利夫后筹备重开酒馆。卡萨兰特夫妇称魔鬼契约威胁双胞胎，需以龙金补足解咒费用；五人收下活动资金并接受合作，但契约说法未独立核实，筹资与解咒仍未完成。达拉哈尔死于大宅外爆炸，其死者交谈把戈罗尔之石指为宝库关键；小队循线进入格拉汉德庄园，经历雅拉死亡、秘偶弗雷携石逃离的冲突，再由周鸲与洛加尔·诺里克修斯借狮鹫骑士协助追回石头。石头仍缺3枚眼睛，宝库尚未找到；利夫后来接下的是铅盒，不能仅凭此确认石头现置其中。</p>
+<div class="队"><span class="队名">在队</span><ul><li>周鸲</li><li>芙蕾雅·海德尔</li><li>赫尔·塔纳托斯</li><li>洛加尔·诺里克修斯</li><li>卡门</li></ul></div>
+<p class="计"><span>83 条故事线</span><span>1692 条线索</span><span>121 件未决事项</span><span>930 个对象术语</span></p>
+<a class="开" href="深水城：龙金劫/1期团/战役记录/【战役记录】深水城：龙金劫%201期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+<article class="文 t2" id="c2" style="" aria-labelledby="a2-1">
+<a class="封" href="歪曲之月/1期团/战役记录/【战役记录】歪曲之月%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">歪曲之月</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
+<div class="文体">
+<h2 id="a2-1"><a href="歪曲之月/1期团/战役记录/【战役记录】歪曲之月%201期团.html" target="_blank" rel="noopener">歪曲之月　1期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 37 回，最新一回「一切安好」</span><span>游戏内 第72夜·午夜时分</span></p>
+<p class="摘">众人在迷雾列车事故后结伴，曾从歪屋中救出柳沼村领主夫妇，也曾攻入血焰修道院寻找加雷斯。加雷斯已遭献祭，幸存者护送居民回村。后来，为医治领主夫人枯萎的左臂，他们远赴浊水湾，与范德尔共同击败岔路先生；手臂恢复，旅途中失散的人却没有全都归来。</p>
+<div class="队"><span class="队名">在队</span><ul><li>桡</li><li>“白藜芦”</li><li>卡拉斯.铁环</li><li>埃诺克·灰誓</li><li>瑞米勒斯</li></ul></div>
+<p class="计"><span>77 条故事线</span><span>1841 条线索</span><span>79 件未决事项</span><span>728 个对象术语</span></p>
+<a class="开" href="歪曲之月/1期团/战役记录/【战役记录】歪曲之月%201期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+<article class="文 t3" id="c3" style="" aria-labelledby="a3-1">
+<a class="封" href="溟渊的呼唤/1期团/战役记录/【战役记录】溟渊的呼唤%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">溟渊的呼唤</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
+<div class="文体">
+<h2 id="a3-1"><a href="溟渊的呼唤/1期团/战役记录/【战役记录】溟渊的呼唤%201期团.html" target="_blank" rel="noopener">溟渊的呼唤　1期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 35 回，最新一回「月蚀」</span><span>游戏内 835PD·昆皮拉尔·21日·白天</span></p>
+<p class="摘">五名冒险者在吉高功业节结队，从翡翠石窟得到三祷之坠，在共同幻象中听见阿利克辛求救。商队南行遭炎魔袭击，众人护送普罗里克斯返回巴佐赞，又循求救线索进入叛神殿，带着神力碎片脱身。埃洛伊西亚把他们的调查引向安卡瑞尔。五人加入全视联盟，进入凯尔·莫罗。曾救下众人的奥拉菈说她为阿利克辛引过路，却认为他早已死去。</p>
+<div class="队"><span class="队名">在队</span><ul><li>米雪</li><li>拉斐尔·弗里德里希</li><li>弗洛塔拉</li><li>朱利安·威尔斯</li><li>瑞尔弗斯·步柏鸟</li></ul></div>
+<p class="计"><span>90 条故事线</span><span>1580 条线索</span><span>86 件未决事项</span><span>716 个对象术语</span></p>
+<a class="开" href="溟渊的呼唤/1期团/战役记录/【战役记录】溟渊的呼唤%201期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+<article class="文 t4" id="c4" style="--条:#717477;" aria-labelledby="a4-1">
+<a class="封" href="风骸岛之龙/1期团/战役记录/【战役记录】风骸岛之龙%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>1期团</b><small>玄岩雾白</small></span></span></a>
+<div class="文体">
+<h2 id="a4-1"><a href="风骸岛之龙/1期团/战役记录/【战役记录】风骸岛之龙%201期团.html" target="_blank" rel="noopener">风骸岛之龙　1期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 2 回，最新一回「巨龙休息处」</span><span>游戏内 1492DR·枯萎之月·2日·白天</span></p>
+<p class="摘">冒险者受罗德船长雇用，乘红色人鱼号为巨龙休息处运送物资，格兰德·法泽尔与斯塔·萨菲娅还想寻找崖顶天文台。船在海上遇袭，被蓝龙摧毁。船长和船员在登岸后被僵尸杀害；五名冒险者由米拉接应离开海岸，物资留在海边。</p>
+<div class="队"><span class="队名">在队</span><ul><li>格兰德·法泽尔</li><li>拉尔</li><li>法埃尔</li><li>斯塔·萨菲娅</li><li>扑棱哐啷</li></ul></div>
+<p class="计"><span>6 条故事线</span><span>62 条线索</span><span>7 件未决事项</span><span>62 个对象术语</span></p>
+<a class="开" href="风骸岛之龙/1期团/战役记录/【战役记录】风骸岛之龙%201期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+<article class="文 t4" style="--条:#6C765E;" aria-labelledby="a4-2">
+<a class="封" href="风骸岛之龙/2期团/战役记录/【战役记录】风骸岛之龙%202期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>2期团</b><small>草岸新绿</small></span></span></a>
+<div class="文体">
+<h2 id="a4-2"><a href="风骸岛之龙/2期团/战役记录/【战役记录】风骸岛之龙%202期团.html" target="_blank" rel="noopener">风骸岛之龙　2期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 9 回，最新一回「决战蓝龙」</span><span>游戏内 后日谈</span></p>
+<p class="摘">五名冒险者受罗德委托运送补给，途中遭浓雾、鸟妖与蓝龙袭击而沉船，罗德抵岸后死于僵尸。五人在米拉引导下来到巨龙休息处，回收补给、击退狗头人，转而参与岛上调查。休独自见证恩情咬舌死亡并抛尸，仍未向同伴披露真相；米克由院方关押，离岛安置尚无明确结果。</p>
+<div class="队"><span class="队名">在队</span><ul><li>伊恩·霍尔雷文</li><li>休</li><li>瓦纳缇</li><li>瑞文</li><li>托娅</li></ul></div>
+<p class="计"><span>35 条故事线</span><span>472 条线索</span><span>28 件未决事项</span><span>263 个对象术语</span></p>
+<a class="开" href="风骸岛之龙/2期团/战役记录/【战役记录】风骸岛之龙%202期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+<article class="文 t4" style="--条:#7A6F79;" aria-labelledby="a4-3">
+<a class="封" href="风骸岛之龙/3期团/战役记录/【战役记录】风骸岛之龙%203期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>3期团</b><small>彩窗霞紫</small></span></span></a>
+<div class="文体">
+<h2 id="a4-3"><a href="风骸岛之龙/3期团/战役记录/【战役记录】风骸岛之龙%203期团.html" target="_blank" rel="noopener">风骸岛之龙　3期团<span class="隐">（新标签页打开）</span></a></h2>
+<p class="元"><span>已跑 9 回，最新一回「风骸岛之龙」</span><span>游戏内 后日谈</span></p>
+<p class="摘">五名冒险者护送补给前往风骸岛，红色人鱼号遇袭沉没后，他们把补给送到巨龙休息处并暂住。调查北端浓雾时，队伍在罗盘玫瑰号残骸答应女妖尽力转交护身符；返院途中浓雾散去，转交的托付仍未完成。此后他们为救治吉普尼赴海藻洞穴取药，清除火焰威胁；药物交回后，吉普尼的状况稳定，修道院与蕈人的药物往来和共同防御也获塞娜萨答应。</p>
+<div class="队"><span class="队名">在队</span><ul><li>艾隆·石心</li><li>奥莉安娜·迪斯佩尔</li><li>思凡妮</li><li>燚安</li><li>克里斯·甘特</li></ul></div>
+<p class="计"><span>24 条故事线</span><span>411 条线索</span><span>22 件未决事项</span><span>211 个对象术语</span></p>
+<a class="开" href="风骸岛之龙/3期团/战役记录/【战役记录】风骸岛之龙%203期团.html" target="_blank" rel="noopener">打开战役记录<span class="隐">（新标签页打开）</span></a>
+</div>
+</article>
+</main>
+<aside class="侧">
+<nav aria-label="战役"><h3>战役</h3><ul><li><a class="目 t1" href="#c1"><span class="目徽" aria-hidden="true"></span><span class="目名">深水城：龙金劫</span><span class="目数">1 个期团</span></a></li><li><a class="目 t2" href="#c2"><span class="目徽" aria-hidden="true"></span><span class="目名">歪曲之月</span><span class="目数">1 个期团</span></a></li><li><a class="目 t3" href="#c3"><span class="目徽" aria-hidden="true"></span><span class="目名">溟渊的呼唤</span><span class="目数">1 个期团</span></a></li><li><a class="目 t4" href="#c4"><span class="目徽" aria-hidden="true"></span><span class="目名">风骸岛之龙</span><span class="目数">3 个期团</span></a></li></ul></nav>
+<section class="关"><h3>关于</h3><p>这里收着各期团的战役记录。打开一份，可以按回次看当时出现的线索，打开人物、故事线和未决事项的详情。</p></section>
+</aside>
+</div>
+<footer class="脚">战役记录</footer>
+</div>
 </body>
 </html>
