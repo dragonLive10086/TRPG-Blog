@@ -3,183 +3,985 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>战役记录</title>
-<meta name="description" content="各期团的战役记录：跑过的人物、线索和故事线，按回次回看。">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--页:#EEF0F2;--卡:#FFFFFF;--字:#1D2126;--次:#67707A;--线:#DDE1E5;--签:#F1F3F5;--影:0 3px 10px rgba(30,38,46,.07);--影重:0 10px 26px rgba(30,38,46,.16);--黑:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--宋:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
-@media (prefers-color-scheme:dark){:root{--页:#15181C;--卡:#1F2328;--字:#E4E7EA;--次:#9AA3AD;--线:#30363D;--签:#282D33;--影:0 3px 10px rgba(0,0,0,.35);--影重:0 10px 26px rgba(0,0,0,.55)}}
-html{scroll-behavior:smooth}
-body{background:var(--页);color:var(--字);font:400 15px/1.7 var(--黑)}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #3B82C4;outline-offset:3px;border-radius:4px}
-.隐{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.t1{--头底:#17130F;--头字:#F4ECDA;--头距:0px;--衬:"Noto Serif SC","Source Han Serif SC","SimSun",serif;--纸:#FBF6E9;--墨:#1C1814;--灰:#6B6157;--金:#B8892B;--圆:3px;--底色:#D8B988;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22candle%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20153.64)%20scale(395.979797%20255.067558)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D8B988%22%2F%3E%3Cstop%20offset%3D%220.06%22%20stop-color%3D%22%23D8B988%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236A4E31%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23candle)%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(4%204)%20scale(.42)%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2746%27%20fill%3D%27%23B8892B%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2736%27%20fill%3D%27none%27%20stroke%3D%27%236D4D17%27%20stroke-width%3D%274%27%2F%3E%3Cpath%20d%3D%27M36%2026v48m0-44%2029%2014-29%2010m12-6%2019%2025%27%20fill%3D%27none%27%20stroke%3D%27%236D4D17%27%20stroke-width%3D%276%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-.t2{--头底:#08090E;--头字:#F0ECFA;--头距:0px;--衬:"KaiTi","STKaiti","Kaiti SC",serif;--纸:#D8D4CB;--墨:#17181B;--灰:#55534F;--金:#D07A3A;--圆:0px;--底色:#12151A;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%20%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(291.2%20143.62)%20scale(411.81899%20269.238)%22%3E%3Cstop%20offset%3D%220.12%22%20stop-color%3D%22%2312151A%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%23202936%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23566779%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22lower%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%234B5765%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fog0%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(0%20135.2)%20scale(168%2062.48)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220.4196078431372549%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog1%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(532%20192)%20scale(212.8%2042.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.403921568627451%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog2%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(44.8%20234.6)%20scale(246.4%2022.72)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%220.98%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog3%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(145.6%20299.92)%20scale(324.8%2025.56)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog4%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate(560%20334)%20scale(168%20113.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220.23921568627450981%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23night)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23lower)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog4)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog3)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog2)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog1)%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url(%23fog0)%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(-2%202)%20scale(.5)%27%3E%3Cpath%20d%3D%27M67%204C36%208%2020%2033%2029%2059S62%2094%2084%2080C57%2085%2039%2065%2041%2045C42%2026%2050%2013%2067%204Z%27%20fill%3D%27%23B8CDD7%27%2F%3E%3Cpath%20d%3D%27M65%208C49%2020%2043%2029%2043%2043%27%20fill%3D%27none%27%20stroke%3D%27%23D6E1E4%27%20stroke-width%3D%273%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-.t3{--头底:#101D30;--头字:#FCF8F6;--头距:0.4px;--衬:"Noto Serif SC","Source Han Serif SC","SimSun",serif;--纸:#ECEAE4;--墨:#12141A;--灰:#5B5961;--金:#C23A2B;--圆:0px;--底色:#0E1420;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22133.6%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20133.6)%20scale(395.9797974644666%20283.4083978995683)%20translate(-280%20-133.6)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E1420%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22edges%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.017857142857142856%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.9571428571428572%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v1%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2210.135225065445582%22%20y1%3D%22-15.026089089121513%22%20x2%3D%22549.8647749345544%22%20y2%3D%22349.0260890891215%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.2975%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.14901960784313725%22%2F%3E%3Cstop%20offset%3D%220.3025%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v2%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%226.7758242562308055%22%20y1%3D%22344.43385437313486%22%20x2%3D%22553.2241757437691%22%20y2%3D%22-10.433854373134835%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.6575000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.1411764705882353%22%2F%3E%3Cstop%20offset%3D%220.6625%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v3%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22-2.828823757332202%22%20y1%3D%22162.06320451774437%22%20x2%3D%22562.8288237573322%22%20y2%3D%22171.93679548225563%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.7675000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.77%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.12549019607843137%22%2F%3E%3Cstop%20offset%3D%220.772%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fade%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22183.7%22%20r%3D%221%22%20gradientTransform%3D%22translate(280%20183.7)%20scale(395.9797974644666%20259.79103140793757)%20translate(-280%20-183.7)%22%3E%3Cstop%20offset%3D%220.36%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cmask%20id%3D%22veins%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23fade)%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23night)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23edges)%22%2F%3E%3Cg%20mask%3D%22url(%23veins)%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v3)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v2)%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url(%23v1)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(1%201)%20scale(.4)%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2758%27%20fill%3D%27%23B74036%27%20opacity%3D%270.13%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2750%27%20fill%3D%27%23B74036%27%2F%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2749.5%27%20fill%3D%27none%27%20stroke%3D%27%23C66A5D%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%272%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-.t4{--头底:#D0D8DE;--头字:#172026;--头距:1px;--衬:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--纸:#FAFAF6;--墨:#172026;--灰:#5B636C;--金:#E0A040;--圆:10px;--底色:#BCC2C7;--底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20x%3D%220%22%20y%3D%22200.4%22%20width%3D%22560%22%20height%3D%22133.6%22%20fill%3D%22%238C9399%22%2F%3E%3Cpolygon%20points%3D%220%2C199.7%2067.2%2C202.7%20134.4%2C199.4%20207.2%2C203.75%20280%2C201.05%20352.8%2C205.25%20431.2%2C202.1%20498.4%2C205.55%20560%2C202.55%20560%2C208.4%20498.4%2C211.4%20431.2%2C207.8%20352.8%2C210.8%20280%2C206.75%20207.2%2C209.15%20134.4%2C204.8%2067.2%2C208.1%200%2C205.4%22%20fill%3D%22%23606D76%22%2F%3E%3C%2Fsvg%3E");--徽:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2050%2050%27%3E%3Cg%20transform%3D%27translate(-75%2016)%20scale(.5)%27%3E%3Cpath%20d%3D%27M0%2060%2028%2054%2060%2056%2095%2043%20131%2045%20158%2029%20184%2030%20184%2016%20193%2016%20193%209%20202%209%20202%2016%20214%2016%20214%2030%20228%2030%20228%2020%20237%2020%20237%2030%20254%2030%20254%2037%20282%2037%20305%2046%20329%2045%20351%2051%20385%2050%20420%2060Z%27%20fill%3D%27%2356646B%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-
-/* 横幅：四个战役的底板并排作墙，上面压站名 */
-.横幅{position:relative;height:clamp(340px,60vh,580px);overflow:hidden;color:#fff}
-.幅墙{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.幅条{display:flex;justify-content:center;padding-top:clamp(64px,13vh,120px);background:var(--底图) 0 0/100% 100% no-repeat,var(--底色)}
-.幅徽{width:clamp(48px,7vw,96px);height:clamp(48px,7vw,96px);background:var(--徽) center/contain no-repeat;opacity:.85}
-.横幅::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.5) 0,rgba(10,12,16,.25) 40%,rgba(10,12,16,.7) 100%)}
-.导航{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:18px 28px}
-.站名{font:700 18px/1 var(--宋);letter-spacing:2px}
-.导航 ul{display:flex;gap:22px;list-style:none;font-size:14px}
-.导航 a:hover{text-decoration:underline;text-underline-offset:6px}
-.幅字{position:absolute;z-index:2;left:0;right:0;top:62%;transform:translateY(-50%);padding:0 24px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.幅字 h1{font:700 clamp(40px,6vw,64px)/1.15 var(--宋);letter-spacing:.2em;margin-right:-.2em}
-.幅字 p{margin-top:14px;font-size:clamp(14px,1.6vw,17px);letter-spacing:1px;opacity:.92}
-.往下{position:absolute;z-index:2;left:50%;bottom:22px;width:36px;height:36px;margin-left:-18px;display:grid;place-items:center;border-radius:50%;animation:浮 2s ease-in-out infinite}
-.往下 svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2}
-@keyframes 浮{50%{transform:translateY(6px)}}
-/* 主体：左边文章，右边侧栏卡片 */
-.身{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;max-width:1200px;margin:0 auto;padding:32px 28px 64px}
-.流{display:flex;flex-direction:column;gap:22px}
-.文{position:relative;display:grid;grid-template-columns:44% minmax(0,1fr);min-height:270px;overflow:hidden;border-radius:12px;background:var(--卡);box-shadow:var(--影);transition:box-shadow .25s}
-.文:nth-of-type(even){grid-template-columns:minmax(0,1fr) 44%}
-.文:nth-of-type(even) .封{order:2}
-.文:hover{box-shadow:var(--影重)}
-.锚{position:absolute;top:-24px}
-.封{display:flex;flex-direction:column;overflow:hidden}
-.封头{display:flex;align-items:center;min-height:46px;padding:0 14px 0 52px;background:var(--徽) 4px 3px/40px 40px no-repeat,var(--头底);color:var(--头字);font:700 15px/1.3 var(--衬);letter-spacing:var(--头距)}
-.封面{flex:1;display:flex;align-items:center;justify-content:center;min-height:180px;background:var(--底图) 0 0/100% 100% no-repeat,var(--底色);transition:transform .5s}
-.文:hover .封面{transform:scale(1.05)}
-.封签{display:flex;flex-direction:column;align-items:flex-start;min-width:130px;padding:10px 18px 10px 22px;border-radius:var(--圆);background:var(--纸);color:var(--墨);box-shadow:inset 5px 0 0 var(--条,var(--金)),0 3px 8px rgba(0,0,0,.3)}
-.封签 b{font:700 20px/1.3 var(--衬)}
-.封签 small{color:var(--灰);font-size:12px}
-.文体{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:26px 30px}
-.文体 h2{font:700 23px/1.4 var(--宋)}
-.文体 h2 a{transition:color .2s}
-.文体 h2 a:hover{color:#3B82C4}
-.元{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;color:var(--次);font-size:13px}
-.元 span{display:inline-flex;align-items:center;gap:5px}
-.元 svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
-.摘{margin-top:12px;font:400 15px/1.85 var(--宋);text-align:justify;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.签{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;list-style:none;font-size:12.5px}
-.签 li{padding:1px 10px;border-radius:999px;background:var(--签);color:var(--次)}
-.计{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:12px;color:var(--次);font-size:12px}
-/* 侧栏卡片 */
-.侧{display:flex;flex-direction:column;gap:20px}
-.卡{padding:20px 22px;border-radius:12px;background:var(--卡);box-shadow:var(--影)}
-.卡 h3{display:flex;align-items:center;gap:8px;margin-bottom:12px;font:700 15px/1.4 var(--宋);letter-spacing:1px}
-.卡 h3::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--字)}
-.站卡{text-align:center}
-.站徽{display:grid;grid-template-columns:repeat(4,40px);justify-content:center;gap:6px}
-.站徽 span{width:40px;height:40px;border-radius:50%;background:var(--徽) center/34px 34px no-repeat,var(--头底);box-shadow:0 0 0 2px var(--卡)}
-.站卡 b{display:block;margin-top:12px;font:700 20px/1.3 var(--宋);letter-spacing:2px}
-.站卡 p{margin-top:6px;color:var(--次);font-size:13px}
-.站计{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}
-.站计 div{display:flex;flex-direction:column}
-.站计 dt{order:2;color:var(--次);font-size:12px}
-.站计 dd{font:700 20px/1.3 var(--宋)}
-.卡 > p{color:var(--次);font-size:13.5px;line-height:1.8}
-.目录{list-style:none}
-.目{display:flex;align-items:center;gap:10px;padding:7px 8px;margin:0 -8px;border-radius:8px;transition:background .2s}
-.目:hover{background:var(--签)}
-.目徽{flex:none;width:28px;height:28px;border-radius:6px;background:var(--徽) center/24px 24px no-repeat,var(--头底)}
-.目名{flex:1;font-size:14px}
-.目数{color:var(--次);font-size:12px}
-.云{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px}
-.云 a{display:inline-flex;align-items:center;gap:5px;color:var(--次);transition:color .2s}
-.云 a::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--金)}
-.云 a:hover{color:var(--字)}
-.资讯{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
-.资讯 dt{color:var(--次)}
-.资讯 dd{text-align:right}
-.页脚{padding:28px 20px 36px;color:var(--次);font-size:13px;text-align:center}
-.回顶{position:fixed;right:20px;bottom:20px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--卡);box-shadow:var(--影重);opacity:0;pointer-events:none;transition:opacity .3s}
-.回顶.现{opacity:1;pointer-events:auto}
-.回顶 svg{width:20px;height:20px;fill:none;stroke:var(--字);stroke-width:2}
-@media (max-width:1000px){.身{grid-template-columns:1fr}.侧{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}}
-@media (max-width:720px){.导航{padding:14px 18px}.导航 ul{gap:14px;font-size:13px}.身{padding:20px 14px 48px}.文,.文:nth-of-type(even){grid-template-columns:1fr;min-height:0}.文:nth-of-type(even) .封{order:0}.封面{min-height:130px}.文体{padding:18px 18px 20px}.文体 h2{font-size:20px}.摘{-webkit-line-clamp:4}}
-@media (max-width:420px){.站名{display:none}.导航{justify-content:center}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.往下{animation:none}.封面,.文,.回顶{transition:none}.文:hover .封面{transform:none}}
-</style>
+<title>冒险者集会所</title>
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-<header class="横幅" id="top">
-<nav class="导航" aria-label="站内"><a class="站名" href="#top">战役记录</a><ul><li><a href="#期团">期团</a></li><li><a href="#战役">战役</a></li><li><a href="#角色">角色</a></li><li><a href="#关于">关于</a></li></ul></nav>
-<div class="幅墙" aria-hidden="true"><span class="幅条 t1"><span class="幅徽"></span></span><span class="幅条 t2"><span class="幅徽"></span></span><span class="幅条 t3"><span class="幅徽"></span></span><span class="幅条 t4"><span class="幅徽"></span></span></div>
-<div class="幅字"><h1>战役记录</h1><p>各期团跑过的人物、线索和故事线，按回次回看</p></div>
-<a class="往下" href="#期团" aria-label="往下看期团"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
-</header>
-<div class="身" id="期团">
+<body id="top">
+<header class="顶栏"><div class="顶内"><a class="站名" href="index.html">冒险者集会所</a><div class="顶右"><nav aria-label="站内"><ul>
+<li><a href="index.html" aria-current="page">首页</a></li><li><a href="index.html#%E5%88%86%E7%B1%BB=%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95">战役记录</a></li><li><a href="index.html#%E5%88%86%E7%B1%BB=%E8%BF%9B%E5%BA%A6%E6%8A%A5%E5%91%8A">进度报告</a></li><li><a href="index.html#%E5%BD%92%E6%A1%A3">归档</a></li>
+</ul></nav>
+<button type="button" class="换色" id="换色" hidden><span class="隐">配色：</span><span class="昼"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>白天</span><span class="夜"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>夜间</span></button></div></div></header>
+<div class="页头"><div class="页头内"><h1 class="站题">冒险者集会所</h1></div></div>
+<div class="身">
 <main class="流">
-<article class="文 t1" id="p1-1" style="" aria-labelledby="p1-1t">
-<span class="锚" id="c1"></span><a class="封" href="深水城：龙金劫/1期团/战役记录/【战役记录】深水城：龙金劫%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">深水城：龙金劫</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
-<div class="文体">
-<h2 id="p1-1t"><a href="深水城：龙金劫/1期团/战役记录/【战役记录】深水城：龙金劫%201期团.html" target="_blank" rel="noopener">深水城：龙金劫　1期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 37 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「奇瓶混合物」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 1492DR·夏潮之月·6日·晚间（约20时）</span></p>
-<p class="摘">小队因救回雷纳·无烬与福卢恩·布拉格玛取得巨魔颅骨大宅，召回幽魂利夫后筹备重开酒馆。卡萨兰特夫妇称魔鬼契约威胁双胞胎，需以龙金补足解咒费用；五人收下活动资金并接受合作，但契约说法未独立核实，筹资与解咒仍未完成。达拉哈尔死于大宅外爆炸，其死者交谈把戈罗尔之石指为宝库关键；小队循线进入格拉汉德庄园，经历雅拉死亡、秘偶弗雷携石逃离的冲突，再由周鸲与洛加尔·诺里克修斯借狮鹫骑士协助追回石头。石头仍缺3枚眼睛，宝库尚未找到；利夫后来接下的是铅盒，不能仅凭此确认石头现置其中。</p>
-<ul class="签" aria-label="在队角色"><li>#周鸲</li><li>#芙蕾雅·海德尔</li><li>#赫尔·塔纳托斯</li><li>#洛加尔·诺里克修斯</li><li>#卡门</li></ul>
-<p class="计"><span>83 条故事线</span><span>1692 条线索</span><span>121 件未决事项</span><span>930 个对象术语</span></p>
-</div>
-</article>
-<article class="文 t2" id="p2-1" style="" aria-labelledby="p2-1t">
-<span class="锚" id="c2"></span><a class="封" href="歪曲之月/1期团/战役记录/【战役记录】歪曲之月%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">歪曲之月</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
-<div class="文体">
-<h2 id="p2-1t"><a href="歪曲之月/1期团/战役记录/【战役记录】歪曲之月%201期团.html" target="_blank" rel="noopener">歪曲之月　1期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 37 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「一切安好」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 第72夜·午夜时分</span></p>
+<section id="博客" data-每页="10">
+<form id="搜索" role="search" hidden><label for="搜索词">搜索文章</label><div class="搜索栏"><input id="搜索词" name="搜" type="search" placeholder="标题或摘要"><button type="submit">搜索</button></div></form>
+<p id="视图说明" class="页述" aria-live="polite" hidden></p>
+<div id="文章流"><article class="篇 头条" data-分类="战役记录" data-战役="歪曲之月" data-期团="1期团" data-回次="">
+<!-- 配图位置 -->
+<p class="头签">最近更新</p><h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">歪曲之月 1期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 37 回，最新一回「一切安好」</span></p>
 <p class="摘">众人在迷雾列车事故后结伴，曾从歪屋中救出柳沼村领主夫妇，也曾攻入血焰修道院寻找加雷斯。加雷斯已遭献祭，幸存者护送居民回村。后来，为医治领主夫人枯萎的左臂，他们远赴浊水湾，与范德尔共同击败岔路先生；手臂恢复，旅途中失散的人却没有全都归来。</p>
-<ul class="签" aria-label="在队角色"><li>#桡</li><li>#“白藜芦”</li><li>#卡拉斯.铁环</li><li>#埃诺克·灰誓</li><li>#瑞米勒斯</li></ul>
-<p class="计"><span>77 条故事线</span><span>1841 条线索</span><span>79 件未决事项</span><span>728 个对象术语</span></p>
-</div>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
 </article>
-<article class="文 t3" id="p3-1" style="" aria-labelledby="p3-1t">
-<span class="锚" id="c3"></span><a class="封" href="溟渊的呼唤/1期团/战役记录/【战役记录】溟渊的呼唤%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">溟渊的呼唤</span><span class="封面"><span class="封签"><b>1期团</b></span></span></a>
-<div class="文体">
-<h2 id="p3-1t"><a href="溟渊的呼唤/1期团/战役记录/【战役记录】溟渊的呼唤%201期团.html" target="_blank" rel="noopener">溟渊的呼唤　1期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 35 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「月蚀」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 835PD·昆皮拉尔·21日·白天</span></p>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="37">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">第37回 一切安好</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第37回</span></p>
+<p class="摘">五名病人在记忆之眠疗养院失去了近一个月的记忆，随身物品仍由院方保管。戈德莉护士说他们一周前才入院，老锈连自己为何叫弗朗西斯也说不清。饭后众人在一楼走了一圈，向莱希卡护士长追问入院经过。回到月光游廊，桡认出柳沼村的哈罗德。他记得五人曾从二楼被搬下来，还叫他们去找一本画着龙与骑士的童书。埃诺克翻出童书，里面竟夹着疑似他自己留下的警告。为了夜里行动，桡用卡拉斯的契约匕首为瑞米勒斯雕成口哨；众人接着试图解除身上的异常，卡拉斯却昏睡过去。长休之后，桡独自去食堂讨面包，借根须感知探清一楼部分房间的动静，还感到楼上似乎有巨型生物。他带着这些见闻回到同伴身边，几个人商量起去哪里找回装备。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="36">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">第36回 记忆之眠</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第36回</span></p>
+<p class="摘">第七十一夜，桡最后记得的还是柳沼村药剂铺里的情形。再睁眼，却和四个似曾相识的陌生人躺在同一间病房里。记忆之眠疗养院的莱希卡护士长说，他们得了朽鹿疫，靠定期注射血清才能压住病情；短暂失忆正是血清的副作用。她请五人留院体检，随身物品也仍由院方保管。几个人趁黄昏前在病房里探查，叫醒了柳沼村的旧识老锈。瑞米勒斯施法后突然忘了自己学过的本领，“白藜芦”也发现，往常能轻易放出的瘴气，如今一用便叫她疲惫不堪。黄昏到了，贝尔金医生逐一问诊，按各人的症状分别给药，又叫护士将他们送入不同的康复室。病人听见敲门声，走出各自的房间，结伴来到公共休息室。戈德莉护士给他们指了指领药的窗口，又领他们走到通往庭院的门前。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="35">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 根除</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第35回</span></p>
+<p class="摘">窸影矿井的毒雾仍未散去，五名冒险者治疗伤势后继续追击。维兰撬开青铜门，桡与克里欧、苇蒿转向矿道深处，摧毁以血肉内脏构成的法阵，终于解除众人身上的毒害。青铜门后，斯托诺佳·黑刺的隐形偷袭落空，接连遭到恐惧、狂笑与围攻，最终死于苇蒿的致伤术。队伍收取药剂、卷轴与笔记，发现蜈化疮背后的献祭计划：长姐葛洛柏·灰喉仍伪装成人，潜藏柳沼村。返村后，英雄受到欢迎，却也得知至少三分之一村民已经死亡。众人领取报酬，走访教堂与邮局，并在领主阁楼秘密告知隐患，商议调查老锈。克里欧答应护送矿工；其余去向尚未确定。夜里，艾达已经回到绿荫女王旅馆准备重开，队伍也终于回到旅馆休息。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="34">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 深层平巷</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第34回</span></p>
+<p class="摘">深层平巷的围攻仍在继续。桡以荆棘和咒怨牵制敌人，苇蒿的沉默术一度压住鬼婆施法，蜈蚣群与深地污骸却不断逼近。黑刺挣脱控制、隐去身形，地面的队员在毒素与夹攻中相继受创，桡两次倒下，又在活力灵光中苏醒。诗蔻蒂清除虫群，维兰以厄运纸牌压制鬼婆，克里欧挥戟拦截，桡最终将蜈蚣魔宠击碎。鬼婆攀入竖井后，战斗转向上下交错的井壁。苇蒿以丰收月辉照出她的身影，污骸先后被消灭，诗蔻蒂却在近身袭击中遭到重创。克里欧投出的标枪终于重伤黑刺，她化作蜈蚣钻入石缝，留下通向青铜门内的窸窣声。小队伤势未复，法术也已所剩无几，重伤的鬼婆却仍在青铜门后的迷雾中。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="33">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 下井</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第33回</span></p>
+<p class="摘">绞盘房前的血肉驹骸挡住去路，小队依靠木箱掩体与荆棘迎战，又遭巨蜈蚣从地下袭击。清除虫群后，他们在追击中击倒一头驹骸，桡以不谐低语将另一头逼回荆棘，结束苦战。众人进入绞盘房，发现转化失败的尸体，奥克姆夫人答应操纵升降梯接应，并先把平台放到井底。休整一夜，小队进入井壁上的横切巷，诗蔻蒂发现财宝与地面带有幻术，解除效应和挖土却只得到沙土。离开这处尽头后，他们沿铁链下到毒雾层，诗蔻蒂与苇蒿受到侵袭，随即又遇驹骸、虫群和深地污骸。诗蔻蒂用火球重创虫群，残虫爬进桡布下的荆棘后死去，斯托诺佳·黑刺却从死虫中现身，四周响起密集的蜈蚣声。克里欧截杀冲到木平台旁的驹骸，鬼婆仍在近处，小队仍在井底迎敌。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="32">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 旧平巷</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第32回</span></p>
+<p class="摘">仓库中的一夜休息未能驱散蜈蚣疫病，克里欧略有好转，桡却更加疲惫。奥克姆留守落脚点，众人为避开升降梯的噪声，带着照明进入旧平巷。一只仍在采矿的深地污骸被惊动，呼声引来更多同类，喷吐与掘穴使狭窄矿道险象环生。众人凭荆棘、火球和连番攻击清除敌人，却也伤重而返。短休后，他们重入隧道，在尽头发现竖井。维兰飞下探路，被黄绿色雾霭毒倒，靠绳索救回，治疗后仍疲惫不堪。众人于是转查升降梯，击杀平台上的五只巨蜈蚣，其余似乎钻土逃走。绞盘房里另有两只血肉驹骸，他们搭起木箱掩体，由克里欧开门引诱。他险些被尖啸击倒，勉强撤出；追来的怪物却似乎察觉了桡铺好的荆棘，停在门前。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="31">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 窸影矿井</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第31回</span></p>
+<p class="摘">血肉驹骸被枝木缠住，仍以尖啸与利刃重创众人；奥克姆夫人又遭迷诱狼袭击，显出半人半狼的模样。苇蒿终于击溃血肉驹骸，众人转而救援，克里欧与苇蒿接连倒下，迷诱狼负伤逃走。救醒同伴后，奥克姆从怪物残骸上认出邮局印记，怀疑那是失踪骑手弗雷，又坦言自己自幼便能化狼，请大家保密。狼嚎引来更多回应，众人放弃林中休息，由她带领抵达窸影矿井。仓库里藏着四只沉睡的深地污骸，他们决定先清除威胁，争取休整之地。苇蒿施展沉默术，维兰潜入突袭，接连的火球与荆棘将怪物困住，可恶痰仍令同伴受创，死后的爆裂更留下满屋污秽。战斗结束，诗蔻蒂布下警报与小屋，众人才从恶臭中脱身，暂时安顿下来。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="30">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 腐化踪迹</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第30回</span></p>
+<p class="摘">摩根答应研制抑制虫害的药剂，并为众人准备治疗药水。奥克姆夫人讲述矿井塌方后的惨剧：救援者死后化成蜈蚣，其他救援者遭咬染病，连她后来前去讨伐鬼婆的父亲也失踪了。桡说动她担任向导，众人随后分头照护病人、借信鸽、买马车；诗蔻蒂占卜得吉，又从蜈蚣化成的粉末中认出鬼婆诅咒，得知必须毁掉驱动诅咒的法术符文。老锈见到克里欧惊叫逃跑，被带回庄园，异常仍未解明。次日病患一度好转，诗蔻蒂却怀疑那是回光返照。五人取回药水，再见村民吐出黑色胆汁，只得赶紧登车。前往矿井的路上，桡感到角之王似乎就在女巫林中，血肉驹骸随即撞翻马车。战斗刚刚开始，通向矿井的道路已被这头不死怪物截断。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="29">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 虫灾侵袭</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第29回</span></p>
+<p class="摘">克里欧与诗蔻蒂刚从浊水湾返回，便在绿荫女王旅馆结识诡木种桡、牧师苇蒿和苍羽种维兰。阿黛拉来访，为三位新同伴解读塔罗，却在随后的蜈蚣袭击中染疫昏迷。克里欧与桡也受到感染，众人只能先将她送回庄园。村中病患骤增，牧师与镇长忙于救治，邮局长则把虫害与废弃矿井的鬼婆传闻联系起来。菲利普委托他们送信请摩根研制药剂，并许诺调查矿井的报酬。返村后，桡循排水渠旁的小孔探出遍布地下的虫道，发现它们绕开庄园，向西北延伸。众人折返争取到收容村民的许可，再通知广场转移病人，随后赶往药剂铺。领主的信终于交到摩根手上，矿井的道路与病害的解法仍待查明。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="28">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 拨云见月</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第28回</span></p>
+<p class="摘">借着蛇眼杰克留下的操纵运气之力，众人在亡者之手号上扭转战局。拉斯科解救受困的克里欧，维克托近身挥剑，诗蔻蒂耗尽岔路先生的最后防护，以火球将他击杀；他的灵魂随即被拖入符文棺材。船体开始崩塌，拉斯科与同伴被废墟隔开，催促他们先走。逃上小岛的三人目睹巨兽吞船，乘小舟返回岸边，又赶到几成废墟的浊水湾。维克托留下担任卫队长，协助范德尔重建，另外两人则带着求援的请求返回柳沼村。阿黛拉的手已恢复，婚戒却未能取回；她支付报酬，答应向丈夫提起援助浊水湾的事。克里欧取回定制的翻腾斗篷，与诗蔻蒂在旅馆会合，商量之后的道路与寻找帮手的打算。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="27">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 河口热舞</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第27回</span></p>
+<p class="摘">亡者之手号的轮机熄灭后，众人从底层船舱返回赌场，途中发现秘法锁封住的房间，并让蓝色魔法酒渗入门内。通道中的绿水与黑雾将他们强行拖进赌场，岔路先生提出以灵魂为赌注的大话骰，被拒绝后撤销契约、收回馈赠，向众人开战。渡魂灵杀死乌洛，沼泽与雷铳又接连击倒其余伙伴。危急之时，埃利亚斯耗尽残魂，借前船主的力量救起众人，并松动蛇眼杰克的封印。蛇眼杰克赐下操纵运气的印记，埃利亚斯却因此消散。恢复力量的四人继续迎敌，清理渡魂灵并以神术和火球反击；岔路先生再用绿水缠住维克托，狂叫着宣称无人能夺走他的运气。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="26">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 亡者之手</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第26回</span></p>
+<p class="摘">亡者之手的赌客显露出异样的狂热，诗蔻蒂怀疑这与厄运伎俩有关。克里欧受右手牵引，找到缺手的僵尸侍者，又与三名同伴来到四层锅炉房。右手不顾警告拉开铁门，引来魂焰司炉与幽灵围攻。众人苦战获胜，拉斯科险些被吸尽生命。炉火熄灭后，克里欧触及残魂，得知它是前船主埃利亚斯·格里夫斯。埃利亚斯自述被岔路先生赌走游船、囚魂焚烧，并说明断手与灵魂归属的诅咒。队伍找回乌洛，在小屋中休整；维克托遣散叮当锅，诗蔻蒂制成幸运饮剂。醒来后四层一片死寂，乌洛的魔宠在通往三层途中遭未知力量消灭。众人亲自出门，只在空厨房发现一盆透支身体的蓝色魔法酒。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="25">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 浊水湾</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第25回</span></p>
+<p class="摘">众人进入浊水湾的河口堡垒，结识咒狼种旅人维克托，并由占卜师莱拉引见河口之王范德尔。听过岔路先生窃取力量、以交易奴役灵魂的说法后，他们同意合作。乌洛赢下大话骰，范德尔兑现翻倍钱财的承诺；克里欧完成安灵仪式，队伍分配装备后休息，却遭亡灵突袭惊醒。范德尔留下抵抗，催他们北上。众人循琴声找到罪者棚屋，与岔路先生交易，分别取得亡魂覆身、叮当锅、厄运扑克筹码与赤红饥渴饮剂。循指引来到亡者之手后，渡魂灵接他们登船。岔路先生提供免费赌局与酒水，克里欧旁观赌局，拉斯科试用筹码却仍告失利，赌资由主人承担。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="24">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 岔路旅途</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第24回</span></p>
+<p class="摘">众人离开李欧蒙小屋，继续穿越沼泽。检查附在克里欧身上的干枯手掌后，他们发现诅咒仍将它与远方某个存在相连，却无法确定原主人的身份。夜间，鳄鱼群突袭，克里欧被巨鳄咬倒，经乌洛施法救起；合力击败鳄鱼后，众人拓下与木面具相似的厄运伎俩图纹。再次上路，他们在佣兵与僵尸的尸堆中找到河口之王的残缺命令，随即遭到乘船而来的食尸鬼与渡魂灵围攻。乌洛展开法阵，克里欧驱散部分敌人，众人终于击败渡魂灵，却无法操纵它留下的木船。继续步行后，他们抵达浊水湾，得知居民为躲避亡灵军队而迁入木堡，并随一位女占卜师入内。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="23">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 枯萎之臂</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第23回</span></p>
+<p class="摘">众人护送居民抵达柳沼村。阿黛拉透露，她为恢复丈夫的力量，与人形鳄鱼岔路先生交易，失去婚戒，左臂也随之枯萎；对方点名要与乌洛赌博。众人接下委托，向韦斯顿通报加雷斯死讯，听闻蜈蚣侵扰粮仓，又从画师加斯顿处追查传闻。采购后，他们乘车前往狐柳镇，得知岔路先生经营受邀才能登上的赌船。威廉交给他们范德尔徽章，玛莎赠克里欧防水靴。北行沼泽时，干枯手掌扑上克里欧，强制与他同调。河口巨兽随后袭来，众人将其击散，从残骸中发现巫术面具。诗蔻蒂终于完成小屋，一行人入内休息。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="22">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 教团末路</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第22回</span></p>
+<p class="摘">奥克从地面赶入圣坛，接连救醒拉斯科与诗蔻蒂。苦战中，雷纳希尔多次抵抗法术，最终被乌洛轰碎头颅。诗蔻蒂触碰遗剑，引出血焰蔷薇维菈克西丝；众人拒绝交易，拉斯科出枪后邪魔化血退去，血池暴涨，奥克在撤离中被尖刺杀死。地面起事亦代价惨重，铁爪已死，S先生交代战况后不久断气。众人搜查修道院，克里欧为囚徒遗体安灵，诗蔻蒂触发暗门陷阱，随后取得血仪式书。雷纳希尔日记揭示其堕落及与妻子决裂的往事。反抗者带回奥拉夫首级，委托护送居民。众人乘牛车返回柳沼村，尚未向韦斯顿报丧。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="21">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 血色圣坛</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第21回</span></p>
+<p class="摘">晨祷后，一名无血者教士秘密联络众人，提出反抗计划，请他们趁女巫时分击杀雷纳希尔。S先生、奥克和铁爪公爵转去支援地面起事，交出部分装备与钱财。克里欧获救后，与诗蔻蒂、乌洛、拉斯科假扮祭品进入血色圣坛。乌洛分散注意失败，拉斯科被压倒后以争辩创造突袭机会。众人重创院长，迫使其化为巨翼怪物，院长不断借圣脉与猩红教士反击。拉斯科倒下后被乌洛救醒，却再次被击倒；小魔鬼被斩杀，黑暗消散。乌洛继而救醒克里欧，后者趴地击散一名猩红教士。诗蔻蒂被院长击昏，乌洛的魔能爆也被避开，战局仍然胶着。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="20">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 忍辱负重</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第20回</span></p>
+<p class="摘">入教仪式结束，众人确认加雷斯已经死亡，诗蔻蒂索取遗体遭拒。晚宴后，拉斯科借教士长袍同行，奥克留房休息；诗蔻蒂与乌洛在二楼查出蔷薇烙印铭刻于灵魂、死后仍存，并取得圣脉与血色圣坛的线索。克里欧在贮藏室醒来，以肉钩割断绳索，喂醒一名被囚教徒，听说圣坛内的血腥景象，并获知入口在圣血大教堂祭坛处。他仍假装被绑，尚未与外界接头。诗蔻蒂、拉斯科与小魔鬼先后撬窗、撬门失败，铁爪公爵讨夜宵也未能进入厨房。众人只能过夜，次晨诗蔻蒂与乌洛前去晨祷，克里欧仍被关押，通往圣坛的调查尚待继续。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="19">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 入教仪式</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第19回</span></p>
+<p class="摘">拉斯科与克里欧先后潜入修道院，与众人在宿舍商议营救加雷斯。奥拉夫归还S先生的巨剑，并通知入教仪式将先于晚宴举行。教士把加雷斯抬上祭坛，乌洛命魔宠扯落吊灯却未打断祈祷。奥克化蛛探查二楼缮写室，只找到教义解说；克里欧则听到教徒向往成为无血者。仪式开始，克里欧投掷燃烧瓶，独遭猎犬与教士攻击，昏迷被囚。拉斯科试图破窗，却被无形屏障挡住，只得逃走。乌洛、S先生和铁爪公爵喝下加雷斯的血，脖颈出现蔷薇印记。奥克吐血化蛛藏匿，诗蔻蒂施法脱身被制止，少量饮血后也留下淡印。她辨出印记能供教团追踪。众人尚未脱离修道院，加雷斯的最终生死未明。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="18">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 血焰修道院</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第18回</span></p>
+<p class="摘">五人在宿舍密议潜入与退路。S先生砍取荆棘时引来守卫，巨剑遭扣；奥克试烧失败，变成蜘蛛探墙外，发现陡峭山崖。夜间净化仪式中，五名俘虏选择皈依，最后一人被焚烧。奥克与院长交谈，诗蔻蒂和S先生潜入厨房，撬坏内门锁后撤出。猎团送来新俘，乌洛的隐形魔宠跟进贮藏室，在尸堆中发现昏迷、无法进食的加雷斯。众人商讨营救与搬运，尚未行动。次日上午，他们参与晨祷，奥拉夫答应协商归还巨剑，并表露对猎团做法的不满。S先生提出观察谁开贮藏室，寻找窃取钥匙的机会；队伍继续筹划撤离，等待午间动静与剑的消息。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="17">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 拂晓之门</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第17回</span></p>
+<p class="摘">五人藏好板车，以有意皈依者的身份进入拂晓之门。接引教士安排免费住宿，格鲁伯透露净化资格由院长决定，并提醒教团禁忌。乌洛的魔宠侦察未有收获，诗蔻蒂占卜参加仪式的吉凶，得到“无”。翌日，众人请求参观修道院，虽引来怀疑，仍获木制通行证。在山上，兰德斯介绍猎团抓捕的不虔诚者与蝙蝠猎犬。五人入院旁听奥拉夫讲道、学习祈祷，重遇赠书骑士，得知他仍在寻找梅琳娜。奥拉夫亲自带路，破例让非人来客未受净化便入住、穿教士服，并邀其观摩今晚仪式，同时禁止擅上二楼。众人在外廷发现可攀墙的藤蔓与石块，没有攀爬，也没有穿越荆棘；加雷斯的下落仍未查明。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="16">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 失踪的朝圣者</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第16回</span></p>
+<p class="摘">韦斯顿请众人前往拂晓之门，查找失踪的光明歌者加雷斯。他转述梅琳娜遭追捕逃回的经历，却无力提供金钱报酬。众人接受委托，到邮局问清拂晓之门、记忆之眠疗养院和沉沦岔路的路线。旅馆夜里，奥克挎包里的暗影潜妖袭击乌洛；翌日韦斯顿替他疗伤。救人与探矿的卜筮都得凶兆，众人仍决定先救人。S先生买下两轮货车，以幽灵马拉队伍西行，渡过银铃河，靠奥克找到的捷径穿越密林。途中潜妖再度触发警报，剔骨秃鹫又在午夜袭营，将诗蔻蒂抓起摔伤。伙伴们掩护、治疗并重创大鸟，大鸟最终负伤逃走。补足休息后，五人来到镇外山坡，望见崖上修道院，商量假扮信徒入镇，尚未与教团接触。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="15">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 暂且休息</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第15回</span></p>
+<p class="摘">众人在兰特里家休息后参加狐柳庆功宴，村民敬酒致谢，公爵的特制香水闹出笑话。奥克为没能救下乔纳而困扰，诗蔻蒂以琴声陪伴；夜里，奥克阅读《蔷薇圣约》。次日，五人与迁居村民乘车返回柳沼，路遇运送棺材的莫莉。复命后，他们收到狐柳村民与领主的报酬，得知封闭多年的窸影矿井可能重开，领取幽谷地图。甘霖修女准备援助狐柳，并告知北方朽鹿森林的德鲁伊可能会回生术。阿黛拉与韦斯顿约他们晚间到废弃教堂详谈。众人购置银铃铛、盾牌和药材，尚未开始炼药，又到谢德殡仪馆等候莫莉，得知公墓守墓人的名字。告别时，晚间的约定尚未到来。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="14">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 走出迷宫</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第14回</span></p>
+<p class="摘">劳姆的攻击不断击倒众人，老杰里科燃烧最后的生命力，让他们重新振作。琴声停止后，恶魔恢复力量，飞上高空。诗蔻蒂施下溃心低语，奥克用缠枝将它拽落，S先生与公爵接连挥剑劈斧，终于终结苦战。老杰里科现身致谢、鞠躬消散，迷雾与诅咒随之消退。乌洛触碰遗留的琥珀鸟笼，躯干被其取代。众人重返磨坊，安葬乔纳与艾萨克的遗体。奥克化蛇旁听村民坦白秘密，遇见仍盼父亲归来的莉萨。返回时，威廉为队伍解围，答应照顾孩子、转交家当，并提出庆功宴与写信表功。众人却隐瞒艾萨克的死讯，又向玛莎谎称他已逃离。她信以为真，将艾萨克为阿德莱德制作的吊坠交给S先生，请将来转交；众人留在家宅休息，尚未赴宴或返回复命。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="13">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 邪恶收成</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第13回</span></p>
+<p class="摘">伪装成村民的稻草怪袭击后散去，众人在玉米迷宫继续献出秘密，终于找到被囚的老杰里科。劳姆破出稻草人的胸膛，以鸦魔、风墙和秘密低语重创众人，并接连吞下琥珀眼乌鸦。公爵与诗蔻蒂苦撑时，老杰里科反抗了它。班卓琴自行奏起《维吉尔的鸟笼》，众人看见稻草人从遭受排斥到融入狐柳、与阿德莱德结交，以及被噩梦和歪笑男子引向仪式的往事。琥珀色稻草使倒下的同伴重新站起，琴声又压制劳姆飞行。恶魔借献出的秘密转移伤害，公爵和诗蔻蒂先后倒下，乌洛救起诗蔻蒂，保住琴声。老杰里科耗尽最后力量，再次唤醒公爵和奥克。劳姆的秘密攻击受到琴声压制，双方仍在麦田怪圈中苦战，本回停在尚未分出胜负的交锋中。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="12">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 乌鸦田野</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第12回</span></p>
+<p class="摘">众人继续调查老磨坊地窖，诗蔻蒂取得班卓琴并完成同调。乌洛借魔宠发现乔纳正变成稻草人，一行人休息后将他移入地窖。图书馆里，紧抱手抄本的稻草人挤住诗蔻蒂；她挣脱后留下蟾蜍脸石头，众人取得《维吉尔的鸟笼》和老杰里科今年获村民身份的证明。歌词与艾萨克胸腔中的歌声相似，试奏却引来异动。返回兰特里家宅，他们劝解玛莎与威廉的争吵，得知艾萨克身世，却暂时隐瞒他的死讯。玛莎认出手抄本是镇长给老杰里科的礼物。休息后，稻草人已围到房屋警报边缘。众人进入玉米田，被狂风吹散，试用虚假秘密换取指引。S先生独遇女人脸鸦魔，追赶时遭迷雾袭击，后来循痕退出；同伴也陆续返回，身体出现稻草人化迹象。第二次入田，他们献出真实的硬币结果，仍在田中迷路。奥克献出部分灵魂早已离体的秘密，终于获得指路。空地上两名貌似耶利米和威廉的受困者似乎全由稻草构成，在S先生靠近查看时，分别向诗蔻蒂和乌洛发起袭击。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="11">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 老磨坊</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第11回</span></p>
+<p class="摘">众人暂缓进入玉米田，随乔纳前往肉铺。乌洛派隐形魔宠跟入后室，发现乔纳试图烧毁带血手印的头骨与谷物束；争抢之后，布包被毁，肉铺地下室也起了火，诗蔻蒂仍收起部分骨片。一行人灭火后转赴兰特里家宅，在阿德莱德房间找到她为弟弟艾萨克制作的空吊坠盒。玛莎提供磨坊线索，铁爪公爵留下照看村民，其余人带乔纳重返镇上。乔纳在逼问中吐露劳姆之名；诗蔻蒂读到他对巨眼阴影的恐惧，与玉米田所见相似。乔纳最终承认，自己因嫉妒威廉而在玉米迷宫交出秘密，取得诅咒田地与牲畜的仪式，却说仪式未曾奏效。众人下到磨坊地窖，发现艾萨克的尸体。诗蔻蒂驯服拼接渡鸦，众人又取出死者握着的纸条，读到约他来此的邀约。鸦魔与鸦群从尸体中冲出，尖叫和近身袭击令同伴反复倒下，乌洛以黑暗术与苍翠赠礼支撑战局。鸦魔被击杀后，鸦群仍几乎压倒众人，最终由奥克重新施展月华之光，将其烧成灰烬。奥克稳定同伴伤势，众人悠悠转醒，仍待继续查明狐柳诅咒。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="10">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 狐柳村</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第10回</span></p>
+<p class="摘">前往狐柳途中，威廉讲述老杰里科消失、村民被稻草人替代的怪事。夜宿时，血焰教团骑士追查梅琳娜，奥克接下《蔷薇圣约》，应付过盘问。次晨马匹被撕掉头颅，众人徒步前行；再度扎营后，守夜的小魔鬼被利爪杀死，乌洛怀疑奥克包里的暗影潜妖。抵达狐柳时，磨坊、商店和市政厅失火，稻草人在火中互殴并攻击救火者。众人合力提水扑火，救醒玛莎和乔纳，逼出打斗碰倒提灯的经过，却仍无法确定村民失踪原因。玛莎的长女阿德莱德遭乔纳指控，众人到防风灯旅馆寻找她，只找到稻草人及藏在地下室的钱袋。袋上羽毛黑币被乌洛触碰，碎作玉米粒，传来关于母亲与归还之物的低语。玛莎指向女儿常去的田地，众人派马与魔宠探路；玉米田中的巨眼要求揭露秘密，小魔鬼绕行后却回到原处。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="9">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 一切如旧</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第9回</span></p>
+<p class="摘">歪屋恢复原貌，乌洛救醒铁爪公爵，菲利普向众人赠金致谢，再邀晚宴。众人返旅馆休整，从艾达口中得知理发师兰道尔曾喂养黄鼬。铁爪在店内清理皮毛，乌洛借魔宠、奥克化蜘蛛潜入楼上，只查出消毒私酒与医疗记录。屋后的废牙和黄鼬足迹延伸向村中多户，未找到唯一源头。诗蔻蒂和铁爪转访针锋时刻，追问女裁缝的疤痕，却惹得对方不悦。广场上，耶利米与威廉为狐柳村失踪、稻草人诅咒求援；老锈听见鬼婆之死，警告姐妹复仇，随后追逐绿丝带，在奥克提到弗朗西斯时昏倒。晚宴中，菲利普出资请众人调查狐柳，自己留下寻找恢复力量的线索。丹妮讲述吊颈幻象，诗蔻蒂探查小壳，只读到它保护女孩的表层思想便收手。众人答应与农民同行，次晨乘车离开柳沼村。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="8">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 不再闹鬼</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第8回</span></p>
+<p class="摘">S先生用绿丝带救活诗蔻蒂，众人紧急休整后继续搜寻歪屋。浴室涌出鲜血，将众人困在其中，S先生最终破门脱困，铁爪公爵拾得木鸭。三楼育儿室的玩偶藏着邪魔，众人将它们消灭，安抚幽灵婴儿，取得泰迪熊。在图书室，灰猫索取故事，《洛克伍德家族史》则揭露了维斯拉来访后的一家惨剧。铁爪从棕熊标本中解放女子，女子消失后留下一枚银发夹；诗蔻蒂随后被魅惑袭击同伴，遭制伏后失去这段记忆。六件信物解开阁楼屏障，众人发现菲利普被绑，伪装成阿黛拉的维斯拉发动袭击。黄鼬不断涌入，S先生与铁爪屡遭重创，奥克的暗影潜妖重伤鬼婆，乌洛最终以咒怨反击将她杀死。鬼婆化成牙齿，歪屋恢复原貌，木板上刻着葛洛柏·灰喉与斯托诺佳·黑刺两个名字。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="7">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 鬼宅探秘</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第7回</span></p>
+<p class="摘">众人在音乐室遭黄鼬袭击，乌洛以艾嘉西斯之铠消灭余敌，诗蔻蒂用琴声引导管家幽魂，得到断裂琴键。二楼落地钟带来恐慌与更多黄鼬，诗蔻蒂拆毁钟芯、取得金怀表，却在战斗中倒下，幸得奥克救治。探索儿童房时，众人应木偶请求搜索怪物，拉出并击败暗影潜妖，奥克取得旧挎包，S先生带走木偶。主卧的日记记载了菲利普失去力量后的恐惧，以及山谷中几处地点的消息。众人撕开床单，没有找到领主，反遭黄鼬伏击。隐形的强敌杀死诗蔻蒂，S先生将其斩杀，却又被余下黄鼬拼死攻击，昏迷倒地。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="6">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 歪屋</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第6回</span></p>
+<p class="摘">众人借通灵板举行降灵会，得到宴会厅方向、领主夫妇遇险及信物等零碎提示。探索餐厅时，食物与桌布接连显露危险，众人击败桌布与赭冻怪，S先生从食物中得到金戒指。厨房烤炉释放燃烧亡魂，众人承受气浪后查看残骸，未找到更多东西。温室里的佩特妮娅反复遗忘谈话，拒绝交出丈夫所赠茶杯。众人返回画廊，乌洛试填孔雀左眼，引发雕像攻击；奥克与诗蔻蒂遭石化，铁爪公爵击碎孔雀后，乌洛用血石将两人救回。外面的雷暴阻断离开尝试。S先生再度说服佩特妮娅，接过茶杯，答应尽力救她的孩子；她消失后留下绿丝带。众人在温室短休，随后打开音乐室，刺耳琴声唤出镜中幽灵舞者，S先生与铁爪公爵陷入不受控制的狂舞。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="5">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 不祥的邀请</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第5回</span></p>
+<p class="摘">众人在广场结识铁爪公爵，听见老锈念叨歪曲女王与洛克伍德，又收到丹妮关于危险的警告。废弃教堂的牧师韦斯顿宣讲光明歌者，并告知老派泰默之屋本身就是活物，焚烧也未奏效。中午，阿黛拉请求众人寻找恢复菲利普力量的方法，为铁爪公爵抽出审判牌。众人随后买锤拆墙，惊醒恐怖屋；卡塔利亚死亡，S先生与诗蔻蒂先后被击倒。幸存者救走诗蔻蒂，在铁爪公爵的安全屋短休。赴宴途中，他们认识邮局长与庄园管家一家，抵达大宅时却见庄园化作歪屋。诗蔻蒂从歪曲者思想中看到杀人与上吊的片段。进入宅内后，众人发现异常画像，击退爬出画框的鼠群，又在画廊辨出共同署名、三种动物与缺眼孔雀雕像。探索继续到客厅，一块刻着AD的小板摆在通灵板上。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="4">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 柳沼惊魂</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第4回</span></p>
+<p class="摘">众人短休后随菲利普夫妇抵达柳沼村，在奠基者广场目睹狼群分食祭品、众面之橡饮血生出人脸的仪式，随后受到镇长温德尔迎接。领主夫妇前往庄园，赠给同行者旅费并邀请他们次日晚餐。五人在绿荫女王旅馆住下，又去书店与贸易站打听村史、买地图、出售物品。误入东边的老派泰默之屋后，诗蔻蒂以侦测魔法查探，强烈灵光使她暂时失明，房屋随即扭曲袭击众人。他们从窗户逃出，带伤回旅馆过夜。次日，五人问过坐骑与药剂的价格，再访镇长，得知几年前有孩子在旧居民区的屋子中失踪，搜寻和请人查验都没有结果；镇长还提到狐柳村欠收、幽谷生活吃紧。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="3">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 脱离幽轨</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第3回</span></p>
+<p class="摘">众人搜过行李车厢，在菲利普的帮助下恢复伤疲，将炽热铁环送还小丑少女，使她与虎魂一同消散。列车随后剧烈失控，漂泊客请他们检查煤水车。众人与被阴影侵染的魂焰司炉交战，凡恩被烧得只剩尸骨，诗蔻蒂最终击散敌人，却未能阻止列车坠毁。五名幸存者在歪曲之月下休整，又帮漂泊客找齐散落的魂罐。重启时，青黑阴影侵入火车头，机车异变成鬼祟构装。众人奋战，乌洛打掉最后一个可供它吞噬的祟魂，诗蔻蒂飞下高空救起乌洛，S先生最终挥剑击破车头邪异的面孔。列车自行修复，却载着漂泊客离开，留下幸存者。领主夫妇赠出物品，带领众人前往附近的柳沼村。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 祟魂之歌</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">小丑少女承认自己放走老虎，害死了马戏团同伴，希望众人把野兽抓回。树人奥克趁列车短暂离开幽幕，破窗登车并加入队伍。众人在餐车以蟾蜍脸石头解开男孩的心结，又在邮政车厢得知老水手想再看大海。来到休闲车厢后，他们结识永夜领主夫妇，以留声机的音乐让歌女完成最后一场表演，并接受阿黛拉的塔罗占卜。S先生带走的海岸风景画满足了水手的愿望，绿色烟雾却又逃往别处。在行李车厢，众人用幻影食物超度饥饿囚犯，随后惊醒老虎，与它陷入苦战。乌洛、奥克接连倒下，凡恩以圣疗救人，最终巨剑斩散虎魂，野兽卷入炽热铁环。凡恩忍着灼伤收起铁环，众人救醒乌洛，准备回去找小丑少女。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="歪曲之月" data-期团="1期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 迷雾列车</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>歪曲之月 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">五名各怀目的的旅人在迷雾中的废弃车站得到神秘车票，先后登上漂泊客掌管的幽灯特快列车。“S先生”与诗蔻蒂在车上重逢卡塔利亚，也结识乌洛和凡恩。旅途刚开始，幻影跳车客便打碎车窗，使两名幽灵乘客受雾气侵染而发狂。众人击败敌人，却发现诡异烟雾钻入其他车厢；漂泊客无力离开驾驶岗位，只能请他们设法超度受侵染的祟魂。进入卧铺车厢后，众人找到留声机，并以礼服、说辞与法术说服思念丈夫的少女幽魂，使她安心消散。随后，他们来到马戏车厢，诗蔻蒂从愚人节海报得知柳沼村的地址，“S先生”又从自行奏响的留声机中看见陌生的预言。众人正研究声音来源，一名戴铃铛丑角帽的小丑少女出现在头顶，在天花板上翻滚。</p>
+<p class="读"><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="战役记录" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">深水城：龙金劫 1期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 37 回，最新一回「奇瓶混合物」</span></p>
+<p class="摘">小队因救回雷纳·无烬与福卢恩·布拉格玛取得巨魔颅骨大宅，召回幽魂利夫后筹备重开酒馆。卡萨兰特夫妇称魔鬼契约威胁双胞胎，需以龙金补足解咒费用；五人收下活动资金并接受合作，但契约说法未独立核实，筹资与解咒仍未完成。达拉哈尔死于大宅外爆炸，其死者交谈把戈罗尔之石指为宝库关键；小队循线进入格拉汉德庄园，经历雅拉死亡、秘偶弗雷携石逃离的冲突，再由周鸲与洛加尔·诺里克修斯借狮鹫骑士协助追回石头。石头仍缺3枚眼睛，宝库尚未找到；利夫后来接下的是铅盒，不能仅凭此确认石头现置其中。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="37">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">第37回 奇瓶混合物</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第37回</span></p>
+<p class="摘">离开黄色尖顶后，五人颈上还带着飞翔黑蛇的印记。卡门看不透它如何运作，一行人按戴面具的男人留下的指引，到奇瓶混合物求援。他们用雾滩的情报说服斯齐莫·奇瓶借出人手，约在口渴的水手接头。和去酒馆的两人分开后，芙蕾雅一行在眼球糖果店买下样品，遇到上午救过的薇瑞达，并约好改日登船。卡门和周鸲潜回雾滩，看见守着机器的老妇人已拆到一半。卡门击碎小屋下铁舱的舱门，海水灌进舱内，老妇人收拾东西后从门口消失。此时芙蕾雅在酒馆见到了杰克一行。众人移到约定的码头边，等猫头鹰报信；杰克的同伴带回五瓶易容药水，交给了芙蕾雅。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="36">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">第36回 黄色尖顶</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第36回</span></p>
+<p class="摘">小队搁下借散塔林会介入雾滩冲突的计划，先往黄色尖顶调查。途中大市场失火，五人救下精灵演员薇瑞达，又从烟花商贩口中问出眼球糖果店的线索。抵塔后，芙蕾雅窃听到班恩教会与曼松结盟的消息；格拉汉德家的人突然来访，迫使众人躲入地窖。来人还在逼近，他们打开秘法锁，发现传送法阵与一张涉及报纸出版商的纸条，正要借法阵脱身，曼松却从中现身。他用力场墙制服众人，读取赫尔思想，得知小队接触过戈罗尔之石。洛加尔以同加莱斯特·银鬃的合作关系争取活路，五人仍被迫吞下飞蛇，接受监视印记与搜集石头、眼睛的要求。曼松留下药剂店的援助途径后离开，小队搜走两只纸鹤，转往奇瓶混合物寻求药水。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="35">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 再访雾滩</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第35回</span></p>
+<p class="摘">离开由加莱斯特接管的肉铺地下现场后，小队趁夜前往雾滩，追寻潜水艇与武器走私的线索。他们循着屋顶黑影前行，退路上的箱墙却藏着引线，散出可燃物的气味。众人分头行动，洛加尔、赫尔与芙蕾雅被持弩佣兵包围，交付30GP才得以离开；卡门和周鸲则找到海边木屋，由隐形的卡门窃听到三名卓尔威胁一位老妇人，并留下翌日再来的最后通牒。两人留下定位用的耐火衬衫，游海撤回。次日来信带来周鸲的稿酬、荣泉的新戏宣传，以及内夫考特可能使用假身份的消息。小队筹划借散塔林会之力介入雾滩冲突，以虚构的特工加弗洛什名义拟定邀约。布洛克雷随后带工匠进宅，议定修缮方案，并邀他们参加剧院宣传；公司名称尚待众人尽快回复。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="34">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 肉铺</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第34回</span></p>
+<p class="摘">肉铺屠夫正要返回，赫尔用暗示术将他引开，周鸲则借隐形术进入地下。他沿下水道找到分装人肉与怪物肉的仓库，又经机关与正常肉类储藏室回到地面；赫尔和芙蕾雅跟踪屠夫来到特莱莎之屋，却没能认出那处房屋的来历。小队在口渴的水手歇脚时，又从香肠里闻出疑似类人生物肉的味道，接连醉倒的同伴却让他们耽搁了两个多小时。瑟拉库斯发现储藏间未锁，冲入后不再露面。周鸲带香肠报案未获即时支援，卡门进入地下，只见烧毁的木箱与尚未焚尽的遗骨，便分堆保存证据。赫尔卜筮追赶前路，得到凶兆，众人转而等待援手。洛加尔带加莱斯特·银鬃和城市哨兵赶来，银鬃怀疑现场与血财深坑的尸体处理有关，提醒小队提防珊娜萨公会报复，随后接管现场。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="33">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 回归日常Ⅳ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第33回</span></p>
+<p class="摘">城市哨兵将受伤的周鸲带去休养，洛加尔继续前往哈欠门酒馆，从旧交口中听说戈罗尔之石与三枚眼睛的关系，并获知黄色尖顶的可能位置。周鸲在哨所谈成互助，留在巨魔颅骨巷的同伴则在拜访铁匠时接下追查武器的请求，两边的调查都指向雾滩。洛加尔找到旧塔、确认门锁后返宅，与同伴会合，再一同前往码头区。他们先绕道探查传闻中的肉铺，卡门闻到了混在寻常肉味中的微弱人肉气息。洛加尔借进货之名与红龙裔屠夫交谈，趁对方出门，发现砧板桌下似乎可以活动的石砖。屠夫正往回走，他用心灵感应请同伴设法拖住对方。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="32">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 回归日常Ⅲ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第32回</span></p>
+<p class="摘">格拉汉德庄园事件后的中午，卡萨兰特家的管家带旅馆协会办事人登门。众人商议以公司名义经营巨魔颅骨大宅，决定加入协会，并得知附近新开了弗润的酿造。管家随后追问庄园冲突及绿色石头，洛加尔承认在场，却没有交代石头的去向。芙蕾雅、卡门与赫尔去新酒馆吃饭，为三个孩子解围，委托他们寻找瓦罗；埃莫克的果酒令人赞叹，合作邀请却遭拒绝，双方不欢而散。另一边，周鸲与洛加尔途中协助狮鹫骑士追人，堵住的女子重创周鸲后被扯下面具，原来是爱丝维蕾·罗兹纳。她攀上屋顶逃走，洛加尔追踪无果，直到城市哨兵赶来。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="31">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 追逐秘偶</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第31回</span></p>
+<p class="摘">洛加尔用物件定位术追索石头，与周鸲在猫头鹰引导下越墙追赶弗雷。留在庄园的赫尔、卡门与芙蕾雅制服一名卓尔，搜得黎博利的借款契约及贾拉索的指令，发现交货地址貌似与内夫考特的联络处相同。银鬃带哨兵到场，接收俘虏；奥隆德也被发现仍活着。屋顶追逐中，周鸲弩射秘偶，洛加尔借萨弗拉的狮鹫继续追击，以火焰箭打落石头。周鸲暗中携石撤回，弗雷被狮鹫制服后交由骑士带走。五人最终在巨魔颅骨大宅会合，细看石头上的三个凹槽，却没找到机关；酒馆修缮仍待推进。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="30">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 潜入庄园Ⅱ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第30回</span></p>
+<p class="摘">小队结束门厅战斗，搜得一封涉及第二只眼睛与黄色尖顶的信。探查一楼时，他们安抚了受惊游隼，带走有防护魔法的上锁巨著，并从奥隆德笔记中读到格拉汉德家对无烬之谜的调查。卡门借魔宠听见厄斯图尔逼问雅拉，众人制造援军幻声，趁暴徒破门发动突袭。卓尔随即闯入，以黑暗术遮蔽战场；黑暗散去时，雅拉已受致命伤，秘偶弗雷携绿色石头奔向阳台。洛加尔说动厄斯图尔暂时联手对付卓尔，又与周鸲商定追踪石头，先后下楼。此时真正的援军赶到，二楼的卓尔开始奔向阳台撤离。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="29">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 潜入庄园</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第29回</span></p>
+<p class="摘">芙蕾雅与周鸲赴约途中跟踪拉尔来到羞涩人鱼，在精灵外貌女伴的地底手语中辨出散塔林与石头的线索。另一边，卡门、赫尔和洛加尔听说疑似厄斯图尔带人去了格拉汉德庄园，又发现周围有人监视。卡门向银鬃求援，独自隐形入院，找到女佣尸体，遭影子般的犬追嗅后及时撤离。伙伴们在庄园外会合，收到稍后增援的回信，却决定先翻墙进去。他们经厨房发现更多死者，在门厅听见暴徒谈论逼问雅拉石头下落，随即发动突袭。几次法术落空后，赫尔与周鸲接连出手，其中一名暴徒遭到重创，战斗仍未结束。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="28">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 城中探秘</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第28回</span></p>
+<p class="摘">芙蕾雅在哈欠门三楼继续窃听，听见达维尔决定反向利用斯齐莫，也取得了关于格拉汉德、火球案与戈罗尔之石的情报。邦妮在门外的异常引起她怀疑，但杜尔南不愿透露。卡门召回跟踪马车的魔宠，发现下车者竟是半身人商人，却未能确定卡尔去向。随后，三弦要求以斗琴决定是否告知秘密。芙蕾雅落败，答应协助三弦追求邦妮，仍未解开疑点。与此同时，卡门、洛加尔和赫尔拜访银鬃，交换曼松、秘偶和双子塔等线索，商议调查格拉汉德的办法，取得不闹大动静、在职权范围内协助善后的承诺，也听到关于卡萨兰特家的警告。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="27">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 尔虞我诈</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第27回</span></p>
+<p class="摘">清晨，四名同伴从旅馆返回巨魔颅骨大宅，与芙蕾雅交换昨夜的经历，随后分头赴约。周鸲在神启之手圣堂取回改造的弩，其余人在哈欠门见到了表现陌生的邦妮，并再次遇见麦伦·战龙。自称内夫考特助理的卡尔对小队颇为了解，商谈秘偶时却没有解答格拉汉德家那具秘偶的外貌问题。双方未签契约，只约定后续配置资料与联络方式；卡尔离去后，卡门派猫头鹰跟踪。达维尔·星歌与三名伙伴随后到来，麦伦向楼下众人介绍他们的身份和散塔林会局势，芙蕾雅则在隐形术掩护下跟上楼，独自听见斯齐莫投靠曼松、持护符进入双子塔的说法，以及达维尔对帮派内斗与洗白计划的忧虑。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="26">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 码头狂欢</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第26回</span></p>
+<p class="摘">结束双子塔外的等候后，冒险者们重新梳理线索，决定到码头区调查海之少女嘉年华。周鸲先向卡萨兰特家寄出查询信，随后与众人观看秘偶表演，确认眼前两具秘偶都没有目击者描述的八字胡。芙蕾雅隐形接近夺目者号，发现三名疑似卓尔乘小舟离船，便通知同伴。其余四人追踪黑影，在暗巷听到贾拉索的问候与一名女性的声音，暴露后撤至北区旅馆。芙蕾雅则继续潜船，却失足落水，隐约看见船下红色巨物，逃到雾滩后请男孩引路，独自返回大宅。夜里，神秘女性出现在四人的旅馆房间，询问他们与达耶特佣兵团的关系，留下合作联络地址后离去。赫尔这才告诉同伴，来人正是莱拉·银手。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="25">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 神启之手</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第25回</span></p>
+<p class="摘">带着卡萨兰特家的介绍信，冒险者们来到神启之手圣堂，参观机械发明，并向高级技师瓦莉塔询问秘偶。她把众人带到屋顶，见到了在圣堂生活的秘偶尼姆。周鸲买下尼姆制作的秘偶探测器，又将手弩留下改装，约定次日来取。随后，瓦莉塔提供其他秘偶买家的名字，其中包括雅拉·格拉汉德，并答应代为联系内夫考特，转达约见意向。离开圣堂后，众人转赴克拉特双子塔，发现魔法屏障将建筑完全包裹，连机械鸟也无法穿过。卡门检查屏障未得结果，又让猫头鹰守望；他们在塔外等到傍晚，依然没见到有人出入。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="24">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 与虎谋皮</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第24回</span></p>
+<p class="摘">卡萨兰特夫妇向冒险者们披露家族与魔鬼的契约，愿以人脉和资金换取寻找龙金的帮助。长子的灵魂已经被收走，年幼双胞胎的期限也近在眼前；夫人希望凑齐巨额金钱，通过古籍中的仪式解除诅咒。众人答应合作，获得酒馆修缮的承诺、活动经费和写给贡德神殿及格拉汉德家的介绍信。席间，芙蕾雅还以幻术逗乐了孤独的孩子，答应再来探望。离开庄园后，他们分头赎回武器、添置镜片和施法材料；大宅中的利夫却提醒他们提防贵族，讲起宅院辗转抵债的往事。夜间采买结束，一行人约定翌日先去贡德神殿调查。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="23">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 火球</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第23回</span></p>
+<p class="摘">建城节后的清晨，巨魔颅骨大宅附近突发爆炸。众人救起重伤的厄斯图尔，发现疑似达拉卡的遗体与散塔林会纹身；目击者又提到屋顶上的铜木人偶，以及落入孩子手中的项链。城市哨兵接手调查后，法拉与书店主人的证言使厄斯图尔的说辞愈发可疑。赶往死者之城途中，众人遭散塔林会暴徒误袭，打败对方后继续赶路。永晓爵士在劝说下施展一次死者交谈，达拉卡透露偷自珊娜萨公会的戈罗尔之石是打开龙金宝库的关键，原想交给雷纳保管。领取报酬后，几人赴卡萨兰特庄园之约，卡门走上前准备自我介绍。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="22">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 贵族晚宴</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第22回</span></p>
+<p class="摘">建城节的晚宴上，雷纳带领五位朋友进入卡萨兰特庄园，自己与主人周旋，让同伴寻找魔鬼邪教的痕迹。芙蕾雅在图书馆见到家族肖像与迷雾之瓶，又从圣武士萨弗拉口中得知可疑哀嚎和长子失踪的消息；卡门结识护卫法师巴尼布斯，肩头隐形的渡鸦被当场抓出。罗兹纳家的争端使花园乱起来，卡门与芙蕾雅趁机寻找孩子，却撞上小魔鬼挟持双胞胎。众人协助救援，得到次日再访的邀请。宴后，赫尔向雷纳谈起达拉卡失联，雷纳则透露已经收到来信，约在次日上午会面。几人回到巨魔颅骨大宅过夜，清晨刚醒，门外便发生爆炸。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="21">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 建城节</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第21回</span></p>
+<p class="摘">卡门回忆昨夜与文森特的交易，得知奥咒卷册购自九层地狱，并被一只隐形的渡鸦样生物监视。回到发布会，芙蕾雅与洛加尔向瓦罗请教、签书。恩鲁索突然持火铳瞄准瓦罗，周鸲投镖示警，芙蕾雅用幻影遮护；枪弹击墙，刺客趁乱逃走。会后，瓦罗交出半颗铁丸，周鸲认出它与七面具剧院凶案相似，怀疑涉及卓尔；瓦罗又提起向荣泉求资遭拒、寄出难听信件的事。众人随嘉年华游行到码头，观看杂技与戏剧，周鸲挑战角斗士落败，随后与洛加尔、卡门、芙蕾雅参加轮盘，得到躺椅、耐火衬衫、戒指、次元袋与法袍。回宅后，洛加尔把躺椅交给利夫，众人短休，再到布兰达斯厅借旧礼服。雷纳交代调查分工、提醒低调，马车抵达卡萨兰特庄园，雷纳开门准备走向庄园。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="20">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 滴血匕首</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第20回</span></p>
+<p class="摘">四人出门前收到瓦罗的邀请函，随后到滴血匕首调查达拉卡。周鸲与芙蕾雅付费向夜班酒保打听，获悉其租房、无冬城货源和紫眼访客。芙蕾雅还演唱宣传新书，收到打赏。夜探时周鸲失足，引来巡逻队，洛加尔与赫尔用训诫同伴的说辞掩护；芙蕾雅独自入房，找到带雷纳名字的焚纸残片与代表死亡威胁的黑盘。众人回宅整理线索、休息，次晨再访酒馆。早班酒保透露已两天未往楼上送肉干，达拉卡大前天上午离开，细节在给红头发的信里，收信者身份仍未确定。众人赴斯帕伦特塔，赫尔沉迷新书，洛加尔观看长笛对奏，周鸲调解恩鲁索与警卫的争执。芙蕾雅在三楼找到匿名丑闻书并收进包里，发现书后可按下的部位，撤回按动打算，转向桌上书籍。发布会尚未正式开始。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="19">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 回归日常Ⅱ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第19回</span></p>
+<p class="摘">洛加尔在哈欠门求职未果，转而与瓦罗饮酒，得知建城节的新书发布会安排，醉醒后回大宅。赫尔获准节日休假，卡门在医疗之家留下学徒申请，周鸲继续撰稿。众人与留守的芙蕾雅会合，雷纳请他们赴卡萨兰特家晚宴，秘密调查邪教与军火资金的关联，并愿承担修缮前期的公会疏通费用。借款仍取决于调查结果。雷纳又讲述地脉迷城旧史、达耶特佣兵团与嘉年华的联系，众人随后梳理石头、噬脑怪和贵族等线索，决定分头行动。卡门到虎眼，付费听文森特讲利夫生前的酒馆衰败与坍塌事故，以麦伦遇害情报换回部分费用，又另付50金币，签下看不懂的魔法保密契约。文森特收起契约，刚提到自己在地狱时的经历，叙述便停在这里；其他人尚未展开滴血匕首酒馆的调查。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="18">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 回归日常</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第18回</span></p>
+<p class="摘">黑杖瓦婕拉赶到哈欠门，复活麦伦并收押噬脑怪。芙蕾雅的威吓迫使俘虏供出尼希卢尔的命令：刺探城中动向，寻找与龙金有关的带眼石头；城市哨兵和平民中也藏着同类。众人选择领取500金币，却未能向黑杖借到修缮款，只得到通过雷纳寻求帮助的建议。次日，卡门卖出奥术法器，得知克拉特双子塔的传闻，动身去药剂师公会。周鸲到报社撰稿，向盖克斯里交换黑毒蛇、荣泉及曼松的消息。赫尔检查无名遇刺女子，留下军用匕首，通报寄生者威胁。洛加尔从报纸读到变形怪与酸肉传闻。芙蕾雅同利夫商议酒馆经营，又去柯瑞隆之冠买花，询问法拉的性别；治疗药水太贵，她没有购买。回宅途中，一名红发蓝衣男子正向大宅走来。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="17">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 寄生的灰手</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第17回</span></p>
+<p class="摘">五人在哈欠门用餐时，其中三人意外听见蔚蓝之锋的心灵求救。芙蕾雅借敬酒近看战斧，得到“他是假的”的警告；周鸲以拼酒旧事试探，卡门暗查魔法，洛加尔则联络三弦。三弦暗示麦伦受噬脑怪控制，示意将他打晕，众人却险些因贸然动手遭老板驱逐。赫尔的命令术迫使麦伦丢斧，三弦与周鸲终于说动杜尔南援手。麦伦被制服后，寄生者破颅逃出，使他当场死亡。噬脑怪最终由周鸲留手击昏，赫尔维生术稳住，卡门将其捆绑。蔚蓝之锋讲述麦伦在颅骨港遭夺心魔尼希卢尔擒获、被用作间谍的经过。杜尔南说起两百多年前遇见同名夺心魔的往事，却不确定是否同一只。尸体与俘虏被锁进客房，众人短休等待，直到三弦带着黑杖瓦婕拉到场。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="16">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 辞旧迎新</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第16回</span></p>
+<p class="摘">卡门追查亡师与珊娜萨公会的关系，洛加尔寻找成名机会，芙蕾雅则奉命暗查卡门，三人在虎眼与周鸲、赫尔相识。莉莉寄来已解读的卷册并告别，黎博利回大宅后交出地契，悄然离开。新伙伴把镜子搬至一楼施行召唤，现身的却是旧酒馆老板利夫的幽魂。众人说服她协助重开酒馆，她要求一周内筹齐修缮资金，否则不再容忍他们。五人前往哈欠门，途中听见龙金藏在黑杖塔下及黑杖追杀灰色小队的传闻，尚未核实。瓦罗不在酒馆，赫尔留下求见口信；米尔特认可黑毒蛇调查勉强过关，告知海拉已被调往无冬城，并将派雷纳联络后续任务。周鸲收下治疗药水，众人点餐、闲聊，芙蕾雅试唱东方风格小调，邦妮端着食物向他们走来。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="15">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 黑毒蛇</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第15回</span></p>
+<p class="摘">小队继续追踪贵族马车，莉莉偷听到散塔林会与毒药价格，海拉却拦车质问，将大宅地址留给车内女子。她向城市哨兵投诉，海拉传送到屋顶避开追捕；周鸲以代为捉人的名义，问出她是爱丝维蕾·罗兹纳，并取得庄园地址。众人分头避险，赫尔与黎博利守夜，莉莉返回黑杖塔，周鸲借宿后在虎眼等人。海拉夜入报社，翌晨说服盖克斯里调查疑似黑毒蛇，获安全屋地址，随后到滴血匕首酒馆外监视。周鸲以情报换得会议室，另付10金币查荣泉资金来路；与赫尔、黎博利商量后，三人往黑杖塔寻找莉莉。莉莉读书受扰，散心时再受黑杖告诫，进酒馆听见囤积烟雾火药的传闻。黑毒蛇身份未获确证，小队尚未重新会合。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="14">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 地下交易</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第14回</span></p>
+<p class="摘">五人在风车塔击败画中移位兽，获卡莱恩认可，却仍须追查达拉哈尔及达格特的特工关系，才可能换取龙金线索。海拉与黎博利买鱼问路，得到滴血匕首酒馆地址后补觉；周鸲在报社继续写稿，接下克拉特双子塔异动的消息。赫尔途中遭巨蜘蛛袭击，没能救下被追赶的男子，将事件报告永晓爵士。莉莉继续破解卷册，林登认为书的文风出自魔鬼，警告她留意牧师朋友。晚间小队在捕神者雕像四周监视，伪装几经调整；莉莉追翼猫失败，周鸲认出斯齐莫后惊动对方，侏儒随即隐去身形。黎博利听到无形脚步趋近贵族马车，潜入车底，听见男女交易和钱袋、重物落地声。车子驶离后，他决定跟踪，赫尔答应通知同伴；交易者身份与黑毒蛇关联仍未确认。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="13">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 波谲云诡</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第13回</span></p>
+<p class="摘">盖克斯里带赫尔、周鸲与莉莉赴卡萨兰特晚宴，阿玛利亚否认黑毒蛇是自己的姐妹，透露翌晚捕神者雕像下的药剂交易，以及达耶特佣兵团潜入深水城的消息。三人随主编离开，到大市场确认雕像方位；莉莉独自回看联络记号，发现已被划去。赫尔约同伴翌日上午拜访画家后回家，周鸲则再度被噩梦困扰。守夜的海拉与黎博利发现掘墓者，追捕时遭噬脑怪反扑，最终仍让怪物逃入下水道。永晓爵士拒绝开墓排查，赠黎博利药水。第二天五人带水果进入风车塔，卡莱恩强调与达格特恩断义绝，要求他们战胜画中走出的移位兽，证明实力才肯继续谈。海拉已拔剑准备迎战，考验尚未分出胜负。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="12">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 流言蜚语</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第12回</span></p>
+<p class="摘">众人在报社等候时，从新报获悉码头区卓尔谋杀案的线索，莉莉则收到瓦斯帕来信，答应翌日上午拜访卡莱恩。盖克斯里得到卡萨兰特夫人的晚宴邀请，周鸲以撰写受龙专栏交换同行机会，并订下两套礼服。离开报社后，莉莉追捕翼猫未果，靠羽落术化解坠落，随后回黑杖塔补课，将卷册解读推进至一半；赫尔在墓园遭噬脑怪袭击，被哨兵救下，获赠药水，尸体按安排送往黑杖塔。留在报社的周鸲接下建城节后查访荣泉的委托，得知白貂悬赏，并听主编阐述办报信念。傍晚三人会合，与盖克斯里乘车进入庄园。阿玛利亚请主编介绍助手，会面刚刚开始，黑毒蛇的身份仍待查明。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="11">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 投石问路</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第11回</span></p>
+<p class="摘">小队离开虎眼侦探社后，周鸲收到凌晨会面的纸条。众人分头过夜：赫尔独守墓园，黎博利回家发现财物遭搜掠，莉莉在黑杖塔接下照看翼猫的任务；周鸲与海拉夜赴下水道，见到罗斯科，却因未带钱而没有买到盯梢者雇主的情报。翌日，海拉收到领主联盟密信，获悉格拉汉德家族涉嫌中转非法军火，黎博利则暗中放飞携信飞蛇。赴哈欠门酒馆途中，两名队员参加背人赛跑，均未获胜。酒馆里，周鸲向麦伦求情报碰壁，莉莉以黑杖委托取得沟通；米尔特要求小队在建城节前查明黑毒蛇身份。众人转往报社，以剧院命案交换旧案传闻，获知两代黑毒蛇的区别，却尚未找到真实身份。主编因紧急消息离席，黎博利靠门偷听，只听见声音远去。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="10">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 蛇鼠一窝</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第10回</span></p>
+<p class="摘">五人在七面具剧院观看瓦罗的戏剧，饰演假发索的男演员却在终幕真正毒发身亡。调查中，后台再遭暴徒袭击，黎博利被催眠烟雾迷倒后获救，众人取得眼形布片、旧匕首与毒药残粉。达维尔请他们保密查凶，并愿协助联络修宅公会。赴药剂店途中，海拉与黎博利救出五名半身人，赫尔却遭绑架者踩伤蛇尾。斯齐莫鉴定出高纯度卓尔毒药，闭店后被两人跟踪到南部区废塔。海拉凭货物说辞脱身，黎博利被扣押，翌日受雅女士胁迫签约、答应每日传递情报，又被夺走金币与魔法物品。归队后，众人向文森特支付两笔费用，获知鬼婆半位面与利夫往事，取得安赫杜的奥咒卷册。莉莉认出召唤仪式，开始研究，破译进度暂为1/10。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="9">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 暗潮涌动</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第9回</span></p>
+<p class="摘">海拉与周鸲在死者之城守夜，捉到一只挂有艾丽西亚·银星铭牌的白貂，暂时收养。另三人夜访画家卡兰的风车塔，敲门被拒，黎博利爬墙失手，由莉莉施法救下；哨兵赶来后，他借同伴掩护脱身。次日再访，牧师瓦斯帕虽愿传话，卡兰仍因雷纳的名字动怒，不肯见客。赫尔在墓园抓住受雇探查的沃尔卡，听出雇主可能与珊娜萨公会有关；莉莉则在课堂听到贵族魔鬼信仰的传闻。海拉、周鸲与黎博利向书店法师瑞沙尔求教，获知大宅曾涉儿童绑架案，坐落于位面夹缝，鬼婆艾格尼丝下落不明，但银镜内是谁仍无定论。五人下午到七面具剧院会合，参观后台时，黎博利撬锁查账，被保安抓住。老板达维尔·星歌看在瓦罗的交情上宽宥，演出延迟约十分钟后终于开始。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="8">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 深水城之夜</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第8回</span></p>
+<p class="摘">赫尔与黎博利补觉醒来，收到瓦罗补送的大宅钥匙及五张剧院票。两人穿过大市场，因宝石失窃案遭城市哨兵拦查；赫尔发现身上被藏了宝石，趁黎博利表演掩护将其踢入下水道，搜查后又返回找回，由黎博利保管。他们在嘉年华看见佐德船长击败黑猩猩，随后与同伴会合。莉莉取得建城节游行的邀约承诺，并侦测到船队周围繁杂的魔法灵光。众人错过戏剧，随林登返回黑杖塔，向瓦婕拉复命，得知城中谋杀案、路斯坎及达耶特佣兵团的调查方向，领到一件翻腾斗篷，也获建议向安民法师会询问妖精银镜。夜幕降临，海拉与周鸲去死者之城守夜，另外三人来到美之神殿享受水疗。短时护理结束，三人神清气爽地离开，尚未前往废塔。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="7">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 雾滩寻龙</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第7回</span></p>
+<p class="摘">众人来到死者之城，接下建城节前的夜巡差事。莉莉布置警报，赫尔与黎博利留下守夜，另外三人准备翌日护卫林登。前往黑杖塔时，海拉与周鸲抓住跟踪者，从他所画的老鼠记号怀疑到罗斯科。林登带三人前往雾滩，寻找青年青铜龙。男孩阿呆收钱引路，众人却在绕行间遭窃，在克拉肯的愚行号上与匪徒对峙。周鸲劫持并打晕阿呆，海拉威胁首领费尔南斯，正要谈妥，青铜龙的吐息使海拉与林登重伤倒下。莉莉质问巨龙贸然出手，换得药水救治。泽利法恩听完经过，逼匪徒归还钱财，随后提出搬离的条件：解决嘉年华船队附近、由卓尔守护的潜水艇。他交出联络银哨，也提供镜子可能涉及妖精魔法的线索。众人离开雾滩，暂未返回黑杖塔，而与林登一同来到嘉年华码头，看见角斗士将黑猩猩按倒。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="6">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 龙金暗流</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第6回</span></p>
+<p class="摘">入夜后，莉莉暗访散塔林会接头人，接到寻人画像，发现画中人与黎博利相似。海拉等人逛街吃饭，周鸲打听到药店；留宿大宅的三人同梦半精灵经营酒馆，只有海拉醒来后陷入力竭。次日，林登请莉莉与伙伴护送他探访深水湾青铜龙，约定翌日中午集合。赫尔得知死者之城发生盗尸案；海拉与黎博利花钱向三弦购买龙金传闻，得到画家卡莱恩的线索，也听到杜尔南的警告。周鸲求医未果，寻找深水山武僧也无收获，药剂师却提醒他小心文森特。众人会合，交换旧孤儿院往事及镜子的逐客留言，把银镜搬到一楼后，决定先查盗尸案。抵达死者之城，他们得知法师偏爱完整遗骸。莉莉提出寻找合适尸体布置警戒，永晓爵士尚在思索。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="5">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 闹鬼大宅</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第5回</span></p>
+<p class="摘">海拉与大宅内的三个孩子玩起冒险者游戏，随后众人邀请他们继续来访、考虑把这里当家。瓦罗带海丝特法官前来，五人共同签下产权，雷纳代付转让税。接收房屋后，众人发现地基开裂、楼板腐坏，四楼还有一面寄宿亡灵的银镜。黎博利砸碎镜面，赫尔施展驱散亡灵，都只使气息减弱；镜子被扔出窗外后，亡灵又回到四楼，银镜也恢复原状。黎博利认出镜子出自妖精之手，海拉留下寻求交谈的纸条，准备留宿。重开酒馆至少需1,000金币，众人为此发愁。此时埃莫克擅入大宅，企图低价收购，与楼下几人争执。侦探文森特出面调停，埃莫克留下5金币赔礼后离开；晚7点，房屋与亡灵的问题仍待解决。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="4">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 患难之交</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第4回</span></p>
+<p class="摘">众人护着饱受折磨的福卢恩，在据点内休息、搜查。莉莉得到染血法术书，密墙后的魔法却未能破解。探路时遇见的鼠人自称碎银闪避者成员，畏惧公会追查，带他们从秘密出口回到城中。雷纳请大家在羞涩人鱼会所住了一夜；翌晨，福卢恩返回哈欠门，与瓦罗重逢。瓦罗拿不出现金报酬，提出转让巨魔颅骨大宅，坦言宅内有闹鬼传闻，约好下午请法官见证。队伍暂时分开：海拉与黎博利请雷纳代卖战利品，又帮助黑杖塔学徒送书；周鸲喂鸟、暂停学徒工作；莉莉返校，课后遇到逃出的狮子；赫尔完成葬礼工作才动身。海拉与黎博利先到大宅，随后周鸲赶来。房中三个孩子正在扮演冒险者，海拉加入扮作坏人，把他们吓了一跳，产权手续尚未办理。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="3">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 下水道之战</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第3回</span></p>
+<p class="摘">雷纳带众人上楼，找回母亲留下的象牙吊坠盒。盒中空置的夹层，使他怀疑父亲曾在里面藏过与龙金有关的东西，而福卢恩可能因被珊娜萨公会认错身份，才遭到转移。城市哨兵随后闯入仓库，雷纳出面解围，队伍得以离开。众人循标记进入下水道，在莉莉与老鼠的帮助下找到道路，接连遭遇凝视者、地精、克兰茨及灰矮人。灰泥怪突然袭来，杀死灰矮人，也使黎博利倒下；获救后，队伍从克兰茨口中问出暗号与格鲁姆沙的位置。短休结束，他们进入大厅救人，却遭到夺心魔干预，雷纳被法术支配，反过来攻击同伴。夺心魔离去后，众人击败格鲁姆沙和噬脑怪，终于使雷纳挣脱控制。福卢恩已经救出，如何带着伤者离开据点，仍待下一步行动。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 紫瞳诡巷</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">众人沿着福卢恩失踪的线索走进老索布罗布的商店，与瓦罗介绍来的影灵海拉会合。店内的眼魔标本不仅带着魔法灵光，还会追随他们转动；面对追问，索布罗布显出恐惧，最终将客人赶走。一行人随后找到蜡烛巷的仓库，发现飞蛇尸体与血迹。仓库里传出的求饶和威胁声暗藏圈套，四名天狗借着伏击发难，周鸲一度失去意识，受赫尔治疗后才重新投入战斗。两名天狗死去，余下两名投降，交代珊娜萨公会将赤红头发的男子带进下水道，还用密室财宝换取活命。队伍放走俘虏，收拾财物时又在柴草间找到了雷纳·无烬。获救的贵族请求他们找回母亲留下的吊坠盒，并提出上楼查看；福卢恩仍不见踪影。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="深水城：龙金劫" data-期团="1期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 朋友患难</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>深水城：龙金劫 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">瓦罗的求援信把黎博利、赫尔、莉莉与周鸲召到哈欠门酒馆。他的酒友福卢恩整夜未归，最后现身于码头区的巨龙串烧酒馆，失踪也可能牵涉两大帮派为50万龙金展开的争斗。众人尚未出发，酒馆中的帮派冲突便被深井里爬出的巨魔打断；他们协助杜尔南击倒怪物，收下寻人的预付金。几番问路后，小队来到巨龙串烧酒馆，在古玩店招牌旁找到福卢恩的蓝珠独角兽吊坠。酒保透露，福卢恩曾与一名疑似雷纳·无烬的年轻人同行离开，身后还有散塔林会的人跟踪，并提及“蜡烛巷的蜡烛旁”这一聚会密语。四人应付过城市哨兵的盘问，莉莉走进对面的老索布罗布古玩店，队友也决定先随她探店，再循线寻找失踪者。</p>
+<p class="读"><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="战役记录" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">溟渊的呼唤 1期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 35 回，最新一回「月蚀」</span></p>
 <p class="摘">五名冒险者在吉高功业节结队，从翡翠石窟得到三祷之坠，在共同幻象中听见阿利克辛求救。商队南行遭炎魔袭击，众人护送普罗里克斯返回巴佐赞，又循求救线索进入叛神殿，带着神力碎片脱身。埃洛伊西亚把他们的调查引向安卡瑞尔。五人加入全视联盟，进入凯尔·莫罗。曾救下众人的奥拉菈说她为阿利克辛引过路，却认为他早已死去。</p>
-<ul class="签" aria-label="在队角色"><li>#米雪</li><li>#拉斐尔·弗里德里希</li><li>#弗洛塔拉</li><li>#朱利安·威尔斯</li><li>#瑞尔弗斯·步柏鸟</li></ul>
-<p class="计"><span>90 条故事线</span><span>1580 条线索</span><span>86 件未决事项</span><span>716 个对象术语</span></p>
-</div>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
 </article>
-<article class="文 t4" id="p4-1" style="--条:#717477;" aria-labelledby="p4-1t">
-<span class="锚" id="c4"></span><a class="封" href="风骸岛之龙/1期团/战役记录/【战役记录】风骸岛之龙%201期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>1期团</b><small>玄岩雾白</small></span></span></a>
-<div class="文体">
-<h2 id="p4-1t"><a href="风骸岛之龙/1期团/战役记录/【战役记录】风骸岛之龙%201期团.html" target="_blank" rel="noopener">风骸岛之龙　1期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 2 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「巨龙休息处」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 1492DR·枯萎之月·2日·白天</span></p>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="35">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 月蚀</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第35回</span></p>
+<p class="摘">五人继续围猎自称阿利克辛的底栖魔鱼。朱利安用静止力场缚住它，拉斐尔斩开它的伤口，弗洛塔拉指挥水元素剥去它满身的月蚀矿。魔鱼死后，遍地矿石突然共鸣，从鱼尸中浮出的晶石人影转瞬消散；几人的腐化又有加深。众人回瞭望塔休整，约两天后等来立梅尔，让他与加莱奥卡达接手收集矿石，再随奥拉菈离开。回到安卡瑞尔，他们看到茹蒂斯高悬白昼，水晶城堡已挤满病人。两位校长请五人去幸运奔流查红梦秘会的线索。朱利安在立梅尔的实验室找到三枚精炼月蚀矿，取一枚施法，把杰克的腐化压回初期，病床上的呼吸终于平稳起来。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="34">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 底栖魔鱼</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第34回</span></p>
+<p class="摘">瞭望塔下，米雪一声呼救把赶来赴约的玛吉吓得不轻。等旁人明白这只是个玩笑，两支队伍才开始商量怎样在塔外合力迎敌：艾优一行去拦衍体，米雪带着三祷之坠游出塔外，招来母体。魔鱼的目光隔着塔壁也能追上她。拉斐尔一剑劈开它的皮肉，露出体内的月蚀脉络，三只护卫母体的衍体随即把攻击转向了他。诗人和德鲁伊接连救起倒下的同伴；母体当着他们的面抽干一只衍体，用它的生命力修补伤口。众人只得分出人手，先除去剩下的护卫。眼前最后一只衍体死后，还带着伤的底栖魔鱼再次试图控制米雪，逼她亲手交出吊坠。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="33">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 瞭望塔</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第33回</span></p>
+<p class="摘">弗洛塔拉、瑞尔弗斯和拉斐尔去联盟大本营取剑，才听因赛特讲起信使带回的消息：地上的安卡瑞尔爆发了月蚀腐化，原本等着援军的学者们反被通知暂时撤回地上。三人带回杰克的月蚀长剑和三瓶水下呼吸药水；在最后垂柳酒馆，众人把长剑交给立梅尔提炼，带上已经精炼的一块月蚀矿，跟随奥拉菈去找伏击底栖魔鱼的地点。两天后，他们抵达瞭望塔，在塔外过了一夜。翌日众人入塔，听兽人祭司哈达莱讲起他与护卫守候的八百余年。米雪拿出的三祷之坠让他认出了昔日的守护者，也愿意为营救阿利克辛出一份力。他发动法阵，引出占据军械库的血鳍蛇鳗。众人在塔外杀死蛇鳗后，哈达莱用最后的力量打开地下入口。他与守卫一同消失，众人游进军械库，拉斐尔收下了霜铭长剑和警戒之盾。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="32">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 三次祈祷</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第32回</span></p>
+<p class="摘">众人借三祷之坠穿过屏障，进入至高之心神庙。月蚀水晶引发的幻象使空中的同伴陷入险境，朱利安用任意门将自己与弗洛塔拉带到祭坛旁。米雪把吊坠放上祭坛，令其升华，碎裂的水晶却使拉斐尔和弗洛塔拉染上月蚀腐化。阿利克辛的虚影请求他们进入溟渊、归还吊坠；神庙随后进水，众人逃出时又遭底栖魔鱼追赶。奥拉菈、对手小队与意外现身的立梅尔前来援救。对手小队留下殿后，众人随奥拉菈和立梅尔撤回最后垂柳酒馆。立梅尔说明假死缘由，以精炼矿石为弗洛塔拉压制腐化，并提出合作对付魔鱼。休整之后，众人从奥拉菈处得知瞭望塔可供设伏，决定先筹备材料与装备，再由她带路。米雪与朱利安留在酒馆，其余三人开始准备回大本营取剑。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="31">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 溺亡之城Ⅳ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第31回</span></p>
+<p class="摘">皇家图书馆中，朱利安同调黑曜石黏土板，与三名幽魂交谈，听他们讲述古城沉没、底栖魔鱼从溟渊裂隙出现及柯瑞隆封闭入口的往事。幽魂指出，高举三祷之坠便能进入至高之心神庙，但开路会惊动整座城与底栖魔鱼。朱利安按他们的请求解除束缚，随后将解除魔法后的泥板交给加莱奥卡达。众人返回皇家阅览室，以传讯石请求支援；休息后，米雪得到援军需筹备两周的答复，队伍决定自行前往神庙。加莱奥卡达被说服同行，却在入口外要求他们展示信物。米雪拿出三祷之坠后，她答应用幻术配合盾卫新月引开守卫。队伍趁机突袭留下的四只衍体，杀死三只，使另一只陷于催眠。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="30">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 溺亡之城Ⅲ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第30回</span></p>
+<p class="摘">众人抵达皇家招待所，与埃洛伊西亚和对手小队会合。埃洛伊西亚愿协查普罗里克斯的案子，条件是协助杀死底栖魔鱼，并指出其巢穴与迂回路线。她又称立梅尔是红梦秘会创始人，使众人怀疑教授之死。队伍在楼上发现仅能再用一次的传送法阵，休整后进入，抵达皇家阅览室，遇见钴魂书院学者加莱奥卡达。她提出为众人带路，换取他们寻找黑曜石黏土板，并谈及底栖魔鱼可能受阿利克辛意志污染。经历魔鱼的心灵冲击后，众人短休，再随她深入海底。抵达皇家图书馆后，队伍避开幽魂潜入，朱利安找到泥板，读到阿利克辛调停精灵与兽人的往事，又见到古城遭长矛袭击的景象。视野恢复时，三个幽魂已将他环绕。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="29">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 溺亡之城Ⅱ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第29回</span></p>
+<p class="摘">众人回到初蚀酒馆，结识了格里兹的学生朱利安。他在诚实之域中说明同行目的，获准加入队伍。杰克却突然昏迷，红疹从右臂蔓延至脸部，三祷之坠也从胸前脱落。格里兹将他留在水晶城堡静养，建议同伴向因赛特求助。米雪佩戴并同调吊坠，次日与众人、朱利安重返凯尔·莫罗。因赛特未能提供治愈方法，只指出皇家图书馆的加莱奥卡达或许更了解月蚀矿。队伍按原约先赴皇家招待所，途中遭两只底栖魔鱼衍体与两只蛇口蛮蟹袭击。众人击倒两只衍体和一只蛮蟹，收取蟹肉与触手样本，留下仍受催眠的另一只，继续赶路。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="28">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 不白之冤</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第28回</span></p>
+<p class="摘">众人按约来到暮林家，见到了人民之手的克瑞斯。她承认受雇偷戒指、胁迫普罗里克斯投瓶并尝试灭口，却不肯透露客户身份，只指引他们调查骨园。瑞罗萨认出购买回声瓶的客人有普罗里克斯的相貌，而普罗里克斯对买瓶一事茫然，称录音正被用来指控自己。寻找教授的途中，众人得知立梅尔已死在水晶城堡，现场还留下余萨夫的血字，普罗里克斯随即被欧德之手带走。取得詹姆斯校长许可后，队伍检查尸体和实验室，发现体内的月蚀矿结晶，没有找到小包和完整样本，又从报告追出皇家招待所及两名特工的线索。埃洛伊西亚约他们三天后在地下会面；重返溺亡之城之前，众人合资买下善泳戒指，交给拉斐尔。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="27">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 追凶</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第27回</span></p>
+<p class="摘">生命穹顶的隐形追猎者仍在逼近立梅尔。众人合力护住教授，以雷电、长剑与至圣斩击退敌人，教授仓促放出的火球却也烧毁了周围植物。为了避险，他们护送他前往老克鲁克之家，得知袭击可能牵涉一枚以月蚀矿制成的赤红狂怒戒指。古酒终于以300金币出手，新的疑问却将他们带回初蚀酒馆。普罗里克斯讲述受窃贼胁迫的经过，艾优提供的信纸线索又指向人民之手。众人连夜拜访暮林，约定翌日下午会见相关成员。可在赴约之前，奇异歌声与腐化幻象再次袭来，米雪、弗洛塔拉和杰克身上出现异常。拉斐尔用圣疗缓解了症状，众人休整后再赴暮林家，发现门已敞开，屋内有人交谈，便决定进去。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="26">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 暂离</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第26回</span></p>
+<p class="摘">三瓶带有三祷之坠纹饰的古酒，让队伍还清了奥拉菈的救命之恩。可深海高压仍压在身上，想在最后垂柳酒馆多住一晚，又得面对昂贵的酒价。众人买下两瓶古酒，换得通向联盟大本营的近路，却在碎石间惊动哀恸鱼群。两次逃脱未果，他们只得合力杀出，再返回地表休整，设法卖酒筹措水下行动的装备。普罗里克斯推荐的立梅尔教授愿意出价，却没有满足众人的期望。正当他们准备另寻买家，生命穹顶里的一阵风唤起了皇家招待所的记忆。弗洛塔拉看见普罗里克斯藏在远处，尚未来得及说清，隐形的袭击者已经扑来。立梅尔遭袭倒地，伤处渗出鲜血。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="25">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 古代精灵</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第25回</span></p>
+<p class="摘">皇家招待所的隐形追猎者仍在围攻众人，弗洛塔拉接连重伤，靠月华之光与治疗苦撑。米雪震慑敌人，拉斐尔凭识破隐形与长柄刀接连杀死两只追猎者，队伍终于得以整顿。然而离开结界后，深海高压立刻考验着每个人。通往塔楼的路上，三只古籍中的噬光突袭队伍，吞噬圣光、释放光耀，几乎把所有人打倒。绝境中的杰克又看见神殿与蓝肤精灵的幻象，随后全队被绳索弩矢拖离战场。救命者正是最后垂柳酒馆的奥拉菈。这位古代精灵谈起与阿利克辛的旧识，也以等价交换索取报酬。养伤后，众人随她进入酒窖，开始寻找三瓶刻有三祷之坠纹饰的古代美酒。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="24">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 溺亡之城</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第24回</span></p>
+<p class="摘">结界通道里的蛇口蛮蟹接连围攻米雪，几乎将她杀死。伙伴们合力击败怪物，救醒同伴，继续赶往全视联盟的大本营。短暂休整后，杰克把月蚀长剑交给科索特研究，换了一把普通长剑暂用；因赛特则向众人讲述溟渊探索者失踪的经过，以及那头自称阿利克辛的底栖魔鱼。三祷之坠令这位学者震惊，也让她建议队伍去拜访古城幸存者奥拉菈。带着传讯石与查看哨塔基石的嘱托，他们再度踏上蓝光通道，先来到皇家招待所。拉斐尔在废墟中受到仇恨低语影响，米雪又遭无形之物推落高处。两只隐形追猎者发动袭击，众人难以看清敌人，米雪只得凭感官反复震慑其中一只，战斗仍在继续。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="23">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 全视联盟</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第23回</span></p>
+<p class="摘">五人将裂纹未消的大理石象交给水晶城堡门卫乔尔·拉希德，留在门外等候詹姆斯校长归来。校长发下全视联盟徽章，并介绍凯尔·莫罗的结界通道、补给据点与溟渊入口：曾进入那道防护罩的人，至今无人返回。五人决定先休整，向普罗里克斯打听因赛特教授，补充药水后回初蚀长休。翌日，他们凭徽章通过深坑守卫，乘升降梯抵达地下17000尺，结识守门兽人格尔塔各，沿蓝光通道向联盟大本营行进。米雪试探海水压力后，巨大鱼影带来的心灵浪潮袭向众人；其他人摆脱了影响，瑞尔弗斯却仍被其中的愤怒裹挟。通道灵光摇曳之际，三只蛇口蛮蟹闯入。五人迎战，拉斐尔借不谐低语引出的机会施展至圣斩，战斗尚未结束，大本营仍在前方。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="22">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 赌场劫案</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第22回</span></p>
+<p class="摘">五人前往幸运奔流勘察，寄存武器后逐层查看，怀疑三楼石柱内藏着金库。艾优小队到场后，睦邻与男赌客的争执引起骚乱；杰克察觉隐形人，德莫特施法指出其位置，米雪击中后，那人却穿入石柱。瑞尔弗斯找出钥匙孔，赌场清场并请来阿蒂玛，开库时已少了大量金币、珠宝及一瓶高等隐形药水。众人未捉到贼，经交涉收下跑腿费，取装备时又发现真主管哈文被绑在柜中。回到初蚀，普罗里克斯带来入盟考验：从骨园取回失窃雕像，交给水晶城堡看门人拉希德。五人夜探不成，休息后再访，才知那是大理石异能塑像。米雪靠近时，塑像被红纹覆盖、化成石象袭来；众人将其击回小像，然而裂缝仍靠月蚀矿维系，失控原因尚未查明。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="21">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 幸运奔流</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第21回</span></p>
+<p class="摘">五人在初蚀休息一夜，次日取回售出警觉艾恩石的1500金币余款，为杰克购入板甲、为瑞尔弗斯添置镶钉皮甲。来到幸运奔流后，他们合出1000金币下注，由米雪出千赢得2000金币筹码，却因弗洛塔拉公开施展神导术受到注意。老板阿蒂玛提出今晚捉拿人民之手、保护金库的委托，并免去兑换手续费。众人将赌金用于购买神功绑带，随后走访集市和贫民窟，得知义贼援助穷人的说法，以及暮林住所中的疑点，转而打算暗中放走盗贼。回到初蚀，他们发现艾优小队也接了同一份委托。艾优听取情报但未作承诺，又透露酒馆可能是红梦秘会据点。全视联盟的护送任务仍只是传闻。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="20">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 蔽日集市</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第20回</span></p>
+<p class="摘">在安卡瑞尔落脚后，五人向普罗里克斯和哈克打听买卖渠道，转往蔽日集市出售装备。杰克独自询价、拜访铁匠，未能找到保留月蚀矿的修剑办法；其余同伴在神秘追求接受占卜，弗洛塔拉买下巨龙智慧戒指。重聚后，他们以2000金币售出警觉艾恩石，当日只领到500金币，余款约定次日领取；又在骨园卖掉复仇之剑、链甲、破碎的漂浮之球与回忆烟斗。米雪买了鱼叉，众人将部分现金分开携带，再回初蚀吃晚餐。全视联盟尚未联系他们，板甲等换装仍待明日，去赌场看看也还只是一项提议。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="19">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 希望明珠</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第19回</span></p>
+<p class="摘">五人辞别巴佐赞，向维林总督交代叛神殿中的经历，收下警觉艾恩石和离城前免收住宿费的报酬，又与切询、博莎道别。次日，普罗里克斯用传送泥板将他们带到安卡瑞尔。全视联盟的两位校长查看了三祷之坠，听取幻境中的见闻，说明加入联盟、取得信任与功绩，是获得凯尔·莫罗通行证的前提。五人在学者带领下品尝烤串、穿行城区，见到被守卫封锁的深坑，最后在初蚀酒馆付费落脚。哈克透露深坑由全视联盟、钴魂书院和城守卫共同开挖，普罗里克斯答应回去打听；五人尚未正式入盟，也尚未取得通行证。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="18">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 蠕行之王</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第18回</span></p>
+<p class="摘">自称托罗格的红色软泥与白泥围攻众人，心灵侵袭接连击倒同伴，白泥还借水晶复生。杰克两度喂药救人，弗洛塔拉与瑞尔弗斯不断施援；红泥终于死于围攻，临死诅咒却令队伍互相攻击。战后，艾优小队和两位学者赶到，众人休整并交流神力水晶与月蚀矿的线索。水晶室随即震裂，大家在对手小队护送下逃出叛神殿，带回卡林遗体，向维林报告战果。洗去血污、休息一夜后，两位学者在酒馆提出邀约。五人决定跟随普罗里克斯前往安卡瑞尔，艾优则因奥术义手的承诺选择红梦秘会。双方约定再见，普罗里克斯安排次日上午出城传送，小队仍留在酒馆。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="17">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 二次祈祷</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第17回</span></p>
+<p class="摘">众人离开岩浆，在岔路休整后沿无光道路深入古墓。杰克开启石棺，引来剑魂与骷髅；拉斐尔数次倒下又被唤醒，众人苦战后取得秘银护甲、烟斗、金币与断剑。继续前行时，歌声令三名同伴陷入幻觉，杰克遭米雪重击，又躲开拉斐尔的一刀。血池恢复了他的伤势，他饮下天使像杯中液体，开启向下的阶梯。队伍来到水晶祭坛，借三祷之坠再次见到阿利克辛。幻象展现昔日战场，近神者讲述诅咒与囚禁，请他们前往马凯特寻找第三处祈祷地。吊坠获得新的形态，部分水晶耗尽神力。众人收取碎片时，自称托罗格的红色软泥吞噬祭坛，白泥也拥了过来。水袋中的血已失效，杰克仍举剑向泥怪挑战。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="16">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 神殿探索Ⅲ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第16回</span></p>
+<p class="摘">队伍在血池旁治疗休整，随后穿过石像巨口，发现峡谷与一具钴魂书院学者遗体。弗洛塔拉试图将遗体带上桥，却引来鹫魔，遗体坠入深谷。瑞尔弗斯以幻霜困住恶魔，众人将其击杀。米雪与弗洛塔拉下探红色裂缝后返回，众人又认出崖壁上的格乌什头像。沿迷宫无光的道路，他们回到大厅，与普罗里克斯和对手小队重逢。米雪误遭德莫特攻击后获治疗；得知两位学者的目的，队伍将封印方法告知埃洛伊西亚，仍选择探索迷宫。红焰指引他们来到岩浆洞穴，黑布丁封住去路。众人陷入分裂与强酸的苦战，武器、护甲和身体皆受侵蚀，终于杀死最后一只。石门崩碎，他们救起米雪，在门后通道休息。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="15">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 神殿探索Ⅱ</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第15回</span></p>
+<p class="摘">为打开叛神殿的彩窗，杰克借三祷之坠隐身潜入蛛网区，取得复仇之剑，并在幻象墙后的藏书里找到仪式次序。埃洛伊西亚解释神祇，瑞尔弗斯完成舞蹈，彩窗打开，赭冻怪却随之来袭。众人逃进锁链长廊，接连受困；米雪探井，瑞尔弗斯救出杰克并唤醒拉斐尔，队伍最终下到巨像脚下。米雪认出石掌脓包与封印有关，又探到刀刃通道、岔路和血池。五人潜入血池伏击兽人，两名兽人死后，封门与沸血仍使他们身陷险境。杰克再度落入血中昏迷，弗洛塔拉带起拉斐尔。随后血水退去，石门重新开启，两具兽人尸体仍留在池里。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="14">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 神殿探索</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第14回</span></p>
+<p class="摘">呓语与强光困住回廊中的众人。米雪跌倒爬离，学者的浮空术连番失效，杰克终于斩尽惧噬体。小队从死去的钴魂学者身上找到通行证，将遗体移到入口。门厅壁龛的铭文提及终结与空无；埃洛伊西亚轰碎壁龛，后墙却蠕动着恢复平静。骷髅花瓶吞掉肉干与百合，又腐蚀杰克投下的旧剑，碎裂后放出燃焰之颅。火球炸倒拉斐尔，瑞尔弗斯将他救醒，杰克改用轻弩击毁骷髅，桌后密门随之开启。恢复伤势后，米雪探见彩窗与四只火盆。学者与苍白火焰共舞，拉斐尔和米雪试跳受伤；瑞尔弗斯继续尝试，火光先后射向流血之眼、蜘蛛与锯齿螺旋。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="13">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 叛神殿</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第13回</span></p>
+<p class="摘">曙光守卫围住叛神殿，总督萨里斯将小队带往军营。瑞尔弗斯以杰克的诅咒、三祷之坠和壁画说明入殿缘由。五张通行证发下，调查蠕行之王的任务也随之而来。众人探望切询，答应留意同袍遗物，又与埃洛伊西亚约定同行，每人报酬50金币。买好治疗药水后，他们在医务室帮忙，夜里回酒馆休息。次晨告别艾优等人，小队持证通过关卡，将回响水晶交给米雪保管。深谷中的声音诱她靠近，内门后的浮雕却画着正神与近神者的战役。米雪发现一名死者，颈上竟是他自己的抓痕；眼球、牙齿和血肉随后从墙缝渗出。堵缝没能阻止惧噬体，战斗中两人被强光致盲，米雪遭啃咬，回廊内呓语不断。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="12">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 叛神之门</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第12回</span></p>
+<p class="摘">瑞尔弗斯与弗洛塔拉在待命室重逢商队护卫迦斯提斯，得知商路暂时安静；拉斐尔与米雪在城门打听，也未找到可讨伐的恶魔。众人决定次日直访叛神殿。医务室里的杰克梦见卷发青年率同伴进入邪恶神庙，又读到英雄与邪神同归于尽的故事。翌日，他获准离院，赶到叛神殿会合。守卫拒绝无证入内，瑞尔弗斯展示杰克的伤势，争取到开门一看的机会。不料幽暗潜猎兽冲出，夸塞魔隐身袭杀守卫。小队与高台守卫迎战，击杀两只巨兽及一只夸塞魔，其余三只逃散。拉斐尔催守卫报信，米雪与瑞尔弗斯走到入口桥上，见桥下银雾翻腾、内门紧闭。正试着关上外门，山道上传来了脚步声。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="11">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 要塞寻迹</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第11回</span></p>
+<p class="摘">埃洛伊西亚带来总督的手令，争取到半小时检查巴洛炎魔遗骸。小队帮普罗里克斯搜寻失物，只有米雪掏出一副鹰眼镜片，学者却认出那并非自己的东西。众人得知短讯惹怒了总督，改向他人打听入殿办法。与此同时，杰克在埃尔文陪同下，将兔子雕像放到凯文名下，尝试为死者祈祷，回医务室后接受卷轴治疗，却见卷轴烧毁、治疗失败。另外四人拜访破败庙宇，认识培育作物的福格霍姆，听他说起梦中流向叛神殿的温暖气息。去军营途中，米雪因不满兽人的呵斥，爬上屋顶掷石，随后躲过守卫追索。军营拒绝提供恶魔动向，小队商量后分头寻访商人；瑞尔弗斯与弗洛塔拉回到待命室，接过啤酒，开始探听消息。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="10">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 近神者之歌</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第10回</span></p>
+<p class="摘">小队暂别军营，前往待命室与普罗里克斯、埃洛伊西亚会合，接下学者交来的钱袋，借阅钴魂学者留下的笔记。笔记中的古老民谣难以辨读，酒保德瑞斯译出其中的受咒英雄、神明祝福与痛苦命运；众人追问近神者的传闻，也商量入殿许可和翌日行程。与此同时，杰克在医务室醒来，听见女伤兵梦中的断续歌谣，躲在一旁看玛吉探望熟睡的埃尔文。次晨，他受托将兔子雕像送往永志不忘墙，得到博莎允许后，与埃尔文结伴出发。另外四人赶往巴洛炎魔的火化现场。普罗里克斯请他们找回被吞下的魔法物品，工人却要求总督许可。协商之后，瑞尔弗斯施展短讯术，请求总督暂缓仪式。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="9">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 王朝前哨</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第9回</span></p>
+<p class="摘">众人前往巴佐赞医务室，沿途看见绞碎恶魔尸体的深坑。医务室伤员满床，伙伴们分头搬担架、施法救治；博莎与埃洛伊西亚检查杰克，发现月蚀腐化已从双臂延伸到心脏。众人劝他静养、慎用长剑，他却仍不肯放弃。留下杰克休息后，四人前往城门，迎见击杀巴洛炎魔归来的维林·萨里斯，也看见断去右臂的埃尔文与伤痕累累的艾优小队。总督指引他们到军营寻找钴魂书院，学者切询讲述神话共鸣、探索叛神殿的惨重损失，以及进殿所需的个人许可。另一边，杰克与埃尔文在病榻上谈起选择、责任和队内争执。博莎继续寻找高等复原术卷轴，杰克渐渐睡去；另外四人决定先往待命室，准备离开军营。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="8">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 巴佐赞之影</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第8回</span></p>
+<p class="摘">遗迹战斗结束后，杰克因自己的表现而沮丧，瑞尔弗斯鼓励他正视弱小，重新握紧月蚀长剑。普罗里克斯解读石碑，众人回忆佩莉吉的幻象，随后护送学者赶往巴佐赞。城外篝火边，巡防士兵讲述这里的日常危险与叛神殿。翌日入城不久，惧噬体从街巷涌出，众人与守卫分头迎战。杰克连续挥剑，在狂热中重创敌人，手臂却逐渐生出红疹和水泡。伙伴们以利爪、圣光与法术相助，终于消灭怪物，米雪却没能夺下他的剑。收剑后的杰克吐血，疲惫得无法站稳。士兵长建议他前往医务室，并扶着他走向广场；众人仍找不到怪物的来路，只听一名士兵猜测它们可能来自山巅的叛神殿。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="7">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 遗迹回响</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第7回</span></p>
+<p class="摘">众人跟随提弗林学者普罗里克斯逃离巴洛炎魔。幻术未能阻敌，学者用受损的力场墙卷轴争取时间，瑞尔弗斯又带队借沙坑隐蔽。恶魔仍在古堡前追上他们，直至遗迹的白火与无形屏障将它逼退。休整期间，普罗里克斯讲述近神者的往事，辨认出杰克的三祷之坠；众人仍无法确定阿利克辛求救的幻象属于何时。翌日，米雪发现白色水晶中的红色脉络，拉斐尔与杰克合力拔出月蚀长剑，却唤醒了剑魂。激战中，两次幻象重现佩莉吉与恶魔同归于尽及战后的悲痛。弗洛塔拉击败指挥官，拉斐尔倒地后获救；余下剑魂继续围攻，米雪昏厥，杰克终于用新剑斩下最后一个亡灵的头颅。普罗里克斯从藏身处走向众人。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="6">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 棘刺荒野</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第6回</span></p>
+<p class="摘">五人在翠环之路休息站各自活动。拉斐尔与荒行部族的提瓦克切磋，米雪归还埃尔文的家传戒指，弗洛塔拉与树精闲谈，又从守卫盖娅口中得知前路的危险。次晨，商队继续向巴佐赞进发，却在裂谷木桥遭遇冒充税官的六把刀一伙。众人击退强盗，弗洛塔拉截住匪首；杰克斩断俘虏右腿，被米雪阻止，鸟人则为其止血。车队深入棘刺荒野后，发现巨大恶魔与曙光守卫的尸体，杰克向同伴道歉。调查惊动了藏在尸下的夸塞魔，另一只鹫魔同时袭击商队。众人苦战之际，巴洛炎魔烧毁车队，又以火鞭杀死鹫魔。前方一名提弗林学者呼喊众人靠近，向棘刺密林跑去。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="5">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 启程出发</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第5回</span></p>
+<p class="摘">五人在吉高补给、购图，搭上前往巴佐赞的商队。沿途遇见翻倒的牛车，他们停下调查，从锁箱中找到金币与药水，却惊动了尸体上的鬼火。瑞尔弗斯遭电击，米雪将她救回商队，其余同伴合力消灭鬼火。此后，一具幽暗潜猎兽尸体又引来众人查看，另一只带伤的同类突然袭击。米雪攀树扑向怪物却被甩落，杰克遭利爪重创，弗洛塔拉以光导箭将它击倒，队伍取得一枚镶蓝宝石的金戒指。夜里，拉斐尔携带的红色结晶发热，首领认出这是月蚀矿，并提到巴佐赞的研究者。次日抵达翠环之路休息站后，众人获得树精主人的接纳，又发现艾优小队也在此休整。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="4">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 命运之契</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第4回</span></p>
+<p class="摘">月鲨倒下后，杰克抢先进了金光通道，拉斐尔则从尸体中取出血红晶体。遗迹中的吊坠让两队共同看见阿利克辛被深红肉质束缚、向他们求救。杰克决定保管饰物，也鼓起勇气邀请同伴继续结伴。众人带着返程寻到的治疗药水上岸，目睹艾优小队夺冠，再向长老追问遗迹与红石的来历。宴会上，杰克比食量又败，米雪玩骰子赢回铜币，加萨向拉斐尔透露红梦秘会的线索。众人在不折獠牙过夜，次日科尔布带来相似幻象，领他们去见乌什鲁。长老认出这件决别遗物是三祷之坠，并指向巴佐赞的叛神殿。补齐旅途物资后，五人决定启程。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="3">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 翡翠石窟</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第3回</span></p>
+<p class="摘">巨章鱼拦路，两支队伍仍争相向石窟深处赶去。加萨以魔法托起章鱼，众人趁机脱身，又在食人鱼群间分路。弗洛塔拉循奖章感应找到宝物方向，瑞尔弗斯取得药水和卷轴；杰克独自摸进地下通道，米雪则先发现月鲨与它尾部的翡翠之眼。她冒险靠近，却陷入幻象，被一口咬昏，幸得杰克灌药救醒。她再试解绳失败，艾优趁机拔下长矛、夺得护符。随后两队合力迎战，月鲨的吼声让众人看到一名饱受排斥的战士、破败神殿与月光凝成的护符。接连攻击仍未能结束战斗，直到拉斐尔挥剑施展至圣斩，将巨兽撕裂。尸体撞开坍塌遗迹，露出一道透着金光的狭窄入口。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 总决赛</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">长矛争夺尚未结束，艾优就从杰克手中夺回了它，带伤赢得比赛；她赛后的握手与鼓励，却让习惯失败受辱的杰克不知如何回应。小巷里，德莫特击败扳手腕擂主，赢得肌肉奖章，米雪也押中了这场冷门。随后众人在稻田里结队较量，杰克与弗洛塔拉虽连番跌倒，仍抢先完成收割。预言抽签箱将五名冒险者选为一队，与艾优等人争夺功业节冠军。短休、相互介绍之后，他们来到黑岛，喝下药水，潜入翡翠石窟寻找翡翠之眼。黑暗、狭道与挡路的对手使追赶屡屡受阻，五人转而分路前进。米雪从发光藻类照亮的支洞抵达上层岔道，忽然看见深坑中的触手；她的警告穿过水流时，杰克还在试图追上玛吉。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="溟渊的呼唤" data-期团="1期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 功业节</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>溟渊的呼唤 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">功业节的吉高满城喧闹，五位尚未相识的冒险者随人群穿行于庆典。杰克、米雪与弗洛塔拉先后败在肉馅饼大赛中，却各有奖章和美食可拿；瑞尔弗斯在拉克桑神庙做过日课，随后赶上押韵谜语。拉斐尔开了锁箱，米雪认出双月，加萨抢先喝下正确的谜题药液。米雪为了摸到天背龟报名放牧，最终夺冠；杰克独自到兵营寻找训练机会，又失望返回。码头旁的迷宫里，瑞尔弗斯扰乱足迹，却也被自己的判断带进死路，弗洛塔拉与德莫特成功通关。众人随后分路，杰克下水参加夺矛比赛，冒着鲛鲨袭击从艾优手中抢走长矛。两名选手已被救生员救离水面，长矛尚未送回岸上，胜负仍未分晓。</p>
+<p class="读"><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="战役记录" data-战役="风骸岛之龙" data-期团="1期团" data-回次="">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 1期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 2 回，最新一回「巨龙休息处」</span></p>
 <p class="摘">冒险者受罗德船长雇用，乘红色人鱼号为巨龙休息处运送物资，格兰德·法泽尔与斯塔·萨菲娅还想寻找崖顶天文台。船在海上遇袭，被蓝龙摧毁。船长和船员在登岸后被僵尸杀害；五名冒险者由米拉接应离开海岸，物资留在海边。</p>
-<ul class="签" aria-label="在队角色"><li>#格兰德·法泽尔</li><li>#拉尔</li><li>#法埃尔</li><li>#斯塔·萨菲娅</li><li>#扑棱哐啷</li></ul>
-<p class="计"><span>6 条故事线</span><span>62 条线索</span><span>7 件未决事项</span><span>62 个对象术语</span></p>
-</div>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
 </article>
-<article class="文 t4" id="p4-2" style="--条:#6C765E;" aria-labelledby="p4-2t">
-<a class="封" href="风骸岛之龙/2期团/战役记录/【战役记录】风骸岛之龙%202期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>2期团</b><small>草岸新绿</small></span></span></a>
-<div class="文体">
-<h2 id="p4-2t"><a href="风骸岛之龙/2期团/战役记录/【战役记录】风骸岛之龙%202期团.html" target="_blank" rel="noopener">风骸岛之龙　2期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 9 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「决战蓝龙」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 后日谈</span></p>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="1期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 巨龙休息处</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">逃离海滩的僵尸后，众人随米拉来到巨龙休息处，得知蓝龙火花塞正在岛上肆虐，院长茹娜拉也负伤闭门。代理院长阿嘎安排他们暂住，药师为身体不适的拉尔开药。次日地震惊醒住客，萨菲娅察觉震动像是地下的撞击；探访居民后，众人向阿嘎商定取回遗失补给，以换取护送报酬。图书室的基尼普介绍龙族战争的研究，纠正天文台的方位，并交给他们地图。瓦努斯同行返回海滩，却见鳞爪帮正在抢运货物献给蓝龙。交涉失败，众人合力击倒敌人；首领假意投降后偷袭，又被击昏。三名俘虏被捆住，其中米克竟是米拉的兄长。瓦努斯开始搬货，萨菲娅清点后发现，遗留补给的数量大致未减。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="1期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 怒海扬帆</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 1期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">谷地历1492年，丰收节后的无冬城里，四名冒险者受雇登上红色人鱼号，替罗德船长护送物资前往风骸岛。格兰德与萨菲娅还想打听岛上天文台的下落。航行途中，偷藏在仓库里的壮汉扑棱哐啷被发现，加入了这趟旅程。临近岛岸，大雾笼罩海面，鸟妖袭击船员，蓝龙随后以闪电吐息击毁大船。众人抢救货物、改乘小舟，直到深夜才抵达海滩，却又遭到僵尸围攻。船长与幸存船员相继丧命，冒险者合力消灭眼前的敌人，更多僵尸却又爬上海岸。一只狗头人从山崖上招呼他们，掩护众人越过隘口，逃向岛内。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="战役记录" data-战役="风骸岛之龙" data-期团="2期团" data-回次="">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 2期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 9 回，最新一回「决战蓝龙」</span></p>
 <p class="摘">五名冒险者受罗德委托运送补给，途中遭浓雾、鸟妖与蓝龙袭击而沉船，罗德抵岸后死于僵尸。五人在米拉引导下来到巨龙休息处，回收补给、击退狗头人，转而参与岛上调查。休独自见证恩情咬舌死亡并抛尸，仍未向同伴披露真相；米克由院方关押，离岛安置尚无明确结果。</p>
-<ul class="签" aria-label="在队角色"><li>#伊恩·霍尔雷文</li><li>#休</li><li>#瓦纳缇</li><li>#瑞文</li><li>#托娅</li></ul>
-<p class="计"><span>35 条故事线</span><span>472 条线索</span><span>28 件未决事项</span><span>263 个对象术语</span></p>
-</div>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
 </article>
-<article class="文 t4" id="p4-3" style="--条:#7A6F79;" aria-labelledby="p4-3t">
-<a class="封" href="风骸岛之龙/3期团/战役记录/【战役记录】风骸岛之龙%203期团.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="封头">风骸岛之龙</span><span class="封面"><span class="封签"><b>3期团</b><small>彩窗霞紫</small></span></span></a>
-<div class="文体">
-<h2 id="p4-3t"><a href="风骸岛之龙/3期团/战役记录/【战役记录】风骸岛之龙%203期团.html" target="_blank" rel="noopener">风骸岛之龙　3期团<span class="隐">（新标签页打开）</span></a></h2>
-<p class="元"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>已跑 9 回</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>最新一回「风骸岛之龙」</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.2A6 6 0 1 0 13.8 9.8 4.7 4.7 0 0 1 10.5 2.2z"/></svg>游戏内 后日谈</span></p>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="9">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 决战蓝龙</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第9回</span></p>
+<p class="摘">火花塞归巢，伊恩被加图索击昏。休谎称龙巫教叛徒，暂时稳住蓝龙，却因人质与救援受阻再起战端。蓝龙两度吐息，瓦纳缇与休先后倒下，同伴以药水和法术相救。瑞文用命令术限制火花塞，托娅趁机挥斧，众人终于将其杀死。龙巫教大军随即赶来，五人撤退，却见巨龙休息处陷入火海。托娅孤身救下居民，引开追兵后返回同伴身边。次日，众人赶往天文台，阻止将茹娜拉转为龙巫妖的仪式。瑞文解除魔法，使大法师被反噬，获救的青铜龙最终杀死半龙。战后，众人获赠青铜龙戒指，得知艾德隆已遭献祭，随后帮助修道院重建，各自踏上归途。茹娜拉将这场冒险写成《风骸岛之龙》，传遍剑湾。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="8">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 喋血天文台</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第8回</span></p>
+<p class="摘">受茹娜拉委托，五人前往天文台寻找青铜雏龙艾德隆。峡谷守卫准备伏击，休却假称恩情的信使，骗得通行与口令。众人在崖边听见加图索与龙巫教半龙争吵，得知艾德隆被囚于温泉之家，但不知其位置。待龙巫教徒乘船离去，他们试图突袭，除伊恩外全被发现。加图索识破休的伪装，伊恩的火球烧死多只狗头人，也逼出他的变形怪真身。托娅开启透明桥，双方隔岸交锋，云雾反复遮断视野。峡谷守卫赶来增援，众人在桥上激战，休、瓦纳缇与伊恩先后被推入海中，又各自返岸。狗头人不断倒下，加图索躲入堡垒，伊恩终于追到他面前。就在天文台只剩少数敌人之际，火花塞的振翅声已越来越近。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="7">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 青铜龙影</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第7回</span></p>
+<p class="摘">众人击溃火元素，赶在洞窟坍塌前逃脱。蕈人引他们探望昏迷的王，托娅帮休撬下发光石头，众人分作纪念；伊恩查明中毒缘由，瑞文施法使王苏醒。蕈人王解释紫袍人袭击与烟雾之灾，赠出红石榴、心顶蘑菇。仓库再遭紫蕈伏击，众人取胜后留宿，翌日带药返回。塔拉克救回吉普尼，并答应调制额外药水。夜探打水房一无所获，次晨瑞文与托娅识破瑞克斯的异常，跟到神殿，见茹娜拉显出青铜龙真身。她讲述夏洛丝封印、火花塞与被囚的徒弟艾德隆，交付金币、魔法长剑及月光钥匙，请众人前往天文台营救。众人领药告别，踏上新的路途。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="6">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 海藻洞穴</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第6回</span></p>
+<p class="摘">为救尸毒加深的吉普尼，众人整装前往海藻洞穴，休先向米拉购得盗贼工具。取道陆路时，他们撞见狗头人盗取枭熊蛋，出手相助却令蛋摔裂，枭熊转而攻击众人，最终与狗头人一同死去。安葬尸体后，他们经历短暂地震，未能辨认地下吼声和枭熊颈部的环状伤痕。海岸没有直达洞口的道路，五人扎筏渡水，击退八爪鱼与蚊蝠，随后无视心中的驱赶声进入洞穴。紫蕈袭击冒险者与蕈人幼体，众人救下一只幼体，仍遭蕈人拒绝求药。蕈人要求先去除洞内根源，瓦纳缇敲碎堵塞通风口的火元素结晶，却放出火元素，并惊动两条火蛇。火蛇先后被杀，瓦纳缇身陷火焰，重伤的火元素仍在与众人交战。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="5">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 迷雾散尽</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第5回</span></p>
+<p class="摘">众人清除船长室门前的僵尸，在泡烂的日记中读到精灵少妇与恶魔护身符的线索，又找到藏有龙巫教标志的罗盘、金币和工具。进入下层船舱后，两只僵尸与一只食尸鬼接连袭来，休受伤，瓦纳缇持剑解围。搜索中，休得到珍珠母鲁特琴，伊恩则用侦测魔法发现强烈的亡灵灵光。瑞文拿起奥喀斯护身符，引来报丧女妖；众人将她击败，带走护身符及一批待净化的口粮。搬运途中五人一起跌落，受伤后在岸边休息，见浓雾散去，又遭遇短暂地震。回院后，瑞克斯接过护身符，塔拉克告知吉普尼正向僵尸转化，并赠出两瓶治疗药剂。晚间伊恩读取米克思想，发现他仍恐惧并忠于火花塞，众人遂与米拉商定继续囚禁他，等待船只将他送去无冬城。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="4">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 迷雾中的幽影</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第4回</span></p>
+<p class="摘">清晨，受伤的吉普尼敲门求救，三只食尸鬼追进被浓雾笼罩的巨龙休息处。众人守住门口，借月华之光歼灭敌人；瓦纳缇为吉普尼解除尸毒，他却仍未醒来。阿嘎委托调查北方浓雾，塔拉克发现吉普尼身体腐烂，又请求去西侧蕈人洞窟取红石榴。众人比较时间与危险，决定先查北方。出发前，瓦纳缇在瑞克斯主持下立下复仇之誓。穿过迷雾，他们找到搁浅的罗盘玫瑰号，伊恩察觉船上强烈的魔法灵光。登船后，两只鸟妖说出浓雾有助捕猎、紫袍人曾在岸上驻扎的消息。休吸引注意，同伴突袭，将鸟妖杀死。舱室里出现龙巫教旗帜、无头尸体及紫袍印记，伊恩还察觉斜下方有活物。最后一道锁门撬不开，托娅与瓦纳缇合力破门，看见门后两只僵尸。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="3">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 风骸暗涌</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第3回</span></p>
+<p class="摘">海岸争夺战继续，休原想用不谐低语制造非致命攻击的机会，却当场杀死米恩。托娅击昏米克，瓦努斯杀死首领，剩余狗头人投降搬货。休从罗德遗体上取走报酬，众人随后分队安葬船长、船员和米恩。留守的瑞文与托娅遇到另一队鳞爪帮，枭熊突然冲入战场，米克趁乱逃跑又被击昏。两人保住米克及新队长恩情，最终收回物资。回院审问时，米克说出天文台路线、暗哨和紫袍人带走青铜龙的消息，恩情拒绝屈服。休独自留下，剥去恩情衣物，恩情自尽后，他威胁米克保密并将遗体抛海。晚餐上众人得到谢意，米拉得知兄长投靠蓝龙。饭后，米克编造恩情坠海的经过，休帮腔遮掩，瓦纳缇仍给他留下食物。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 暗潮微震</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">众人随米拉来到巨龙休息处，从代理院长阿嘎口中得知茹娜拉重伤后闭门不出，暂住修道院。清晨地震将他们惊醒，药师塔拉克讲起僵尸、蓝龙和侍僧离岛的近况；休借交朋友的古怪习俗看清他的刺青，伊恩认出镀金绞架的标志。早餐只有缺乏营养的百石草糊，阿嘎请众人跟瓦努斯去海岸取回物资。出发前，他们向吉普尼问明位置，由瑞文找到地图，又查到残缺的茹娜拉传记，得知她离开烛堡、成为巴哈姆特信徒并建院的经历仍有疑问。瑞克斯拒绝引见茹娜拉，众人随后前往神殿。到达海岸后，众人发现鳞爪帮正搬走物资，其中米克和米恩竟是米拉的兄长。瓦努斯请求留下两人的性命，托娅与休发起突袭，双方交战，物资尚未收回。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="2期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 航向风骸岛</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 2期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">丰收节期间，伊恩、休、瓦纳缇、瑞文与托娅接受罗德船长的委托，乘红色人鱼号护送补给前往风骸岛。船到岛北，突来的浓雾中飞出两只鸟妖，以歌声魅惑同伴；众人杀死怪物，却没能阻止随后出现的蓝龙击毁大船。休抓住一名失足水手，队伍乘小船逃离沉船，直到入夜才划到岸边。刚开始卸货，僵尸又袭击了水手和罗德，船长死在小船上，伊恩也伤及颈部。瑞文以圣火烧毁最后一只僵尸后，更多不死生物涌来，众人只得放弃继续停留，循山崖上的呼喊逃走。救援他们的狗头人米拉自称巨龙休息处居民，知道罗德的补给委托，领他们经过墓园，来到仍亮着灯火、狗头人往来忙碌的修道院。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="战役记录" data-战役="风骸岛之龙" data-期团="3期团" data-回次="">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 3期团 战役记录</a></h2>
+<p class="元"><span class="签 记">战役记录</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>已跑 9 回，最新一回「风骸岛之龙」</span></p>
 <p class="摘">五名冒险者护送补给前往风骸岛，红色人鱼号遇袭沉没后，他们把补给送到巨龙休息处并暂住。调查北端浓雾时，队伍在罗盘玫瑰号残骸答应女妖尽力转交护身符；返院途中浓雾散去，转交的托付仍未完成。此后他们为救治吉普尼赴海藻洞穴取药，清除火焰威胁；药物交回后，吉普尼的状况稳定，修道院与蕈人的药物往来和共同防御也获塞娜萨答应。</p>
-<ul class="签" aria-label="在队角色"><li>#艾隆·石心</li><li>#奥莉安娜·迪斯佩尔</li><li>#思凡妮</li><li>#燚安</li><li>#克里斯·甘特</li></ul>
-<p class="计"><span>24 条故事线</span><span>411 条线索</span><span>22 件未决事项</span><span>211 个对象术语</span></p>
-</div>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">打开战役记录 →</a></p>
 </article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="9">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 风骸岛之龙</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第9回</span></p>
+<p class="摘">五人在塔室恢复状态、准备法术，分路出击天文台。火花塞的闪电吐息击落空中的队伍，克里斯失去第一匹天马，艾隆昏迷又被燚安救起；地面的奥莉安娜也因飞弹失去加速专注，升降梯随后遭敌人破坏。冒险者在云雾、黑暗与悬崖之间艰难重聚，借治疗、野火精魂传送和重新召来的坐骑救援彼此。思凡妮看出龙魂仪式依赖五座石雕，抱起一座准备投海，火花塞却以吐息将它毁去。克里斯骑马冲击蓝龙翅膀，双方一同坠地；思凡妮再以解除魔法粉碎另一座雕像，引发魔法反冲，使仪式彻底失败。燚安救起昏迷的同伴、射杀最后的狗头人，克里斯继续近战，思凡妮的致伤术最终击杀火花塞。众人搜得仪式古书，得知它会毁掉全岛，便将其焚毁。带着龙头、龙血等战利品，他们护送艾德隆返回，获茹娜拉赠予青铜龙戒指。一个月后的离别宴结束，五人各赴前路，诗人循着五人的足迹而来，计划将故事编成传记，请茹娜拉题名“风骸岛之龙”。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="8">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 营救雏龙</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第8回</span></p>
+<p class="摘">接受营救委托后，五人从塔拉克处拿到药水，趁夜赶赴天文台，清晨被峡谷岗哨拦住。克里斯打听出加图索向龙巫教索取物资，众人商议绕行、变形与攀爬，最终艾隆化猫登崖却被抓住，战斗随之爆发。幻墙、雷鸣波、沉默、灵体卫士与月光轮番交错，众人拔除岗哨，赶往传出喊杀声的天文台。龙巫教与狗头人正在内讧，奥莉安娜的火球使两方转而联手；队伍苦战清场，有人倒下又被治疗唤醒。循东北方向的微弱声音，他们短休后乘升降梯，解除暗门魔法锁，找到被书架压住的青铜龙艾德隆。思凡妮移开书架、收起未知卷轴，克里斯给雏龙喂水喂粮，得知他将被用作龙魂仪式祭品。众人决定用李欧蒙小屋留宿，火花塞归来撞破塔台，吐息却未能伤到他们。长休之后，蓝龙在暴雨中集结部下、提前发动仪式，众人筹备最后的交战。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="7">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 烈焰与青铜</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第7回</span></p>
+<p class="摘">火元素与火蛇在硫磺洞室内猛攻，冒险者们在烈焰、月光与接连受挫的攻击间苦撑，以低语、命令术和治疗寻找反击机会。艾隆终于击溃火元素，众人赶在洞室坍塌前逃出。蕈人接待他们留宿，次日允许采集红石榴，并讲述紫袍人袭击、火元素结晶导致首领病变的经过。奥莉安娜与燚安提出共同防御，促成联盟，收下心顶蘑菇。药材及时送回巨龙休息处，吉普尼病情稳定，塔拉克也接下制药委托。神殿内，茹娜拉显露成年青铜龙真身，讲述远古红龙封印、父亲之死及自己遭伏重伤的往事，请五人赴天文台寻找被囚徒弟艾德隆，并赠金币与魔法长剑。思凡妮请教梦中黑暗，奥莉安娜询问信仰与灵魂归宿、获赠圣徽。众人听取变形怪警告，晚饭后回房休息，准备翌日动身。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="6">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 孢子洞窟</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第6回</span></p>
+<p class="摘">带着护身符离开船骸后，岛北浓雾渐渐消散。回到巨龙休息处，众人得知吉普尼已命悬一线，却只能先休息。夜里，米家兄弟私刑打死了被绑的队长，思凡妮与克里斯发现后将死者安葬，次日向米拉说明。队伍随后西行采药，途中接回狗头人偷走的枭熊蛋，还给枭熊，再与狗头人交战。抵达海藻洞穴，他们涉水时遭章鱼与蚊蝠夹击，几经治疗、逃离与反击，才成功通过洞口。洞内长满各色菌类，紫袍尸体已成真菌养分，失控紫蕈连蕈人幼体也攻击。消灭紫蕈后，一行人循幼体踪迹找到群落，以传心谈话说明来意。蕈人将他们引向硫磺味浓重的深处，火元素结晶却突然崩裂，放出火元素与两条火蛇，奥莉安娜的沟通尝试也未能奏效。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="5">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 幽灵船影</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第5回</span></p>
+<p class="摘">罗盘玫瑰号的下层窜出僵尸，奥莉安娜以幻影牵制，返回甲板求援。众人迎敌后继续搜索，艾隆撞开的房门后还有伏尸，船舱箱桶又留下通往温泉之家的线索。思凡妮从骸骨手中取走护身符，惊动报丧女妖艾莉莎。一场苦战后，燚安说服她停手，得知她为寻找丈夫布拉斯托而来，却遭龙巫教徒追杀，向护身符祈祷后变成亡灵。她托付燚安转交信物，又在思凡妮劝慰下散去怨念，周围的雾却仍未散。众人潜入船底，几番尝试才由奥莉安娜撬开重箱，取出金币、宝石、魔法靴和防水地图。最后一间舱室留下紫袍骷髅。鸟妖索走部分宝石后，众人沿残骸回岸，带着护身符踏上归途。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="4">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 迷雾与船骸</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第4回</span></p>
+<p class="摘">燚安用暗示术从狗头人小队长口中问出火花塞的秘密。小队长清醒后悲愤跳崖，被克里斯抓住，又企图逃跑，最终连同圣武士一起被睡眠术放倒。次日清晨，浓雾笼罩巨龙休息处，食尸鬼追着吉普尼闯来。众人击败怪物，药师却发现吉普尼正向不死生物转化，求他们去西侧海藻洞穴取红石榴；阿嘎另请他们调查北部雾源。克里斯立下奉献之誓后，一行人决定先去北端。艾隆在残骸间拉住险些坠落的同伴，燚安以枭熊肉换得鸟妖放行。众人分头探索罗盘玫瑰号，甲板上的三人发现龙巫教旗帜与藏金，深入下层的奥莉安娜和思凡妮则遭遇两只僵尸。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="3">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 蓝龙之影</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第3回</span></p>
+<p class="摘">众人在图书室寻找风骸岛与龙的往事，随后随瓦努斯回到海滩收取物资，却撞上鳞爪帮的狗头人。燚安尝试交涉未果，双方动起手来；睡眠、魔法与剑刃先后压倒对手，一头枭熊又闯进战场，迫使众人合力迎战。战后，小队带着物资、遗体、俘虏及枭熊战利品返回巨龙休息处。奥莉安娜和克里斯向米拉询问皮毛处理，其余人则从米家兄弟口中得知，火花塞曾囚禁青铜龙雏龙。小队长企图杀人灭口，被思凡妮挡住，继而挨了燚安一巴掌昏倒。塔拉克替兄弟俩疗伤，却拒绝提供逼供用的草药。围绕是否应折磨俘虏，冒险者之间出现了分歧。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="2">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 巨龙休息处</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第2回</span></p>
+<p class="摘">海滩上的战斗仍在继续。冒险者借闪光摆脱僵尸，又试图清场取回物资；克里斯两度失手伤己，艾隆终于击倒最后的敌人，船上却爬出更强的亡灵与新一批僵尸。五人只得跟随狗头人米拉逃入丛林，抵达巨龙休息处。代理院长阿嘎安排他们留宿，并告知茹娜拉久不见客。清晨地震将众人惊醒，药师塔拉克为伤者敷药，讲起蓝龙到来后魔法失衡的传闻。早餐时，冒险者拿出果酱、口粮与神莓，结识瓦努斯、瑞克斯等居民。思凡妮托瑞克斯转达黑暗预兆，艾隆寻求自然与魔法知识，奥莉安娜询问青铜龙像。等候回收物资的准备期间，四人来到图书馆，借得诸神图鉴和修道院建设日志。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article>
+<article class="篇" data-分类="进度报告" data-战役="风骸岛之龙" data-期团="3期团" data-回次="1">
+<!-- 配图位置 -->
+<h2><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 启程出发</a></h2>
+<p class="元"><span class="签 报">进度报告</span><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg>风骸岛之龙 3期团</a><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 1-5.5 5.5 M2.5 3v3h3"/></svg>第1回</span></p>
+<p class="摘">五名冒险者在无冬城接受罗德船长的委托，登上红色人鱼号，护送物资前往风骸岛。临近海岛，浓雾中传来鸟妖的歌声，燚安与奥莉安娜受到魅惑，船员接连遇害。燚安以琴声压过歌唱，伙伴们与罗德合力杀死鸟妖，却在雾散后遭遇蓝龙。巨龙的吐息击毁大船，众人救下落水者、抢回部分物资，乘小船抵达海岸。夜色中，四只僵尸突然袭来，罗德与船员遭难，艾隆也濒临死亡，幸得西尔凡纳斯相助，以失去法术知识为代价获救。思凡妮随后倒下，又被同伴救醒。悬崖上的狗头人呼喊众人撤离，并用闪光干扰僵尸，但战斗尚未结束。</p>
+<p class="读"><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">阅读全文 →</a></p>
+</article></div>
+<p id="没有找到" hidden>没有找到</p>
+<nav id="分页" class="分页" aria-label="分页" hidden><span id="上一页"></span><span id="页码" class="页码"></span><span id="下一页"></span></nav>
+<div id="归档视图" hidden><section class="组 战"><h2>歪曲之月</h2><h3>1期团<small>38 篇</small></h3><ul class="行表"><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">歪曲之月 1期团 战役记录</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">第37回 一切安好</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">第36回 记忆之眠</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 根除</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 深层平巷</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 下井</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 旧平巷</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 窸影矿井</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 腐化踪迹</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 虫灾侵袭</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 拨云见月</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 河口热舞</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 亡者之手</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 浊水湾</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 岔路旅途</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 枯萎之臂</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 教团末路</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 血色圣坛</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 忍辱负重</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 入教仪式</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 血焰修道院</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 拂晓之门</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 失踪的朝圣者</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 暂且休息</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 走出迷宫</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 邪恶收成</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 乌鸦田野</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 老磨坊</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 狐柳村</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 一切如旧</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 不再闹鬼</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 鬼宅探秘</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 歪屋</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 不祥的邀请</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 柳沼惊魂</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 脱离幽轨</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 祟魂之歌</a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 迷雾列车</a></li></ul></section>
+<section class="组 战"><h2>深水城：龙金劫</h2><h3>1期团<small>38 篇</small></h3><ul class="行表"><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">深水城：龙金劫 1期团 战役记录</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html">第37回 奇瓶混合物</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html">第36回 黄色尖顶</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 再访雾滩</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 肉铺</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 回归日常Ⅳ</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 回归日常Ⅲ</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 追逐秘偶</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 潜入庄园Ⅱ</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 潜入庄园</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 城中探秘</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 尔虞我诈</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 码头狂欢</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 神启之手</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 与虎谋皮</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 火球</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 贵族晚宴</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 建城节</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 滴血匕首</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 回归日常Ⅱ</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 回归日常</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 寄生的灰手</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 辞旧迎新</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 黑毒蛇</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 地下交易</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 波谲云诡</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 流言蜚语</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 投石问路</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 蛇鼠一窝</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 暗潮涌动</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 深水城之夜</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 雾滩寻龙</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 龙金暗流</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 闹鬼大宅</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 患难之交</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 下水道之战</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 紫瞳诡巷</a></li><li><a href="posts/%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 朋友患难</a></li></ul></section>
+<section class="组 战"><h2>溟渊的呼唤</h2><h3>1期团<small>36 篇</small></h3><ul class="行表"><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">溟渊的呼唤 1期团 战役记录</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html">第35回 月蚀</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html">第34回 底栖魔鱼</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC33%E5%9B%9E/index.html">第33回 瞭望塔</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC32%E5%9B%9E/index.html">第32回 三次祈祷</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC31%E5%9B%9E/index.html">第31回 溺亡之城Ⅳ</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC30%E5%9B%9E/index.html">第30回 溺亡之城Ⅲ</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC29%E5%9B%9E/index.html">第29回 溺亡之城Ⅱ</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC28%E5%9B%9E/index.html">第28回 不白之冤</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC27%E5%9B%9E/index.html">第27回 追凶</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC26%E5%9B%9E/index.html">第26回 暂离</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC25%E5%9B%9E/index.html">第25回 古代精灵</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC24%E5%9B%9E/index.html">第24回 溺亡之城</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC23%E5%9B%9E/index.html">第23回 全视联盟</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC22%E5%9B%9E/index.html">第22回 赌场劫案</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC21%E5%9B%9E/index.html">第21回 幸运奔流</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC20%E5%9B%9E/index.html">第20回 蔽日集市</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC19%E5%9B%9E/index.html">第19回 希望明珠</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC18%E5%9B%9E/index.html">第18回 蠕行之王</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC17%E5%9B%9E/index.html">第17回 二次祈祷</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC16%E5%9B%9E/index.html">第16回 神殿探索Ⅲ</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC15%E5%9B%9E/index.html">第15回 神殿探索Ⅱ</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC14%E5%9B%9E/index.html">第14回 神殿探索</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC13%E5%9B%9E/index.html">第13回 叛神殿</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC12%E5%9B%9E/index.html">第12回 叛神之门</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC11%E5%9B%9E/index.html">第11回 要塞寻迹</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC10%E5%9B%9E/index.html">第10回 近神者之歌</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 王朝前哨</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 巴佐赞之影</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 遗迹回响</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 棘刺荒野</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 启程出发</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 命运之契</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 翡翠石窟</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 总决赛</a></li><li><a href="posts/%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 功业节</a></li></ul></section>
+<section class="组 战"><h2>风骸岛之龙</h2><h3>1期团<small>3 篇</small></h3><ul class="行表"><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 1期团 战役记录</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 巨龙休息处</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 怒海扬帆</a></li></ul><h3>2期团<small>10 篇</small></h3><ul class="行表"><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 2期团 战役记录</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 决战蓝龙</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 喋血天文台</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 青铜龙影</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 海藻洞穴</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 迷雾散尽</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 迷雾中的幽影</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 风骸暗涌</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 暗潮微震</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/2%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 航向风骸岛</a></li></ul><h3>3期团<small>10 篇</small></h3><ul class="行表"><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener">风骸岛之龙 3期团 战役记录</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC9%E5%9B%9E/index.html">第9回 风骸岛之龙</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC8%E5%9B%9E/index.html">第8回 营救雏龙</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC7%E5%9B%9E/index.html">第7回 烈焰与青铜</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC6%E5%9B%9E/index.html">第6回 孢子洞窟</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC5%E5%9B%9E/index.html">第5回 幽灵船影</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC4%E5%9B%9E/index.html">第4回 迷雾与船骸</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC3%E5%9B%9E/index.html">第3回 蓝龙之影</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC2%E5%9B%9E/index.html">第2回 巨龙休息处</a></li><li><a href="posts/%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99/3%E6%9C%9F%E5%9B%A2/%E7%AC%AC1%E5%9B%9E/index.html">第1回 启程出发</a></li></ul></section></div>
+<template id="页码链接"><a href="#"></a></template>
+<template id="当前页码"><b aria-current="page"></b></template>
+<template id="页码间隔"><span>…</span></template>
+</section>
 </main>
 <aside class="侧">
-<section class="卡 站卡"><div class="站徽" aria-hidden="true"><span class="t1"></span><span class="t2"></span><span class="t3"></span><span class="t4"></span></div><b>战役记录</b><p>跑团各期团的人物、线索和故事线</p>
-<dl class="站计"><div><dt>战役</dt><dd>4</dd></div><div><dt>期团</dt><dd>6</dd></div><div><dt>回</dt><dd>129</dd></div></dl></section>
-<section class="卡" id="关于"><h3>关于</h3><p>点开一个期团，可以按回次看当时出现的线索，打开人物、故事线和未决事项的详情。战役记录在新标签页打开，这一页留着，随时回来换别的期团。</p></section>
-<section class="卡" id="战役"><h3>战役</h3><ul class="目录"><li><a class="目 t1" href="#c1"><span class="目徽" aria-hidden="true"></span><span class="目名">深水城：龙金劫</span><span class="目数">1</span></a></li><li><a class="目 t2" href="#c2"><span class="目徽" aria-hidden="true"></span><span class="目名">歪曲之月</span><span class="目数">1</span></a></li><li><a class="目 t3" href="#c3"><span class="目徽" aria-hidden="true"></span><span class="目名">溟渊的呼唤</span><span class="目数">1</span></a></li><li><a class="目 t4" href="#c4"><span class="目徽" aria-hidden="true"></span><span class="目名">风骸岛之龙</span><span class="目数">3</span></a></li></ul></section>
-<section class="卡" id="角色"><h3>在队角色</h3><div class="云"><a class="t1" href="#p1-1" title="深水城：龙金劫　1期团">周鸲</a><a class="t1" href="#p1-1" title="深水城：龙金劫　1期团">芙蕾雅·海德尔</a><a class="t1" href="#p1-1" title="深水城：龙金劫　1期团">赫尔·塔纳托斯</a><a class="t1" href="#p1-1" title="深水城：龙金劫　1期团">洛加尔·诺里克修斯</a><a class="t1" href="#p1-1" title="深水城：龙金劫　1期团">卡门</a><a class="t2" href="#p2-1" title="歪曲之月　1期团">桡</a><a class="t2" href="#p2-1" title="歪曲之月　1期团">“白藜芦”</a><a class="t2" href="#p2-1" title="歪曲之月　1期团">卡拉斯.铁环</a><a class="t2" href="#p2-1" title="歪曲之月　1期团">埃诺克·灰誓</a><a class="t2" href="#p2-1" title="歪曲之月　1期团">瑞米勒斯</a><a class="t3" href="#p3-1" title="溟渊的呼唤　1期团">米雪</a><a class="t3" href="#p3-1" title="溟渊的呼唤　1期团">拉斐尔·弗里德里希</a><a class="t3" href="#p3-1" title="溟渊的呼唤　1期团">弗洛塔拉</a><a class="t3" href="#p3-1" title="溟渊的呼唤　1期团">朱利安·威尔斯</a><a class="t3" href="#p3-1" title="溟渊的呼唤　1期团">瑞尔弗斯·步柏鸟</a><a class="t4" href="#p4-1" title="风骸岛之龙　1期团">格兰德·法泽尔</a><a class="t4" href="#p4-1" title="风骸岛之龙　1期团">拉尔</a><a class="t4" href="#p4-1" title="风骸岛之龙　1期团">法埃尔</a><a class="t4" href="#p4-1" title="风骸岛之龙　1期团">斯塔·萨菲娅</a><a class="t4" href="#p4-1" title="风骸岛之龙　1期团">扑棱哐啷</a><a class="t4" href="#p4-2" title="风骸岛之龙　2期团">伊恩·霍尔雷文</a><a class="t4" href="#p4-2" title="风骸岛之龙　2期团">休</a><a class="t4" href="#p4-2" title="风骸岛之龙　2期团">瓦纳缇</a><a class="t4" href="#p4-2" title="风骸岛之龙　2期团">瑞文</a><a class="t4" href="#p4-2" title="风骸岛之龙　2期团">托娅</a><a class="t4" href="#p4-3" title="风骸岛之龙　3期团">艾隆·石心</a><a class="t4" href="#p4-3" title="风骸岛之龙　3期团">奥莉安娜·迪斯佩尔</a><a class="t4" href="#p4-3" title="风骸岛之龙　3期团">思凡妮</a><a class="t4" href="#p4-3" title="风骸岛之龙　3期团">燚安</a><a class="t4" href="#p4-3" title="风骸岛之龙　3期团">克里斯·甘特</a></div></section>
-<section class="卡"><h3>站点资讯</h3><dl class="资讯"><dt>期团</dt><dd>6 个</dd><dt>已跑</dt><dd>129 回</dd><dt>线索</dt><dd>6058 条</dd><dt>首页更新于</dt><dd>2026-12-07</dd></dl></section>
+<section class="卡"><h3>分类</h3><ul class="目录">
+<li><a href="index.html#%E5%88%86%E7%B1%BB=%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h7.5L13 5v8.5H3z M10.5 2.5V5H13 M5.5 8h5 M5.5 10.5h5"/></svg><span>战役记录</span><small>6</small></a></li>
+<li><a href="index.html#%E5%88%86%E7%B1%BB=%E8%BF%9B%E5%BA%A6%E6%8A%A5%E5%91%8A"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg><span>进度报告</span><small>129</small></a></li></ul></section>
+<section class="卡"><h3>期团</h3><ul class="目录"><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>歪曲之月 1期团</span></a></li><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%B7%B1%E6%B0%B4%E5%9F%8E%EF%BC%9A%E9%BE%99%E9%87%91%E5%8A%AB%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>深水城：龙金劫 1期团</span></a></li><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E6%BA%9F%E6%B8%8A%E7%9A%84%E5%91%BC%E5%94%A4%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>溟渊的呼唤 1期团</span></a></li><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%201%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>风骸岛之龙 1期团</span></a></li><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%202%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>风骸岛之龙 2期团</span></a></li><li><a href="index.html#%E6%9C%9F%E5%9B%A2=%E9%A3%8E%E9%AA%B8%E5%B2%9B%E4%B9%8B%E9%BE%99%203%E6%9C%9F%E5%9B%A2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h8l-1.8 2.8L11.5 8.5h-8"/></svg><span>风骸岛之龙 3期团</span></a></li></ul></section>
+<section class="卡"><h3>最近更新</h3><ol class="近"><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E6%88%98%E5%BD%B9%E8%AE%B0%E5%BD%95/index.html" target="_blank" rel="noopener"><b>歪曲之月 1期团 战役记录</b><small>战役记录 · 歪曲之月 1期团</small></a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC37%E5%9B%9E/index.html"><b>第37回 一切安好</b><small>进度报告 · 歪曲之月 1期团</small></a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC36%E5%9B%9E/index.html"><b>第36回 记忆之眠</b><small>进度报告 · 歪曲之月 1期团</small></a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC35%E5%9B%9E/index.html"><b>第35回 根除</b><small>进度报告 · 歪曲之月 1期团</small></a></li><li><a href="posts/%E6%AD%AA%E6%9B%B2%E4%B9%8B%E6%9C%88/1%E6%9C%9F%E5%9B%A2/%E7%AC%AC34%E5%9B%9E/index.html"><b>第34回 深层平巷</b><small>进度报告 · 歪曲之月 1期团</small></a></li></ol></section>
 </aside>
 </div>
-<footer class="页脚">© 2026 战役记录</footer>
-<a class="回顶" href="#top" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
-<script>(()=>{const b=document.querySelector('.回顶'),f=()=>b.classList.toggle('现',scrollY>400);addEventListener('scroll',f,{passive:true});f();})();</script>
+<footer class="页脚"><div>冒险者集会所</div><a href="#top" class="回顶"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>回到顶部</a></footer>
 </body>
 </html>
