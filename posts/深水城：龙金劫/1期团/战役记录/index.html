@@ -96,6 +96,8 @@
   --无衬:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   --钮高:32px;--钮字:13px;--钮字重:500;--钮行高:18px;--钮内距:6px 12px;--钮边:1px;--钮圆角:var(--圆角);
   --签高:28px;--签字:13px;--签字重:400;--签行高:20px;--签内距:3px 10px;--签边:1px;--签圆角:var(--圆角);
+  /* 一摞里的只读名字标签，电脑与手机共用，不采用控件的触屏尺寸。 */
+  --摞签高:22px;--摞签字:12px;--摞签字重:500;--摞签行高:20px;--摞签内距:0 5px;--摞签边:1px;--摞签圆角:3px;
   --卡字:13px;--卡行高:1.6;
   --切:0px;
   --牌切:0px;
@@ -237,6 +239,13 @@ button,input,select{font:inherit;color:inherit}
 .谜 .况{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .卡.叠{--宽:200px;border:1px solid var(--灰);padding:8px 11px 7px;background:color-mix(in srgb,var(--纸) 86%,transparent)}
 .叠 .文{font:600 15px/1.4 var(--衬)}
+.叠:not(.收起卡)>.源标{display:flex;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.摞签列{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:4px;margin:8px 0 6px;min-width:0}
+.摞签{display:inline-flex;align-items:center;flex:none;box-sizing:border-box;min-width:0;max-width:100%;height:var(--摞签高);padding:var(--摞签内距);border:var(--摞签边) solid color-mix(in srgb,var(--灰) 45%,transparent);border-radius:var(--摞签圆角);background:color-mix(in srgb,var(--纸) 80%,var(--灰));white-space:nowrap;overflow:hidden;font:var(--摞签字重) var(--摞签字)/var(--摞签行高) var(--无衬)}
+.摞签名{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.摞签倍{flex:none;white-space:pre}
+.摞数{font:400 12px/18px "Microsoft YaHei",sans-serif;color:var(--灰)}
+.摞数+.脚{margin-top:6px}
 .卡.页{--宽:220px;padding:9px 12px 8px}
 .页 .页眉{display:flex;justify-content:space-between;gap:8px;font:500 12px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--灰)}
 .页 .页眉 span+span{color:var(--灰);font-weight:400}
@@ -854,10 +863,17 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="名牌"><span class="型标" data-slot="icon" aria-hidden="true"></span><div><div class="名" data-v="name"></div><div class="类" data-v="type"></div></div></template>
 <template id="卡-未决事项"><span class="源标" data-源="未解"><span class="未解标" aria-hidden="true"></span>未决事项</span><div class="名" data-v="name"></div><p class="况" data-v="status" data-slot="status"></p><div class="脚" data-slot="recent"><span>近况第<span data-v="round"></span>回</span></div></template>
 <template id="叠卡-收起"><span class="源标" data-源="叠">卡片组</span><p class="文">收起</p></template>
-<template id="叠卡-关系"><span class="源标" data-源="叠" data-v="type"></span><p class="文">还有 <span data-v="count"></span> 个</p><div class="脚"><span>铺开</span></div></template>
-<template id="叠卡-对象"><span class="源标" data-源="叠">对象</span><p class="文">还有 <span data-v="count"></span> 个</p><div class="脚"><span>铺开</span></div></template>
-<template id="叠卡-早前线索"><span class="源标" data-源="叠">更早的线索</span><p class="文">还有 <span data-v="count"></span> 张</p><div class="脚"><span>铺开</span></div></template>
-<template id="叠卡-其余线索"><span class="源标" data-源="叠">其余线索</span><p class="文">还有 <span data-v="count"></span> 张</p><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-关系"><span class="源标" data-源="叠" data-v="type"></span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-对象"><span class="源标" data-源="叠">对象</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-早前线索"><span class="源标" data-源="叠">更早的线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-其余线索"><span class="源标" data-源="叠">其余线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-未归线索"><span class="源标" data-源="叠">未归入故事线的线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-小签"><span class="摞签"><span class="摞签名" data-v="name"></span><span class="摞签倍" data-slot="repeat"> ×<span data-v="count"></span></span></span></template>
+<template id="叠卡-余数-线索">等 <span data-v="count"></span> 张</template>
+<template id="叠卡-总数-线索">共 <span data-v="count"></span> 张</template>
+<template id="叠卡-余数-对象">等 <span data-v="count"></span> 个</template>
+<template id="叠卡-总数-对象">共 <span data-v="count"></span> 个</template>
+<template id="叠卡-读屏"><span data-v="heading"></span>，共 <span data-v="count"></span> 条</template>
 <template id="卡-时段"><div class="页眉"><span data-v="time"></span><span data-slot="segments">共 <span data-v="count"></span> 段</span><span class="不知" data-slot="unknown-top"></span></div><div class="名" data-v="name"></div><p class="文" data-slot="summary" data-v="text"></p><div class="章列" data-slot="stamps"><span>在场</span><span class="章列" data-slot="stamp-names"></span></div><span class="不知" data-slot="unknown-bottom"></span></template>
 <template id="名字章"><span class="印" role="button" tabindex="0" data-v="initial"></span></template>
 <template id="名字章说明"><span>打开角色：<span data-v="name"></span></span></template>
@@ -1234,7 +1250,9 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const show = items.slice(0, base + count), more = items.length - show.length;
     if (more) {
       const key = options.stackKey || 'K:' + group;
-      addNode(nodes, key, { key, kind: 'stack', more, group, ...options });
+      // 只在运行时保留剩余编号，三种条目形状统一取身份；页面JSON不增加字段。
+      const hiddenIds = items.slice(show.length).map(item => typeof item === 'string' ? item : Array.isArray(item) ? item[0] : item.it.id);
+      addNode(nodes, key, { key, kind: 'stack', more, group, ...options, hiddenIds });
       edges.push([parent, key, options.inner ? 'relation' : 'main']);
     }
     if (show.length > base) {
@@ -1392,6 +1410,35 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   const short = (s, n) => (s.length > n ? s.slice(0, n) + '…' : s);
   // 预览取值单独集中；后续多节点摘要规则只修改此函数。
 
+  // fits逐枚判断是否仍在三行内；第一次放不下即停，保留原顺序的前缀。
+  // 同名合并先统计全部条数，长名字由单枚CSS省略，仍只占一行。
+  function stackPreview(names, fits) {
+    const grouped = new Map();
+    names.forEach(name => grouped.set(name, (grouped.get(name) ?? 0) + 1));
+    const chips = []; let shown = 0;
+    for (const [name, count] of grouped) {
+      const chip = { name, count };
+      if (!fits(chip, chips.length)) break;
+      chips.push(chip); shown += count;
+    }
+    return { chips, total: names.length, remaining: names.length - shown };
+  }
+  const stackNames = n => n.legendNames ?? (n.hiddenIds ?? []).map(id => n.objects ? byId[id].n : D.C[id].f);
+  function fillStackPreview(el, n) {
+    const list = el.querySelector('.摞签列'); if (!list) return;
+    list.replaceChildren();
+    // 列定位为relative，offsetTop不受画布缩放影响；只读标签使用独立尺寸，三行预算随实测签高确定。
+    const result = stackPreview(stackNames(n), chip => {
+      const tag = one('叠卡-小签', { name: chip.name, count: chip.count });
+      hide(tag, 'repeat', chip.count === 1); list.append(tag);
+      const maxHeight = tag.offsetHeight * 3 + parseFloat(getComputedStyle(list).rowGap) * 2;
+      if (tag.offsetTop + tag.offsetHeight <= maxHeight) return true;
+      tag.remove(); return false;
+    });
+    put(el, 'count-line', clone('叠卡-' + (result.remaining ? '余数' : '总数') + (n.objects ? '-对象' : '-线索'),
+      { count: result.remaining || result.total }));
+  }
+
   function cardContent(n) {
     const r = n.ref;
     if (n.kind === 'story') {
@@ -1419,7 +1466,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       hide(f, 'status', !!n.mini); hide(f, 'recent', !!n.mini); return f;
     }
     if (n.kind === 'stack') {
-      const id = n.collapse ? '叠卡-收起' : n.relation ? '叠卡-关系' : n.objects ? '叠卡-对象' : n.older ? '叠卡-早前线索' : '叠卡-其余线索';
+      const id = n.collapse ? '叠卡-收起' : n.relation ? '叠卡-关系' : n.objects ? '叠卡-对象' : n.older ? '叠卡-早前线索' : n.group?.startsWith('unfiled:') ? '叠卡-未归线索' : '叠卡-其余线索';
       return clone(id, { count: n.more, type: D.O.find(o => String(o.id).split('-')[2]?.startsWith('U'))?.u ?? '' });
     }
     if (n.kind === 'page') {
@@ -1478,6 +1525,13 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       el.style.visibility = 'hidden';
       cardLayer.appendChild(el);
       n.el = el;
+      if (n.kind === 'stack' && !n.collapse) {
+        const names = stackNames(n), heading = el.querySelector('.源标').textContent;
+        el.dataset.stackCount = n.more;
+        el.title = names.join('\n');
+        el.setAttribute('aria-label', clone('叠卡-读屏', { heading, count: n.more }).textContent + '\n' + el.title);
+        fillStackPreview(el, n);
+      }
     });
     // 所有卡摆正（设计方案第四节），不再有手钉的歪斜
     st.nodes.forEach(n => { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; n.rot = 0; });
@@ -2854,8 +2908,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       else if (d.example === 'obj') n = { kind: 'obj', ref: { t: d.type, u: d.grade, n: d.name } };
       else if (d.example === 'page') n = { kind: 'page', ref: { d: d.day, h: d.period, l: d.location, s: Array.from({ length: +d.count }, () => ({ x: d.summary, o: [], g: [] })) } };
       else if (d.example === 'issue') n = { kind: 'issue', ref: { n: d.name, rr: D.N, rt: d.recent } };
-      else n = { kind: 'stack', more: +d.count };
+      // 六枚沿用图例原计数，只取格式类别标签，不读取战役里的真实名字。
+      else n = { kind: 'stack', more: +d.count, legendNames: Object.values(srcName).slice(0, +d.count) };
       const card = el.querySelector('.卡'); card.className += ' ' + cardClass(n); card.append(cardContent(n));
+      if (n.kind === 'stack') card._stack = n;
       if (d.state) card.classList.add(d.state);
     });
     legend.querySelectorAll('.未知 .不知').forEach(tag => tag.replaceChildren(clone('图例-不知情')));
@@ -2864,6 +2920,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function fitThumbs() {
     legend.querySelectorAll('.缩').forEach(z => {
       const c = z.firstElementChild, cell = z.parentElement;
+      // 图例打开后才有可量宽度，先排小签再量缩略比例。
+      if (c._stack) fillStackPreview(c, c._stack);
       z.style.setProperty('--s', Math.min(cell.clientWidth / c.offsetWidth, cell.clientHeight / c.offsetHeight, 0.5).toFixed(3));
     });
   }
