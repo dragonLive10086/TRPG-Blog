@@ -274,6 +274,8 @@ button,input,select{font:inherit;color:inherit}
 .卡.子-玩家角色 .类{color:var(--牌淡)}
 .卡.物.子-次要人物,
 .卡.物.子-未具名角色{--宽:140px;padding:calc(5px + 0px) 8px 5px;background:color-mix(in srgb,var(--牌底) 72%,transparent)}
+/* 未具名角色叠在浅纸上也须读清类别字；只加深牌底，保留主题色相及卡片尺寸。 */
+.卡.物.子-未具名角色{background:color-mix(in srgb,var(--牌底) 90%,transparent)}
 .卡.子-次要人物 .名,
 .卡.子-未具名角色 .名{font-size:14px}
 .卡.子-次要人物 .类,
@@ -759,8 +761,8 @@ input{caret-color:var(--墨)}
 .卡.物,.拿-对象 .拿头{background-color:var(--牌底);background-image:var(--名牌底纹,none);background-size:100% 100%;background-repeat:no-repeat;color:var(--牌字)}
 .卡.物{--切绘:var(--牌切);--角绘:var(--牌圆角);--边绘:var(--牌外线宽);--色绘:var(--牌外线)}
 .卡.物.子-玩家角色{--边绘:var(--牌边宽);--色绘:var(--牌边)}
-.卡.物.子-次要人物,.卡.物.子-未具名角色,
-.卡.物.子-未具名角色,.卡.物.子-未具名角色{background-color:color-mix(in srgb,var(--牌底) 72%,transparent)}
+.卡.物.子-次要人物{background-color:color-mix(in srgb,var(--牌底) 72%,transparent)}
+.卡.物.子-未具名角色{background-color:color-mix(in srgb,var(--牌底) 90%,transparent)}
 .卡.选中{--切绘:calc(var(--选切) + var(--切) * (1 - min(1,var(--选切) / 0.000001px)));--边绘:2.5px;--色绘:var(--金);box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--选晕糊) var(--选晕宽) color-mix(in srgb,var(--选晕色) calc(var(--选晕不透明度) * 100%),transparent)}
 .卡.物.选中{--切绘:calc(var(--选切) + var(--牌切) * (1 - min(1,var(--选切) / 0.000001px)))}
 .卡,.拿,.图例板,.查询浮层,.角色名单,.查单{--裁余:calc(100vmax * (1 - min(1,var(--切绘,var(--切)) / 0.000001px)));border-radius:max(0px,calc(var(--角绘,var(--圆角)) - var(--切绘,var(--切)) * 10000));clip-path:polygon(calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(0px - var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(0px - var(--裁余)),calc(100% + var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)),calc(100% + var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(100% + var(--裁余)),calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(100% + var(--裁余)),calc(0px - var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(0px - var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)))}
@@ -1028,6 +1030,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="详情-线索数"><span data-v="count"></span> 条线索</template>
 <template id="详情-段数">第<span data-v="index"></span>段</template>
 <template id="详情-回次范围">第<span data-v="lo"></span>回—第<span data-v="hi"></span>回</template>
+<template id="详情-日期范围"><span data-v="lo"></span>至<span data-v="hi"></span></template>
 <template id="详情-刻度有">第<span data-v="r"></span>回　<span data-v="count"></span> 条线索</template>
 <template id="详情-刻度无">第<span data-v="r"></span>回　无</template>
 <template id="详情-刻度题"><span data-v="label"></span>　<span data-v="count"></span> 条线索</template>
@@ -1081,7 +1084,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     if (!roundDays[g.r].includes(p.d)) roundDays[g.r].push(p.d);
     g.i.forEach(it => it.c.forEach(c => { if (!clueSeg[c]) clueSeg[c] = p.id; }));
   })));
-  const dayRange = ds => !ds || !ds.length ? '' : ds.length === 1 ? ds[0] : `${ds[0]}至${ds[ds.length - 1]}`;
+  const dayRange = ds => !ds || !ds.length ? '' : ds.length === 1 ? ds[0] : clone('详情-日期范围', { lo: ds[0], hi: ds[ds.length - 1] }).textContent;
   const isCharacter = object => /^[PNU]/.test(String(object?.id ?? '').split('-')[2] ?? '');
   const isPC = id => !!byId[id] && String(id).split('-')[2]?.startsWith('P');
   // 单段、合页都只按 pr 取在场名单；缺字段、空名单不回退关联对象。
@@ -1104,7 +1107,9 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const syncRoleTop = () => document.documentElement.style.setProperty('--角色顶高', roleTop.getBoundingClientRect().height + 'px');
     new ResizeObserver(syncRoleTop).observe(roleTop); syncRoleTop();
   }
-  const roleNames = ['', ...D.partyNow, ...D.knowers.filter(n => !D.partyNow.includes(n))];
+  // 缺少当前名单时按空队伍处理；选项编号仍按当前、离队的顺序连续排列。
+  const partyNow = D.partyNow || [];
+  const roleNames = ['', ...partyNow, ...D.knowers.filter(n => !partyNow.includes(n))];
   let roleActive = 0;
   const roleOption = (n, i) => {
     const el = one(n ? '角色菜单项' : '角色菜单空项', { name: n });
@@ -1113,9 +1118,9 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     return el;
   };
   const currentRoles = one('角色当前组'), departedRoles = one('角色离队组');
-  put(currentRoles, 'options', fragment(D.partyNow.map((n, i) => roleOption(n, i + 1))));
-  put(departedRoles, 'options', fragment(roleNames.slice(1 + D.partyNow.length).map((n, i) => roleOption(n, i + 1 + D.partyNow.length))));
-  roleMenu.replaceChildren(roleOption('', 0), currentRoles, departedRoles);
+  put(currentRoles, 'options', fragment(partyNow.map((n, i) => roleOption(n, i + 1))));
+  put(departedRoles, 'options', fragment(roleNames.slice(1 + partyNow.length).map((n, i) => roleOption(n, i + 1 + partyNow.length))));
+  roleMenu.replaceChildren(roleOption('', 0), ...[partyNow.length ? currentRoles : null, roleNames.length > 1 + partyNow.length ? departedRoles : null].filter(Boolean));
   // 名单尚未打开时也先创建说明，触屏与读屏共用同一板面计数。
   function updateRoleCount(count, description) {
     roleSel.querySelector('.不知数')?.remove();
@@ -1319,9 +1324,11 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     });
     const cnt = new Map();
     pages.forEach(p => pageObjs(p).filter(o => !isPC(o)).forEach(o => cnt.set(o, (cnt.get(o) ?? 0) + 1)));
-    // 页多的日子只挂出现三段以上的，最多 8 个，免得灰线满板
-    const candidates = [...cnt].filter(([, n]) => n >= (dense ? 3 : 2)).sort((a, b) => b[1] - a[1]);
-    const hung = spreadGroup(nodes, edges, candidates, dense ? 8 : 12, 'day:' + di, keys[0], { objects: true });
+    // 高频对象按原顺序和上限铺开；低频对象接在后面，默认全部收进同一摞，点击后沿用分批铺开。
+    const threshold = dense ? 3 : 2;
+    const frequent = [...cnt].filter(([, n]) => n >= threshold).sort((a, b) => b[1] - a[1]);
+    const candidates = frequent.concat([...cnt].filter(([, n]) => n < threshold));
+    const hung = spreadGroup(nodes, edges, candidates, Math.min(frequent.length, dense ? 8 : 12), 'day:' + di, keys[0], { objects: true });
     hung.forEach(([o]) => {
       addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o] });
       pages.forEach(p => { if (pageObjs(p).includes(o)) edges.push(['T:' + p.id, 'O:' + o, 'sub']); });
