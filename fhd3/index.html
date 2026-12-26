@@ -966,11 +966,13 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
 .板圆.折::before,.板卡题::after{transition:transform var(--中) var(--缓),margin var(--中) var(--缓)}
 
 /* 弹出和换内容 */
-.图板{animation:幕入 var(--慢) ease-out}
-.图底>.浮块{animation:浮入 var(--慢) var(--缓) backwards}
-.图底>.浮块:nth-child(2){animation-delay:.05s}
-.图底>.浮块:nth-child(3){animation-delay:.1s}
-.图底>.浮块:nth-child(n+4){animation-delay:.15s}
+/* 打开网页：内容排好、脚本给页面加上「就绪」以后才开始，免得卡在排版里看不到 */
+:root:not(.就绪) :is(.图板,.图底>.浮块){opacity:0}
+.就绪 .图板{animation:幕入 var(--慢) ease-out}
+.就绪 .图底>.浮块{animation:浮入 var(--慢) var(--缓) backwards}
+.就绪 .图底>.浮块:nth-child(2){animation-delay:.05s}
+.就绪 .图底>.浮块:nth-child(3){animation-delay:.1s}
+.就绪 .图底>.浮块:nth-child(n+4){animation-delay:.15s}
 .图筛列.开{animation:浮入 var(--中) var(--缓)}
 
 /* 选中的标记移过去 */
@@ -3164,7 +3166,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     }
   }
   function openSearch() {
-    searchOpen = true; searchPanel.hidden = false; searchBox.classList.add('检索开');
+    searchOpen = true; folding.get(searchPanel)?.stop(); searchPanel.hidden = false; searchBox.classList.add('检索开');
     searchButton.setAttribute('aria-expanded', 'true'); runSearch(performance.now());
   }
   function closeSearch(clear = false) {
@@ -3224,7 +3226,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     cancelChipDelete();
     clearTimeout(searchTimer); searchPaint++;
     const start = performance.now();
-    searchOpen = true; searchPanel.hidden = false;
+    searchOpen = true; folding.get(searchPanel)?.stop(); searchPanel.hidden = false;
     if (!q.value.trim()) { runSearch(start); return; }
     searchTimer = setTimeout(() => runSearch(start), 60);
   });
@@ -3288,7 +3290,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   searchBox.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       e.preventDefault(); e.stopPropagation();
-      if (searchOpen && !searchPanel.hidden) { searchPanel.hidden = true; q.focus({ preventScroll: true }); }
+      if (searchOpen && !searchPanel.hidden && !list.hidden && !folding.has(searchPanel)) { fold(searchPanel, searchPanel, () => { searchPanel.hidden = true; }); q.focus({ preventScroll: true }); } // 先收标签、留下结果；没有结果可留就一次收掉
       else { closeSearch(); (mobileSearch.matches ? searchButton : q).focus({ preventScroll: true }); }
       return;
     }
@@ -3408,11 +3410,20 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     list.filter(el => inSight(el.getBoundingClientRect(), view)).forEach((el, i) => el.animate(
       [{ opacity: 0, transform: `translate(${x || 0}px,${y || 0}px)` }, {}], { duration: pace.mid, delay: stagger(i), easing: pace.ease, fill: 'backwards' }));
   }
-  // 改版面：原来就在的从旧位置滑到新位置，新出来的淡入。挪得比一屏还远的不长途滑行，当作新出来的
+  // 收起时移走的：留在原来的位置淡出，不占地方，也点不到
+  function fadeAway(el, parent, was) {
+    el.classList.add('收走'); el.inert = true; el.setAttribute('aria-hidden', 'true');
+    Object.assign(el.style, { position: 'absolute', left: 0, top: 0, margin: 0, boxSizing: 'border-box', width: was.width + 'px', height: was.height + 'px' });
+    parent.append(el); const now = el.getBoundingClientRect();
+    el.style.left = was.left - now.left + 'px'; el.style.top = was.top - now.top + 'px';
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: pace.fast, easing: pace.out, fill: 'forwards' }).finished.then(() => el.remove(), () => {});
+  }
+  // 改版面：原来就在的从旧位置滑到新位置，新出来的淡入，移走的淡出。挪得比一屏还远的不长途滑行，当作新出来的
   const MOVERS = '.详情组,.分段,.回区,.铺>*,.余摞';
   function reflow(box, change) {
     if (!canMove(box)) { change(); return; }
-    const all = [...box.querySelectorAll(MOVERS)], old = new Map(all.map(el => [el, el.getBoundingClientRect()]));
+    box.querySelectorAll('.收走').forEach(el => el.remove());
+    const all = [...box.querySelectorAll(MOVERS)], old = new Map(all.map(el => [el, el.getBoundingClientRect()])), home = new Map(all.map(el => [el, el.parentElement]));
     all.forEach(el => el.getAnimations().forEach(a => { if (a.constructor === Animation) a.cancel(); })); // 上一次没滑完的从现在的位置接着滑
     change();
     const view = box.getBoundingClientRect(), shift = new Map(), fresh = [];
@@ -3426,18 +3437,20 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: pace.slow, easing: pace.ease });
     });
     enter(fresh.filter(el => !fresh.some(o => o !== el && o.contains(el))), { y: -8 });
+    all.filter(el => !el.isConnected && home.get(el).isConnected && inSight(old.get(el), view)).forEach(el => fadeAway(el, home.get(el), old.get(el)));
   }
-  // 收放一块：box 是变高变矮的框，part 是里面藏起来或露出来的那一段；收起时 part 留到走完再藏。连点时从现在的大小接着走
+  // 收放一块：box 是变高变矮的框，part 是里面藏起来或露出来的那一段；收起时 part 留到走完再藏。两个写同一个就是整块收掉。连点时从现在的大小接着走
   const folding = new WeakMap();
   function fold(box, part, change, done) {
     if (!canMove(box)) { change(); done?.(); return; }
     const from = { w: box.offsetWidth, h: box.offsetHeight }; folding.get(box)?.stop();
     change();
     const to = { w: box.offsetWidth, h: box.offsetHeight }, hidden = !!part?.hidden, size = s => ({ width: s.w + 'px', height: s.h + 'px', maxWidth: 'none', maxHeight: s.h + 'px' });
+    const whole = hidden && part === box; if (whole) to.w = from.w; // 整块收掉：宽不变，内边距一起收到 0
     if (Math.abs(from.w - to.w) + Math.abs(from.h - to.h) < 1) { done?.(); return; }
     if (hidden) part.hidden = false;
     box.style.overflow = 'hidden';
-    const run = box.animate([size(from), size(to)], { duration: pace.slow, easing: pace.ease });
+    const run = box.animate([size(from), { ...size(to), ...(whole && { paddingBlock: 0 }) }], { duration: pace.slow, easing: pace.ease });
     const fade = part?.animate(hidden ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: hidden ? pace.fast : pace.mid, fill: 'both', easing: pace.ease });
     const stop = () => { if (folding.get(box) !== job) return; folding.delete(box); run.cancel(); fade?.cancel(); box.style.overflow = ''; if (hidden) part.hidden = true; };
     const job = { stop }; folding.set(box, job);
@@ -3523,6 +3536,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   // ---------- 15：结尾 ----------
   const opening = openingCenter(document.documentElement.getAttribute('data-开板'), D);
   drawKinds(); if (opening) focusOn(opening); else render();
+  document.documentElement.classList.add('就绪'); // 内容排好了，左上角的板和底部的块才开始出现
 })();
 
 </script>
