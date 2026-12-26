@@ -30,14 +30,8 @@
   --详情高度4:24px;
   --详情字号2:0;
   --详情行高3:0;
-  --详情字号3:16.5px;
-  --详情行高4:2;
-  --详情字体9:600 17px/1.5 var(--衬);
-  --详情高度5:1px;
-  --详情字号4:17px;
   --详情左内距1:14px;
   --详情右内距1:14px;
-  --详情字号5:15px;
   --详情内距6:0 4px;
   --详情内距7:8px 2px 7px;
   --详情字号6:14px;
@@ -145,7 +139,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 body{background:var(--桌影);color:var(--墨);font:400 13px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--墨);outline-offset:2px;box-shadow:0 0 0 2px var(--牌字)}
-.顶 :focus-visible,.板头 :focus-visible,.回轴 :focus-visible{outline-color:var(--牌淡);box-shadow:none}
+.顶 :focus-visible,.图板 :focus-visible,.浮块 :focus-visible{outline-color:var(--牌淡);box-shadow:none}
 .卡:focus-visible{outline:2px solid var(--牌字);outline-offset:4px;box-shadow:0 0 0 3px var(--墨)}
 .钮,.角色按钮,#检索钮,.检索关闭{box-sizing:border-box;min-height:var(--钮高);padding:var(--钮内距);border-width:var(--钮边);border-style:solid;border-radius:var(--钮圆角);font:var(--钮字重) var(--钮字)/var(--钮行高) var(--无衬)}
 .名章,.名签,.全部签,.查询标签,.查询小块,.日签 .日,.小历,.展开钮{box-sizing:border-box;min-height:var(--签高);padding:var(--签内距);border-width:var(--签边);border-style:solid;border-radius:var(--签圆角);font:var(--签字重) var(--签字)/var(--签行高) var(--无衬)}
@@ -154,9 +148,9 @@ button,input,select{font:inherit;color:inherit}
 .钮:active{translate:0 1px}
 .钮[aria-pressed="true"],.钮[aria-expanded="true"]{background:var(--墨);color:var(--纸);border-color:var(--墨)}
 .钮:disabled{opacity:.45;cursor:default}
-.顶 .钮,.板头 .钮,.回轴 .钮{background:transparent;color:var(--牌字);border-color:color-mix(in srgb,var(--牌字) 42%,transparent)}
-.顶 .钮:hover,.板头 .钮:hover,.回轴 .钮:hover{background:color-mix(in srgb,var(--牌字) 14%,transparent);border-color:var(--牌字)}
-.顶 .钮[aria-pressed="true"],.回轴 .钮[aria-pressed="true"],.板头 .钮[aria-pressed="true"]{background:var(--牌字);color:var(--墨);border-color:var(--牌字)}
+.顶 .钮,.图板 .钮,.浮块 .钮{background:transparent;color:var(--牌字);border-color:color-mix(in srgb,var(--牌字) 42%,transparent)}
+.顶 .钮:hover,.图板 .钮:hover,.浮块 .钮:hover{background:color-mix(in srgb,var(--牌字) 14%,transparent);border-color:var(--牌字)}
+.顶 .钮[aria-pressed="true"],.浮块 .钮[aria-pressed="true"],.图板 .钮[aria-pressed="true"]{background:var(--牌字);color:var(--墨);border-color:var(--牌字)}
 .顶{position:fixed;top:0;left:0;right:0;z-index:20;min-height:var(--顶高);display:flex;align-items:center;gap:16px;padding:8px 18px;background:var(--栏);color:var(--牌字)}
 .题{margin:0 auto 0 0;font:600 17px/1.3 var(--衬);color:var(--牌字)}
 .题 small{font:400 13px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--牌淡);margin-left:10px}
@@ -169,12 +163,6 @@ button,input,select{font:inherit;color:inherit}
 .查单 small{color:var(--灰);font:400 12px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;white-space:nowrap}
 .角色{font:400 13px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--牌淡)}
 .角色按钮{background:var(--纸);color:var(--墨);border-color:var(--线)}
-.板头{position:fixed;top:var(--顶高);left:0;z-index:15;display:flex;align-items:center;gap:12px;max-width:min(920px,100vw);padding:8px 18px 8px 16px;background:var(--栏);border-radius:0 0 6px 0;color:var(--牌字)}
-.板题{margin:0;font:900 22px/1.3 var(--衬);color:var(--牌字);border-bottom:0;padding-bottom:1px}
-.板题 small{font:400 13px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--牌淡);margin-left:10px}
-.板题 .钮{margin-left:10px}
-.板注{font:500 13px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--牌淡)}
-.板注:empty{display:none}
 .板{position:fixed;inset:0;overflow:hidden;cursor:grab;touch-action:none;background-color:var(--桌影);background-image:var(--底板纹理,none)}
 .板.拖{cursor:grabbing}
 .画布{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -285,36 +273,99 @@ button,input,select{font:inherit;color:inherit}
 .卡.子-未具名角色 .类{font-size:12px}
 .卡.子-次要人物 .型标,
 .卡.子-未具名角色 .型标{display:block;width:16px;height:16px}
-.缩放{position:fixed;right:18px;bottom:var(--控件底距,calc(var(--轴高) + 14px));z-index:15;display:flex;gap:6px}
-.图例{position:fixed;left:18px;bottom:var(--控件底距,calc(var(--轴高) + 14px));z-index:16}
-.回轴{position:fixed;left:0;right:0;bottom:0;z-index:20;min-height:var(--轴高);display:flex;align-items:center;gap:10px;padding:8px 18px calc(8px + env(safe-area-inset-bottom));background:var(--栏);color:var(--牌字)}
-.轴切{display:flex;flex:none;gap:4px}
-#回次{flex:1;accent-color:var(--金)}
-.回名{font:600 15px/1.3 var(--衬);min-width:11em;text-align:right;white-space:nowrap;color:var(--牌字)}
-.图例板{position:fixed;left:18px;bottom:calc(var(--轴高) + 52px);width:min(960px,calc(100vw - 36px));max-height:calc(100vh - var(--顶高) - var(--轴高) - 90px);overflow:auto;padding:16px 20px 12px;background:var(--纸);color:var(--墨);border-radius:var(--圆角);box-shadow:0 0 0 1px var(--线),var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent)}
-.例头{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--线)}
-.例头 h2{margin:0;font:600 18px/1.3 var(--衬)}
-.例栏{display:grid;grid-template-columns:1.6fr .7fr 1fr 1.35fr;gap:0 22px}
-.例栏 h3{margin:0;padding:2px 0 4px;font:600 14px/1.5 var(--衬);color:var(--灰)}
-.例栏 h3 small{font:400 12px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--灰);margin-left:6px}
-.例栏 ul{list-style:none;margin:0;padding:0}
-.例栏 li{display:flex;align-items:center;gap:8px;min-height:40px;font:400 12px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--墨);border-bottom:1px solid var(--淡线)}
+/* 左上角的悬浮板：现在是哪块板、它的介绍、常用按钮、卡片名单。颜色和徽记取主题的板头那几格 */
+.图板{position:fixed;left:14px;top:calc(var(--角色顶高,var(--顶高)) + 12px);z-index:15;width:312px;max-height:var(--图板限高,60vh);overflow-y:auto;overscroll-behavior:contain;--板边:16px;--板上:12px;padding:var(--板上) var(--板边) 14px;border:1px solid color-mix(in srgb,var(--牌字) 30%,transparent);border-radius:var(--圆角);background:var(--板头底);color:var(--牌字)}
+.图板.折{padding-bottom:var(--板上)}
+.板首{display:flex;align-items:flex-start;gap:10px}
+/* 主题没有徽记时宽度是 0，连同间隔一起不占地方 */
+.板徽{flex:none;width:calc(var(--板头左距,16px) - 16px);height:44px;margin:0 calc((var(--板头左距,16px) - 60px) * .2273) 0 -4px;background:var(--板头主图,none) center/contain no-repeat}
+/* 能返回时，返回按钮占徽记的位置，标题不被挤成两行 */
+.板首:has(.返:not([hidden]))>.板徽{display:none}
+.板名{flex:1;min-width:0}
+.板径{margin:0;font:400 12px/1.5 var(--无衬);color:var(--牌淡);overflow-wrap:anywhere}
+.板径:empty{display:none}
+.板题{margin:0;font:700 18px/1.35 var(--衬);color:var(--牌字);overflow-wrap:anywhere}
+.板题:focus-visible{outline-offset:4px}
+.板圆{flex:none;display:grid;place-items:center;width:var(--钮高);height:var(--钮高);padding:0;border:1px solid color-mix(in srgb,var(--牌字) 42%,transparent);border-radius:50%;background:none;color:var(--牌字);cursor:pointer}
+.板圆:hover{background:color-mix(in srgb,var(--牌字) 14%,transparent);border-color:var(--牌字)}
+.板圆::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 0 0 2px}
+.板圆.返::before{transform:translateX(2px) rotate(-45deg)}
+.板圆.折::before{transform:translateY(2px) rotate(45deg)}
+.折 .板圆.折::before{transform:translateY(-2px) rotate(225deg)}
+.板介{margin-top:10px;font:400 13px/1.7 var(--无衬);overflow-wrap:anywhere}
+.板介 p{margin:0 0 6px}
+.板介 p:last-child{margin-bottom:0}
+/* 最新一回的概要有一千来字，这里露六行，全文在「近况」里 */
+.板介.限{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.板小题{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px;font:600 13px/1.5 var(--衬);color:var(--牌淡)}
+.板介>.板小题:first-child{margin-top:0}
+.板小题 small{font:400 12px/1.5 var(--无衬);color:var(--牌淡)}
+.板小题 small:empty{display:none}
+.板介 .板提醒{padding:6px 10px;border-left:3px solid var(--牌淡);background:color-mix(in srgb,var(--牌字) 10%,transparent)}
+.板钮{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.板钮:empty{display:none}
+.板段{margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--牌字) 24%,transparent)}
+.板卡题{display:flex;align-items:center;gap:8px;width:100%;min-height:28px;padding:0;border:0;background:none;color:var(--牌字);font:600 15px/1.4 var(--衬);text-align:left;cursor:pointer}
+.板卡题 em{font:normal 400 12px/1.5 var(--无衬);color:var(--牌淡)}
+.板卡题::after{content:"";width:8px;height:8px;margin:0 4px 4px auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.板卡题[aria-expanded="true"]::after{margin-bottom:-4px;transform:rotate(225deg)}
+.板行{display:flex;align-items:flex-start;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:5px 8px;border:0;border-radius:var(--圆角);background:none;color:var(--牌字);font:400 13px/1.5 var(--无衬);text-align:left;cursor:pointer}
+.板行:hover,.板行:focus-visible{background:color-mix(in srgb,var(--牌字) 14%,transparent)}
+.行标{flex:none;display:grid;place-items:center;width:16px;height:20px;color:var(--牌淡)}
+.行标:empty{display:none}
+.行标 .源标{margin:0;gap:0;font-size:0;color:inherit}
+.行标 .型标,.行标 .故事标{width:16px;height:16px;background:currentColor}
+.行标 .未解标{background:currentColor}
+.行字{flex:1;min-width:0;display:grid}
+.行字 b{font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
+.行字 small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:400 12px/1.5 var(--无衬);color:var(--牌淡);overflow-wrap:anywhere}
+
+/* 底下一排：几块小浮板，底边对齐，一行放不下就换行；空处不挡板面 */
+.图底{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;pointer-events:none}
+.图底>*{pointer-events:auto}
+.浮块{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid color-mix(in srgb,var(--牌字) 30%,transparent);border-radius:var(--圆角);background:var(--栏);color:var(--牌字)}
+.回轴{flex:1 1 300px;min-width:0;max-width:520px}
+#回次{flex:1 1 80px;min-width:60px;accent-color:var(--金)}
+.回名{flex:0 1 auto;max-width:15em;padding:0 6px;font:600 14px/1.35 var(--衬);color:var(--牌字);overflow-wrap:anywhere}
+.图筛列{display:flex;flex-wrap:wrap;gap:6px}
+.筛题{padding:0 2px 0 4px;font:400 13px/1.4 var(--无衬);color:var(--牌淡)}
+#筛开{display:none}
+.缩放{margin-left:auto}
+/* 说明：点开的一块板，分卡片、连线、操作三页 */
+.说板{position:fixed;left:14px;bottom:calc(var(--图底上,70px) + 10px);z-index:25;width:min(880px,calc(100vw - 28px));max-height:calc(100dvh - var(--顶高) - var(--图底上,70px) - 24px);overflow-y:auto;overscroll-behavior:contain;padding:14px 20px 16px;background:var(--纸);color:var(--墨);border-radius:var(--圆角)}
+.说板:has([data-页体="卡片"][hidden]){width:min(560px,calc(100vw - 28px))}
+.说头{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--线)}
+.说头 h2{margin:0;font:600 18px/1.3 var(--衬)}
+.说签{display:flex;gap:6px;margin-right:auto}
+.说签 [aria-selected="true"]{background:var(--墨);color:var(--纸);border-color:var(--墨)}
+.例栏{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start}
+.例栏[hidden]{display:none}
+.例宽{grid-column:1/-1}
+.例栏 h3{margin:0;padding:0 0 4px;font:600 14px/1.5 var(--衬);color:var(--灰)}
+.例栏 h3 small{font:400 12px var(--无衬);color:var(--灰);margin-left:8px}
+.说板 ul{list-style:none;margin:0;padding:0}
+.例栏 ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.例宽 ul{grid-template-columns:1fr}
+.例栏 li{display:flex;align-items:center;gap:8px;min-height:42px;padding:5px 0;font:400 12px/1.4 var(--无衬);color:var(--墨);border-bottom:1px solid var(--淡线)}
+.说列{display:grid;gap:12px}
+.说列 li{display:flex;align-items:center;gap:14px}
+.说列 li>span:last-child{display:grid;gap:1px;min-width:0}
+.说列 b{font:600 14px/1.5 var(--无衬)}
+.说列 small{font:400 13px/1.6 var(--无衬);color:var(--灰)}
 .例格{display:block;flex:none;position:relative;width:62px;height:38px}
 .例格.线格{width:40px}
 .例格 .缩{position:absolute;left:50%;top:50%;translate:-50% -50%;scale:var(--s,.3);pointer-events:none}
-.图例板 .卡{position:relative;transform:none;cursor:default;--宽:auto}
-.图例板 .卡.故事{--宽:240px}
-.图例板 .卡.条,.图例板 .卡.谜,.图例板 .卡.叠{--宽:200px}
-.图例板 .卡.页{--宽:220px}
-.图例板 .卡.物.型-人物,.图例板 .卡.物.型-地点,.图例板 .卡.物.型-组织,.图例板 .卡.物.型-物件,.图例板 .卡.物.型-事件,
-.图例板 .卡.物.型-角色,.图例板 .卡.物.型-地点,.图例板 .卡.物.型-组织,.图例板 .卡.物.型-物件,.图例板 .卡.物.型-事件{--宽:170px}
-.图例板 .卡.物.子-玩家角色{--宽:200px}
-.图例板 .卡.物.子-次要人物,
-.图例板 .卡.物.子-未具名角色{--宽:140px}
+.说板 .卡{position:relative;transform:none;cursor:default;--宽:auto}
+.说板 .卡.故事{--宽:240px}
+.说板 .卡.条,.说板 .卡.谜,.说板 .卡.叠{--宽:200px}
+.说板 .卡.页{--宽:220px}
+.说板 .卡.物.型-角色,.说板 .卡.物.型-地点,.说板 .卡.物.型-组织,.说板 .卡.物.型-物件,.说板 .卡.物.型-事件{--宽:170px}
+.说板 .卡.物.子-玩家角色{--宽:200px}
+.说板 .卡.物.子-未具名角色{--宽:140px}
 .例四{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;min-height:80px;align-content:center;border-bottom:1px solid var(--淡线)}
 .例四 figure{margin:0;text-align:center}
 .例四 .例格{width:100%;height:46px}
-.例四 figcaption{font:400 12px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--灰)}
+.例四 figcaption{font:400 12px/1.4 var(--无衬);color:var(--灰)}
 .例格>.例{position:absolute;left:4px;right:4px;top:50%;margin-top:-1px}
 .例{display:block;border-top:1.2px solid var(--故事线色);opacity:.55}
 .例.次{border-top:1.2px dashed var(--故事线色)}
@@ -322,6 +373,17 @@ button,input,select{font:inherit;color:inherit}
 .例.绳{border-top:0;position:absolute;opacity:1}
 .例.绳::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1.5px solid var(--时间线色);opacity:.85}
 .例.绳::after{content:"";position:absolute;left:50%;top:-5px;margin-left:-4px;border:5px solid transparent;border-left:8px solid var(--时间线色);border-right:0}
+/* 线样画在板面那种底色上，和板上看到的一样 */
+.说列 .例格.线格{width:56px;height:28px;border-radius:var(--圆角);background:var(--烛光)}
+.说列 .关系样例{width:100%;height:100%}
+
+/* 悬停说明：全页一种样子 */
+.提示{position:fixed;z-index:1200;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;max-width:min(320px,calc(100vw - 12px));padding:5px 10px;border:1px solid var(--线);border-radius:var(--圆角);background:var(--纸);color:var(--墨);font:400 12px/1.6 var(--无衬);white-space:pre-line;overflow-wrap:anywhere;pointer-events:none}
+.例源{display:flex;align-items:center;gap:18px}
+.例源 .例格{width:120px;height:76px}
+.源列{display:grid;grid-template-columns:repeat(2,auto);gap:8px 22px}
+.源列 .源标{margin:0;gap:7px;font-size:12px;line-height:1.4;color:var(--墨)}
+.例格>.印{position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:22px;border:1px solid var(--灰);border-radius:50%;font:500 12px/20px var(--无衬);text-align:center;color:var(--灰)}
 .详情{position:fixed;inset:0;z-index:30;overflow:hidden;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--墨) 66%,transparent)}
 .拿{position:relative;display:flex;flex-direction:column;width:min(680px,calc(100vw - 48px));height:auto;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:hidden;background:var(--纸);color:var(--墨);border-radius:var(--圆角);box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent)}
 .拿头{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:16px 24px 12px;background:var(--纸);border-bottom:1px solid var(--线)}
@@ -431,19 +493,6 @@ button,input,select{font:inherit;color:inherit}
 .拿题 .头图{flex:none;align-self:center;width:24px;height:var(--详情高度4);margin:0;vertical-align:middle;background:currentColor}
 .拿题 .源标.仅图{align-self:center;gap:0;font-size:var(--详情字号2);line-height:var(--详情行高3);color:inherit}
 .拿题 .源标.仅图::before{width:24px;height:var(--详情高度4)}
-.拿体.读文{font-size:var(--详情字号3);line-height:var(--详情行高4)}
-.读文 .详情段 p,.读文 .短值{font-family:var(--正文字)}
-.拿体.读文>*{max-width:40em;margin-left:auto;margin-right:auto}
-.读文 .详情段 h3{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font:var(--详情字体9);color:var(--墨)}
-.读文 .详情段 h3::after{content:"";flex:1;height:var(--详情高度5);background:var(--线);align-self:center}
-.读文 .详情段 h3 small{flex:none}
-.读文 .详情段 p{margin:0 0 .65em;text-align:justify;color:var(--墨)}
-.读文 .详情段 p:last-child{margin-bottom:0}
-.读文 .详情段+.详情段,.读文 .详情段+.短值,.读文 .短值+.详情段{margin-top:28px}
-.读文 .段题{font-size:var(--详情字号4)}
-@media (max-width:767px){
-.拿体.读文{font-size:var(--详情字号5)}
-}
 @media (max-width:767px){.详情{padding:0;display:block}.拿.分页{width:100vw;height:100dvh;max-height:none;border-radius:0}.拿体{padding:14px 14px 28px}.拿头{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.分页签条.就位 .分页线{transition:none}}
 /* 矮屏保留分页常驻，把本页控件交给内容区滚动；页头只占一行。 */
@@ -457,32 +506,33 @@ button,input,select{font:inherit;color:inherit}
 .拿.分页 .拿操作 .钮{white-space:nowrap}
 .拿体>.页控{padding:0 0 12px;margin-bottom:14px}
 }
-
-.读文 :is(em,i){font-family:var(--朗读字);font-style:normal}
 @media (max-width:759px){
-:root{--钮高:44px;--钮字:15px;--钮行高:20px;--钮内距:11px 12px;--签高:44px;--签字:15px;--签行高:20px;--签内距:11px 10px}
+:root{--钮高:44px;--钮字:15px;--钮行高:20px;--钮内距:11px 8px;--签高:44px;--签字:15px;--签行高:20px;--签内距:11px 10px}
 .顶{flex-wrap:wrap;gap:6px 10px;padding:6px 12px}
 .题{font-size:15px;width:100%}
 #查{width:130px}
 .角色{font-size:13px;flex:1 1 150px}
 .角色按钮{min-width:0;max-width:100%}
-.板头{padding:6px 12px;gap:8px;flex-wrap:wrap;max-width:100vw;max-height:var(--板头限高,none);overflow-y:auto}
-.板题{font-size:17px;min-width:0;max-width:100%;overflow-wrap:anywhere}
-/* 只截断名字与说明，按钮继续参与排版，读屏仍读取完整文字。 */
-.板题>span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.板题 small{display:block;margin-left:0;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.缩放{right:12px}
-.图例{left:12px}
-.图例板{left:10px;width:calc(100vw - 20px);padding:12px}
-.例栏{grid-template-columns:1fr 1fr;gap:6px 14px}
-.回轴{flex-wrap:wrap;gap:6px;padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
-.回名{order:-1;flex:0 0 100%;min-width:0;text-align:left;font-size:14px;overflow:hidden;text-overflow:ellipsis}
-}
-@media (max-width:759px) and (max-height:560px){
-.板头{flex-wrap:nowrap}
-.板题{flex:1}
-.板头>button{flex-shrink:0}
-.板题>span:first-child{display:block;white-space:nowrap;text-overflow:ellipsis}
+/* 左上角的板横贯一行，先收成标题；打开以后最高到半屏，里面滚动 */
+.图板{left:8px;right:8px;top:calc(var(--角色顶高,var(--顶高)) + 8px);width:auto;max-height:min(var(--图板限高,60vh),52vh);--板边:12px;--板上:8px;padding-bottom:12px}
+.板徽{display:none}
+.板题{font-size:17px}
+.板圆{width:36px;height:36px}
+.板行{padding:9px 8px}
+.图底{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));gap:6px}
+.浮块{padding:4px;gap:4px}
+.回轴{order:-1;flex:1 1 100%;max-width:none}
+.回名{max-width:12em;font-size:13px}
+#放大,#缩小,.筛题{display:none}
+#筛开{display:block}
+#筛开.有关{background:var(--牌字);color:var(--板头底)}
+.图筛{position:relative}
+.图筛列{display:none}
+.图筛列.开{display:flex;position:fixed;left:8px;right:8px;bottom:calc(var(--图底上,120px) + 8px);padding:10px;border:1px solid var(--线);border-radius:var(--圆角);background:var(--栏)}
+.说板{left:8px;width:calc(100vw - 16px)!important;padding:12px 14px}
+.例栏,.例栏 ul{grid-template-columns:1fr}
+.例栏 ul{grid-template-columns:1fr 1fr}
+.例宽 ul{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
@@ -534,7 +584,6 @@ button,input,select{font:inherit;color:inherit}
 #板.有选 #线层 path.关.亮{stroke-width:3px;opacity:1}
 .关系样例 path{fill:none;stroke:var(--关系线色);stroke-width:2.2px;opacity:var(--关系线不透明度)}
 .关系样例{display:block;width:40px;height:38px}
-.例栏 .关系线说明{font:400 12px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--灰);margin:8px 0 0}
 .刻名 small{font:400 12px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--灰);margin-left:8px}
 .刻度{margin-bottom:38px}
 .刻.当::after{content:"";position:absolute;top:42px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--墨);pointer-events:none}
@@ -631,17 +680,88 @@ button,input,select{font:inherit;color:inherit}
 }
 /* 320px的四分页仍读全名；375px起沿用原尺寸。 */
 @media (max-width:374px){.分页签{font-size:var(--详情字号7);padding-left:0;padding-right:0}}
+
+/* 固定介绍：名字下面的一块，换分页时不动。左边是小标题，右边是正文；放不下时露七行，可以展开 */
+.拿介{flex:none;padding:14px 24px 12px;background:var(--纸);border-bottom:1px solid var(--线);font:400 15px/1.75 var(--正文字);color:var(--墨)}
+.介体{display:grid;gap:8px;max-height:min(186px,30vh);overflow:hidden}
+.拿介.长:not(.开) .介体{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+.拿介.开 .介体{max-height:44vh;overflow-y:auto;overscroll-behavior:contain}
+.介开{margin-top:6px}
+.介尾{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
+.介尾 .短值{margin:0;align-items:center}
+.介尾 .钮列,.介尾 .空话,.介尾 .大不知{margin:0}
+.介尾 .章排{margin:0}
+.介尾 p{margin:0}
+.拿介 :is(em,i),.线索开 :is(em,i){font-family:var(--朗读字);font-style:normal}
+.拿介 .详情段{display:grid;grid-template-columns:var(--介签,68px) minmax(0,1fr);gap:0 12px;margin:0}
+.拿介 .详情段 h3{margin:0;font:600 14px/1.9 var(--衬);color:var(--灰)}
+.拿介 .详情段 h3 small{display:block;font:400 12px/1.4 var(--无衬);color:var(--灰)}
+.拿介 .详情段>*{grid-column:2}
+.拿介 .详情段>h3{grid-column:1;grid-row:1/span 40}
+.拿介 .详情段 p{margin:0 0 6px;overflow-wrap:anywhere}
+.拿介 .详情段 p:last-child{margin-bottom:0}
+.拿介 .分段{display:grid;gap:4px}
+.拿介 .分段+.分段{margin-top:4px;padding-top:12px}
+.拿介 .分段 .短值{display:grid;grid-template-columns:var(--介签,68px) minmax(0,1fr);gap:0 12px;margin:0;font:400 13px/1.7 var(--无衬)}
+.拿介 .段题{margin:0;font:600 15px/1.6 var(--衬)}
+/* 线索在原处展开：这一行下面多出一块，上边的尖指着被点的那张 */
+.线索铺 .摘卡[data-slip][aria-expanded=true]{outline:2px solid var(--墨);outline-offset:-2px}
+.线索开{grid-column:1/-1;position:relative;display:grid;gap:10px;margin:2px 0 6px;padding:14px 18px;border:1px solid var(--墨);border-radius:var(--圆角);background:var(--悬停);font:400 15px/1.75 var(--正文字)}
+.线索开::before{content:"";position:absolute;left:var(--尖,40px);top:-7px;width:12px;height:12px;margin-left:-6px;border:solid var(--墨);border-width:1px 0 0 1px;background:var(--悬停);transform:rotate(45deg)}
+.线索开 p{margin:0 0 6px;overflow-wrap:anywhere}
+.线索开 p:last-child{margin-bottom:0}
+.开人{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.开人 .章排{margin:0}
+.开人 .大不知{margin:0}
+.线索开>.钮{justify-self:start}
+/* 对象牌：上面一条是名牌的底色，下面是介绍 */
+.组题{display:flex;align-items:center;gap:8px}
+.组题 .型标{width:16px;height:16px;background:currentColor}
+.组题 small{margin-left:0!important}
+.组题 .故事标{width:16px;height:16px;background:currentColor}
+/* 分组从左往右排。一行几列只看正文多宽；一组几张就占几列（data-宽），不够一行的几组并着放，后面放得下的小组补到前面的空处（dense），牌对齐同一套列，全页一样宽 */
+.拿.分页 .拿体{container:拿体/inline-size}
+.组排{--列:1;display:grid;grid-template-columns:repeat(var(--列),minmax(0,1fr));grid-auto-flow:dense;gap:20px 10px}
+.组排>.详情组{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:auto 1fr;row-gap:8px;margin:0}
+.组排>.详情组>*{grid-column:1/-1;margin:0}
+.组排>.详情组[data-宽="1"]{grid-column:span 1}
+.拿体 .组排>.详情组>.铺{display:grid;grid-template-columns:subgrid;gap:10px}
+@container 拿体 (min-width:300px){.组排:not(.带文排){--列:2}}
+@container 拿体 (min-width:490px){.组排.组排{--列:2}}
+@container 拿体 (min-width:740px){.组排.组排{--列:3}.组排>.详情组[data-宽="2"]{grid-column:span 2}}
+/* 其余的收成一条：像一摞卡，写着还有几张、是哪些；名字只摆得下几个就露几个 */
+.余摞{display:flex;align-items:center;gap:12px;min-height:40px;padding:6px 14px;border:1px solid var(--灰);border-radius:var(--圆角);background:var(--悬停);box-shadow:3px 3px 0 -1px var(--纸),3px 3px 0 0 var(--灰);color:var(--墨);font:400 13px/1.5 var(--无衬);text-align:left;cursor:pointer}
+.组排>.详情组>.余摞{margin:0 4px 4px 0}
+.余摞:hover{border-color:var(--墨)}
+.余摞[aria-expanded=true]{box-shadow:none}
+.余数{flex:none;font-weight:600}
+.余签{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;height:var(--摞签高);overflow:hidden}
+.余摞[aria-expanded=true] .余签{visibility:hidden}
+.余动{flex:none;margin-left:auto}
+.拿体 .铺 .卡.小卡.介卡{display:flex;flex-direction:column;height:auto;padding:0;overflow:hidden}
+.介头{display:flex;align-items:flex-start;gap:8px;padding:7px 12px;background:var(--名牌底纹,none) center/100% 100% no-repeat,var(--牌底);color:var(--牌字)}
+.介头 .型标{width:16px;height:16px;margin-top:2px;background:var(--牌淡)}
+.拿体 .铺 .小卡.介卡:not(.条):not(.物) .名{height:auto;min-height:0;font:600 15px/1.35 var(--正文字);color:var(--牌字)}
+.小卡 .介文{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:8px 12px 9px;overflow-wrap:anywhere}
+/* 故事线、未决事项的牌带三行近况 */
+.拿体 .铺:has(>.带文){--铺列:240px}
+.小卡.带文 .况{display:-webkit-box}
+.拿体 .铺 .小卡.带文:not(.条):not(.物) .名{height:auto;min-height:0}
+@media (max-width:767px){
+.拿介{padding:10px 14px;font-size:15px;line-height:1.7}
+.介体{max-height:28vh}
+.拿介{--介签:54px}
+}
+/* 矮屏：介绍跟正文一起滚，不占死高度 */
+@media (max-height:560px){.拿体>.拿介{margin:-14px -14px 12px}}
 .卡.叠.收起卡{--宽:100px;padding:8px 11px}
 .收起卡 .文{margin:6px 0}
-.板返回{flex-shrink:0}
-.板头{flex-wrap:wrap}
 #卡层{z-index:auto}
 #线层{z-index:0}
 #卡层>.卡{z-index:1}
 #板.有选 #线层{z-index:2}
 #板.有选 #卡层>.卡.亮,#板.有选 #卡层>.卡.选中{z-index:3}
 #板.有选 #卡层>.卡.亮.提起{z-index:4}
-.板头{top:var(--角色顶高,var(--顶高))}
 .角色{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
 .角色 label{white-space:nowrap}
 .角色按钮{cursor:pointer;overflow-wrap:anywhere;text-align:left}
@@ -685,12 +805,6 @@ button,input,select{font:inherit;color:inherit}
 .型标[data-子类="冲突"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M16%2015l6%206M22%2015l-6%206%22%20fill%3D%22none%22%20stroke-width%3D%221.9%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M16%2015l6%206M22%2015l-6%206%22%20fill%3D%22none%22%20stroke-width%3D%221.9%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .型标[data-子类="轶闻"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M15%2015h8v5h-4l-3%202v-2h-1z%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M15%2015h8v5h-4l-3%202v-2h-1z%22%20fill%3D%22none%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 .型标[data-子类="回忆"]{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M16%2018a3.5%203.5%200%201%201%201%203M16%2014v4h4%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cdefs%3E%3Cmask%20id%3D%22badge%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2213.5%22%20width%3D%229.5%22%20height%3D%2210.5%22%20rx%3D%220%22%20fill%3D%22black%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Cg%20mask%3D%22url(%23badge)%22%3E%3Cpath%20d%3D%22M13.5%202%204.5%2013.5h6L9.5%2022l9-12h-6z%22%20%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22black%22%20stroke%3D%22black%22%3E%3Cpath%20d%3D%22M16%2018a3.5%203.5%200%201%201%201%203M16%2014v4h4%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-.子类图例{display:grid;gap:8px}
-/* 名牌图标占前三栏，「其他」接在第四栏同一行；手机两栏时名牌图标占满一行。 */
-.例栏>section:has(.子类图例){grid-column:1/4;min-width:0}
-@media (max-width:759px){.例栏>section:has(.子类图例){grid-column:1/-1}}
-.子类图例行{display:flex;align-items:baseline;gap:12px;min-width:0;font:400 12px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.子类图例行>strong{flex:none;width:2em;color:var(--墨)}
 .子类图例列{display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0}
 .子类图例项{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .子类图例底{display:inline-flex;padding:4px;background:var(--牌底);border-radius:var(--圆角)}
@@ -715,6 +829,7 @@ to{outline-color:transparent}
 }
 .线索题{font:600 15px/1.4 var(--正文字);margin:5px 0 3px;overflow-wrap:anywhere}
 .拿-线索 .拿题 .名,.线索题{white-space:pre-line}
+.有选 .卡.指着{opacity:1}
 
 /* 分页详情：按已采用样张统一布局。 */
 .拿体 .铺:not(.线索铺){display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--铺列,200px),1fr));gap:10px;align-items:stretch}
@@ -750,14 +865,15 @@ body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 ::selection{background:var(--金);color:var(--纸)}
 input{caret-color:var(--墨)}
 .板{background-image:var(--底板纹理,none),linear-gradient(to bottom,var(--烛光) 0 60%,var(--桌影) 60% 100%);background-size:100% 100%;background-repeat:no-repeat}
-.币{display:none}
-.板头{min-height:50px;background-color:var(--板头底);background-image:var(--板头主图,none),var(--板头底图,none);background-size:50px 50px,100% 100%;background-position:left top,left top;background-repeat:no-repeat;color:var(--板头字)}
-.板题{color:var(--板头字);letter-spacing:var(--板头字距);border:0}
-.板题 small,.板注{color:var(--板头淡)}
-.板题,.板题 small,.板注{text-shadow:0 0 2px color-mix(in srgb,var(--题影色) calc(var(--题影不透明度) * 100%),transparent),0 0 4px color-mix(in srgb,var(--题影色) calc(var(--题影不透明度) * 100%),transparent)}
-.板头 .钮{color:var(--板头字);border-color:var(--板头淡)}
-.顶 :focus-visible,.板头 :focus-visible,.回轴 :focus-visible,.拿-对象 :focus-visible{outline-color:var(--牌字)}
-.卡,.拿,.图例板,.查询浮层,.角色名单,.查单{background-color:var(--纸);background-image:var(--卡纸纹理,none);background-size:100% 100%;background-repeat:no-repeat;box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--常态晕糊) var(--常态晕宽) color-mix(in srgb,var(--常态晕色) calc(var(--常态晕不透明度) * 100%),transparent)}
+.图板{background-color:var(--板头底)}
+.板首{margin:calc(var(--板上) * -1) calc(var(--板边) * -1) 0;padding:var(--板上) var(--板边) 10px;background:var(--板头底图,none) left top/100% 100% no-repeat}
+.折>.板首{margin-bottom:calc(var(--板上) * -1)}
+.板题{color:var(--板头字);letter-spacing:var(--板头字距)}
+.板径{color:var(--板头淡)}
+.板题,.板径{text-shadow:0 0 2px color-mix(in srgb,var(--题影色) calc(var(--题影不透明度) * 100%),transparent),0 0 4px color-mix(in srgb,var(--题影色) calc(var(--题影不透明度) * 100%),transparent)}
+.图板 .钮{color:var(--板头字);border-color:var(--板头淡)}
+.顶 :focus-visible,.图板 :focus-visible,.浮块 :focus-visible,.拿-对象 :focus-visible{outline-color:var(--牌字)}
+.卡,.拿,.说板,.查询浮层,.角色名单,.查单{background-color:var(--纸);background-image:var(--卡纸纹理,none);background-size:100% 100%;background-repeat:no-repeat;box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--常态晕糊) var(--常态晕宽) color-mix(in srgb,var(--常态晕色) calc(var(--常态晕不透明度) * 100%),transparent)}
 .卡:hover,.卡.中心,.卡.提起{box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--常态晕糊) var(--常态晕宽) color-mix(in srgb,var(--常态晕色) calc(var(--常态晕不透明度) * 100%),transparent)}
 .卡{--切绘:var(--切);--角绘:var(--圆角);--边绘:var(--边厚);--色绘:color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent);border:0}
 .卡.未知{background:var(--未知纸);color:var(--墨)}
@@ -770,7 +886,7 @@ input{caret-color:var(--墨)}
 .卡.物.子-未具名角色{background-color:color-mix(in srgb,var(--牌底) 90%,transparent)}
 .卡.选中{--切绘:calc(var(--选切) + var(--切) * (1 - min(1,var(--选切) / 0.000001px)));--边绘:2.5px;--色绘:var(--金);box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--选晕糊) var(--选晕宽) color-mix(in srgb,var(--选晕色) calc(var(--选晕不透明度) * 100%),transparent)}
 .卡.物.选中{--切绘:calc(var(--选切) + var(--牌切) * (1 - min(1,var(--选切) / 0.000001px)))}
-.卡,.拿,.图例板,.查询浮层,.角色名单,.查单{--裁余:calc(100vmax * (1 - min(1,var(--切绘,var(--切)) / 0.000001px)));border-radius:max(0px,calc(var(--角绘,var(--圆角)) - var(--切绘,var(--切)) * 10000));clip-path:polygon(calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(0px - var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(0px - var(--裁余)),calc(100% + var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)),calc(100% + var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(100% + var(--裁余)),calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(100% + var(--裁余)),calc(0px - var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(0px - var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)))}
+.卡,.拿,.说板,.查询浮层,.角色名单,.查单{--裁余:calc(100vmax * (1 - min(1,var(--切绘,var(--切)) / 0.000001px)));border-radius:max(0px,calc(var(--角绘,var(--圆角)) - var(--切绘,var(--切)) * 10000));clip-path:polygon(calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(0px - var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(0px - var(--裁余)),calc(100% + var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)),calc(100% + var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)) calc(100% + var(--裁余)),calc(min(var(--切绘,var(--切)),50%) - var(--裁余)) calc(100% + var(--裁余)),calc(0px - var(--裁余)) calc(100% - min(var(--切绘,var(--切)),50%) + var(--裁余)),calc(0px - var(--裁余)) calc(min(var(--切绘,var(--切)),50%) - var(--裁余)))}
 .卡::before,.拿::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border:0 var(--边型);background:var(--色绘,color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent));border-radius:inherit;clip-path:polygon(evenodd,min(var(--切绘,var(--切)),50%) 0,calc(100% - min(var(--切绘,var(--切)),50%)) 0,100% min(var(--切绘,var(--切)),50%),100% calc(100% - min(var(--切绘,var(--切)),50%)),calc(100% - min(var(--切绘,var(--切)),50%)) 100%,min(var(--切绘,var(--切)),50%) 100%,0 calc(100% - min(var(--切绘,var(--切)),50%)),0 min(var(--切绘,var(--切)),50%),min(var(--切绘,var(--切)),50%) 0,calc(var(--边绘,var(--边厚)) + max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))) var(--边绘,var(--边厚)),calc(100% - var(--边绘,var(--边厚)) - max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))) var(--边绘,var(--边厚)),calc(100% - var(--边绘,var(--边厚))) calc(var(--边绘,var(--边厚)) + max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))),calc(100% - var(--边绘,var(--边厚))) calc(100% - var(--边绘,var(--边厚)) - max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))),calc(100% - var(--边绘,var(--边厚)) - max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))) calc(100% - var(--边绘,var(--边厚))),calc(var(--边绘,var(--边厚)) + max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))) calc(100% - var(--边绘,var(--边厚))),var(--边绘,var(--边厚)) calc(100% - var(--边绘,var(--边厚)) - max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))),var(--边绘,var(--边厚)) calc(var(--边绘,var(--边厚)) + max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))),calc(var(--边绘,var(--边厚)) + max(0px,calc(min(var(--切绘,var(--切)),50%) - var(--边绘,var(--边厚)) * 0.585786437626905))) var(--边绘,var(--边厚)))}
 .卡.物{box-shadow:inset 0 0 0 var(--牌线宽) color-mix(in srgb,var(--牌线) calc(var(--牌线不透明度) * 100%),transparent),var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--常态晕糊) var(--常态晕宽) color-mix(in srgb,var(--常态晕色) calc(var(--常态晕不透明度) * 100%),transparent)}
 .卡.物.选中{box-shadow:inset 0 0 0 var(--牌线宽) color-mix(in srgb,var(--牌线) calc(var(--牌线不透明度) * 100%),transparent),var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent),0 0 var(--选晕糊) var(--选晕宽) color-mix(in srgb,var(--选晕色) calc(var(--选晕不透明度) * 100%),transparent)}
@@ -793,15 +909,15 @@ input{caret-color:var(--墨)}
 .查单 .检索项[aria-selected="true"]{box-shadow:inset 3px 0 var(--金)}
 .刻.有:hover{background:var(--灰)}
 .页 .印{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
-.查询浮层,.角色名单,.图例板,.查单{border-radius:var(--圆角);border-color:color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent)}
-html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.回轴,.板头{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--滚基) 45%,transparent) transparent}
-.顶,.回轴,.板头,.拿-对象 .拿头{scrollbar-color:color-mix(in srgb,var(--滚深基) 45%,transparent) transparent}
-@media(hover:hover){html:hover,body:hover,.拿:hover,.拿 *:hover,.查单:hover,.查询浮层:hover,.图例板:hover,.角色名单:hover{scrollbar-color:color-mix(in srgb,var(--滚基) 75%,transparent) transparent}.顶:hover,.回轴:hover,.板头:hover,.拿-对象 .拿头:hover{scrollbar-color:color-mix(in srgb,var(--滚深基) 75%,transparent) transparent}}
+.查询浮层,.角色名单,.说板,.查单{border-radius:var(--圆角);border-color:color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent)}
+html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮块,.图板{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--滚基) 45%,transparent) transparent}
+.顶,.浮块,.图板,.拿-对象 .拿头{scrollbar-color:color-mix(in srgb,var(--滚深基) 45%,transparent) transparent}
+@media(hover:hover){html:hover,body:hover,.拿:hover,.拿 *:hover,.查单:hover,.查询浮层:hover,.说板:hover,.角色名单:hover{scrollbar-color:color-mix(in srgb,var(--滚基) 75%,transparent) transparent}.顶:hover,.浮块:hover,.图板:hover,.拿-对象 .拿头:hover{scrollbar-color:color-mix(in srgb,var(--滚深基) 75%,transparent) transparent}}
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
 ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--滚基) 45%,transparent);border-radius:6px}
 ::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--滚基) 75%,transparent)}
-.顶::-webkit-scrollbar-thumb,.回轴::-webkit-scrollbar-thumb,.板头::-webkit-scrollbar-thumb,.拿-对象 .拿头::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--滚深基) 45%,transparent)}
+.顶::-webkit-scrollbar-thumb,.浮块::-webkit-scrollbar-thumb,.图板::-webkit-scrollbar-thumb,.拿-对象 .拿头::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--滚深基) 45%,transparent)}
 @media(max-width:759px){:root{--顶高:88px;--轴高:80px}.拿{border-radius:0;clip-path:none;box-shadow:none}.拿::before{display:none}}
 
 /* 合页保留两道纸边，卡数与内容高度不受主题改变。 */
@@ -810,7 +926,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 .型标[data-型="角色"]{mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22black%22%3E%3Cg%20fill%3D%22black%22%3E%3Ccircle%20cx%3D%2211.5%22%20cy%3D%228%22%20r%3D%224.5%22%20%2F%3E%3Cpath%20d%3D%22M3%2021c0-5%203.8-8%208.5-8s8.5%203%208.5%208z%22%20%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
 /* 原生斜角让圆角半径按宽高中较短的一边等比限幅，内边随边厚向内偏移。 */
 @supports(corner-shape:bevel){
- .卡,.拿,.图例板,.查询浮层,.角色名单,.查单{border-radius:calc(var(--切绘,var(--切)) + var(--角绘,var(--圆角)) * (1 - min(1,var(--切绘,var(--切)) / 0.000001px)));corner-shape:superellipse(calc(1 - min(1,var(--切绘,var(--切)) / 0.000001px)));clip-path:none}
+ .卡,.拿,.说板,.查询浮层,.角色名单,.查单{border-radius:calc(var(--切绘,var(--切)) + var(--角绘,var(--圆角)) * (1 - min(1,var(--切绘,var(--切)) / 0.000001px)));corner-shape:superellipse(calc(1 - min(1,var(--切绘,var(--切)) / 0.000001px)));clip-path:none}
  .卡::before,.拿::before{background:none;clip-path:none;border:var(--边绘,var(--边厚)) var(--边型) var(--色绘,color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent));corner-shape:inherit}
  @media(max-width:759px){.拿{border-radius:0;corner-shape:round}}
 }
@@ -819,13 +935,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 .页 [data-slot="stamps"]{align-items:center}
 .页 [data-slot="stamp-names"]{margin-top:0}
 
-/* 图形缺省不让位；有徽记时由主题生成器给出60px左距。 */
-.板头{padding-left:var(--板头左距,16px);max-width:min(964px,100vw);--牌字:var(--板头字);--牌淡:var(--板头淡)}
-.顶,.回轴{--牌字:var(--栏字,var(--板头字));--牌淡:var(--板头淡);color:var(--栏字,var(--板头字));background-color:var(--栏,var(--板头底));background-image:var(--板头底图,none);background-size:100% 100%;background-repeat:no-repeat}
-.顶 .钮[aria-pressed="true"],.回轴 .钮[aria-pressed="true"],.板头 .钮[aria-pressed="true"]{color:var(--板头底)}
-.跳首现{vertical-align:2px}
-/* 窄电脑先缩标题／日期，保住按钮间距；手机仍按原规则折行。 */
-@media(min-width:760px){.板头{flex-wrap:nowrap}.板头>button,.板题 .钮{flex-shrink:0}.板题{display:flex;align-items:center;white-space:nowrap;min-width:0}.板题>span:first-child,.板题 small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.图板{--牌字:var(--板头字);--牌淡:var(--板头淡)}
+.顶,.浮块,.图筛列.开{--牌字:var(--栏字,var(--板头字));--牌淡:var(--板头淡);color:var(--栏字,var(--板头字));background-color:var(--栏,var(--板头底))}
+.顶{background-image:var(--板头底图,none);background-size:100% 100%;background-repeat:no-repeat}
+.顶 .钮[aria-pressed="true"],.浮块 .钮[aria-pressed="true"],.图板 .钮[aria-pressed="true"]{color:var(--板头底)}
 
 :root{--纸:#D8D4CB;--墨:#17181B;--灰:#55534F;--金:#D07A3A;--牌底:#381346;--牌字:#F0ECFA;--牌淡:#D0C2E0;--烛光:#12151A;--桌影:#3B4654;--深金:#8C5A33;--故事线色:#B9CEDD;--细线色:#B5C4D1;--时间线色:#C8D6E0;--关系线色:#BFCBD7;--线:#87837B;--金边色:#C5CAD1;--牌线:#4D6A86;--牌外线:#707780;--牌边:#4D6A86;--未知纸:#C5CBD0;--关系墨:#F2F4F6;--委托:#A0522D;--调查:#4E7A6B;--事务:#5D6D86;--关系:#8B7A3E;--栏:#08090E;--栏字:#F0ECFA;--悬停:#CECBC2;--淡线:#BDBAB2;--板头字:#F0ECFA;--板头淡:#D0C2E0;--板头底:#08090E;--题影色:#381346;--滚基:#3B4654;--滚深基:#F0ECFA;--影色:#000000;--影二色:#000000;--常态晕色:#000000;--选晕色:#D07A3A;--金边:0px;--边厚:0px;--牌线宽:0px;--牌外线宽:0px;--牌边宽:0px;--圆角:0px;--故事圆角:0px;--牌圆角:0px;--切:0px;--牌切:0px;--选切:0px;--名字字距:0px;--故事字距:0px;--板头字距:0px;--影横:10px;--影纵:12px;--影糊:18px;--影扩:-8px;--影二横:0px;--影二纵:0px;--影二糊:0px;--影二扩:0px;--常态晕宽:1px;--常态晕糊:3px;--选晕宽:3px;--选晕糊:11px;--故事线宽:1.5px;--线不透明度:1;--牌线不透明度:0;--影不透明度:0.4;--影二不透明度:0;--常态晕不透明度:0.4666666666666667;--选晕不透明度:0.44;--关系线不透明度:0.85;--故事线不透明度:0.85;--题影不透明度:1;--衬:"KaiTi","STKaiti","Kaiti SC",serif;--正文字:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--朗读字:"KaiTi","STKaiti","Kaiti SC",serif;--边型:solid;--板头主图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%3E%3Cg%20transform%3D%22translate%28-2%202%29%20scale%28.5%29%22%3E%3Cpath%20d%3D%22M67%204C36%208%2020%2033%2029%2059S62%2094%2084%2080C57%2085%2039%2065%2041%2045C42%2026%2050%2013%2067%204Z%22%20fill%3D%22%23B8CDD7%22%2F%3E%3Cpath%20d%3D%22M65%208C49%2020%2043%2029%2043%2043%22%20fill%3D%22none%22%20stroke%3D%22%23D6E1E4%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--板头底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%2050%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2224.71%22%20y1%3D%22-67.92%22%20x2%3D%22535.29%22%20y2%3D%22117.92%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2308090E%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23142C46%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%2250%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3C%2Fsvg%3E");--底板纹理:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%28291.2%20143.62%29%20scale%28411.81899%20269.238%29%22%3E%3Cstop%20offset%3D%220.12%22%20stop-color%3D%22%2312151A%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%23202936%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23566779%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22lower%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.4%22%20stop-color%3D%22%234B5765%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%234B5765%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fog0%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%280%20135.2%29%20scale%28168%2062.48%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220.4196078431372549%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238090A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog1%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%28532%20192%29%20scale%28212.8%2042.6%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.403921568627451%22%2F%3E%3Cstop%20offset%3D%220.95%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog2%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%2844.8%20234.6%29%20scale%28246.4%2022.72%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%220.98%22%20stop-color%3D%22%238194A2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog3%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%28145.6%20299.92%29%20scale%28324.8%2025.56%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220.4392156862745098%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238594A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22fog4%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220%22%20cy%3D%220%22%20r%3D%221%22%20gradientTransform%3D%22translate%28560%20334%29%20scale%28168%20113.6%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220.23921568627450981%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238294A1%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23night%29%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23lower%29%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url%28%23fog4%29%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url%28%23fog3%29%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url%28%23fog2%29%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url%28%23fog1%29%22%2F%3E%3Crect%20y%3D%2250%22%20width%3D%22560%22%20height%3D%22284%22%20fill%3D%22url%28%23fog0%29%22%2F%3E%3C%2Fsvg%3E");--卡纸纹理:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20100%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fire%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23AE7147%22%20stop-opacity%3D%220.07058823529411765%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230E151F%22%20stop-opacity%3D%220.043137254901960784%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22100%22%20fill%3D%22url%28%23fire%29%22%2F%3E%3C%2Fsvg%3E");--名牌底纹:none;--故事线卡线饰:none;--板头左距:60px}</style></head>
 <body>
@@ -840,11 +953,20 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 </div>
 <div class="角色"><label id="角色标签" for="角色">按玩家角色看</label><button type="button" id="角色" class="角色按钮" value="" aria-haspopup="listbox" aria-expanded="false" aria-controls="角色名单" aria-labelledby="角色标签 角色">不选角色</button><div id="角色名单" class="角色名单" role="listbox" tabindex="-1" aria-labelledby="角色标签" hidden></div></div>
 </header>
-<div class="板头"><span class="币" aria-hidden="true"></span><p id="板题" class="板题"></p><span id="板注" class="板注"></span><button type="button" class="钮 小" id="回本回" hidden>回到第38回</button></div>
+<aside id="图板" class="图板" aria-label="当前这块板">
+<div class="板首"><i class="板徽" aria-hidden="true"></i><button type="button" id="板返回" class="板圆 返" aria-label="返回上一块板" data-提="返回上一块板" hidden></button><div class="板名"><p id="板径" class="板径"></p><h2 id="板题" class="板题" tabindex="-1"></h2></div><button type="button" id="板折" class="板圆 折" aria-controls="板身" aria-expanded="true" aria-label="收起或展开这块板" data-提="收起或展开这块板"></button></div>
+<div id="板身" class="板身"><div id="板介" class="板介"></div><div id="板钮" class="板钮"></div><section class="板段"><button type="button" id="板卡题" class="板卡题" aria-expanded="false" aria-controls="板列"><span>卡片</span><em id="板卡数"></em></button><div id="板列" class="板列" hidden></div></section></div>
+</aside>
+<span id="板注" class="板注"></span>
 <main id="板" class="板" aria-label="战役记录"><div id="画布" class="画布"><svg id="线层" class="线层" aria-hidden="true"></svg><div id="卡层"></div></div></main>
-<div class="缩放"><button type="button" class="钮 小" id="放大" aria-label="放大">＋</button><button type="button" class="钮 小" id="缩小" aria-label="缩小">－</button><button type="button" class="钮 小" id="适应" aria-label="复位">复位</button></div>
-<div class="图例"><button type="button" class="钮 小" id="图例钮" aria-expanded="false">图例</button><div id="图例板" class="图例板" hidden></div></div>
-<footer class="回轴"><div class="轴切" role="group" aria-label="按什么看"><button type="button" class="钮 小" id="按回次" aria-pressed="true">回次</button><button type="button" class="钮 小" id="按日" aria-pressed="false">游戏日</button></div><button type="button" class="钮 小" id="前一回" aria-label="前一个">‹</button><input id="回次" type="range" min="1" max="38" value="38" step="1" aria-label="回次"><button type="button" class="钮 小" id="后一回" aria-label="后一个">›</button><span id="回名" class="回名"></span></footer>
+<div id="说明板" class="说板" hidden></div>
+<footer class="图底">
+<div class="轴切 浮块" role="group" aria-label="按什么看"><button type="button" class="钮 小" id="按回次" aria-pressed="true">回次</button><button type="button" class="钮 小" id="按日" aria-pressed="false">游戏日</button></div>
+<div class="回轴 浮块"><button type="button" class="钮 小" id="前一回" aria-label="前一个">‹</button><input id="回次" type="range" min="1" max="38" value="38" step="1" aria-label="回次"><button type="button" class="钮 小" id="后一回" aria-label="后一个">›</button><span id="回名" class="回名"></span></div>
+<div class="说块 浮块"><button type="button" class="钮 小" id="说明钮" aria-expanded="false" aria-controls="说明板">说明</button></div>
+<div class="图筛 浮块" role="group" aria-label="显示的种类"><span class="筛题">显示</span><button type="button" class="钮 小" id="筛开" aria-expanded="false" aria-controls="图筛列">种类</button><div id="图筛列" class="图筛列"></div></div>
+<div class="缩放 浮块"><button type="button" class="钮 小" id="放大" aria-label="放大">＋</button><button type="button" class="钮 小" id="缩小" aria-label="缩小">－</button><button type="button" class="钮 小" id="适应" data-提="恢复自动排列，把整块板放进屏幕">复位</button></div>
+</footer>
 <div id="拿起来看" class="详情" hidden role="dialog" aria-modal="true" aria-label="拿起来看"><div class="拿钮"><button type="button" class="钮" id="详情返回" hidden>上一张</button><button type="button" class="钮 详情关闭" id="详情关" aria-label="放回板上" title="放回板上">✕</button></div></div>
 <!-- 页面包甲：固定文字、卡片结构和图形骨架。 -->
 <template id="空片段"></template>
@@ -856,8 +978,6 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="角色离队组"><div role="group" aria-labelledby="角色离队"><div id="角色离队" class="角色组名">离队角色</div><span data-slot="options"></span></div></template>
 <template id="角色按钮姓名"><span data-v="name"></span></template>
 <template id="角色按钮空名">不选角色</template>
-<template id="关系线图例"><li><span class="例格 线格"><svg class="关系样例" viewBox="0 0 40 38" aria-hidden="true"><path d="M4.0 17.0 L36.0 17.0"/></svg></span><span>墨色粗线：两者有关</span></li></template>
-<template id="关系线说明"><p class="关系线说明">按住一张卡，看它和板上其他卡的关系。</p></template>
 <template id="回次线索数"><span data-text="label"></span><small>本回线索 <span data-v="count"></span> 张</small></template>
 <template id="回次名称"><span>第<span data-v="round"></span>回<span data-v="name"></span></span></template>
 <template id="来源名称"><span data-source="S">人物陈述</span><span data-source="V">亲眼所见</span><span data-source="D">文书内容</span><span data-source="I">物件所得</span><span data-source="A">行动结果</span><span data-source="O">其他</span></template>
@@ -869,9 +989,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="卡-线索小卡"><span data-slot="source"></span><p class="文" data-v="title">未记具体来源</p><span class="不知"></span></template>
 <template id="名牌"><span class="型标" data-slot="icon" aria-hidden="true"></span><div><div class="名" data-v="name"></div><div class="类" data-v="type"></div></div></template>
 <template id="卡-未决事项"><span class="源标" data-源="未解"><span class="未解标" aria-hidden="true"></span>未决事项</span><div class="名" data-v="name"></div><p class="况" data-v="status" data-slot="status"></p><div class="脚" data-slot="recent"><span>近况第<span data-v="round"></span>回</span></div></template>
-<template id="叠卡-收起"><span class="源标" data-源="叠">卡片组</span><p class="文">收起</p></template>
-<template id="叠卡-关系"><span class="源标" data-源="叠" data-v="type"></span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
-<template id="叠卡-对象"><span class="源标" data-源="叠">对象</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
+<template id="叠卡-收起"><span class="源标" data-源="叠" data-v="type">卡片组</span><p class="文">收起</p></template>
+<template id="叠卡-种类"><span class="源标" data-源="叠" data-v="type"></span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
 <template id="叠卡-早前线索"><span class="源标" data-源="叠">更早的线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
 <template id="叠卡-其余线索"><span class="源标" data-源="叠">其余线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
 <template id="叠卡-未归线索"><span class="源标" data-源="叠">未归入故事线的线索</span><div class="摞签列"></div><div class="摞数" data-slot="count-line"></div><div class="脚"><span>铺开</span></div></template>
@@ -880,6 +999,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="叠卡-总数-线索">共 <span data-v="count"></span> 张</template>
 <template id="叠卡-余数-对象">等 <span data-v="count"></span> 个</template>
 <template id="叠卡-总数-对象">共 <span data-v="count"></span> 个</template>
+<template id="叠卡-余数-故事线">等 <span data-v="count"></span> 条</template>
+<template id="叠卡-总数-故事线">共 <span data-v="count"></span> 条</template>
+<template id="叠卡-余数-未决事项">等 <span data-v="count"></span> 件</template>
+<template id="叠卡-总数-未决事项">共 <span data-v="count"></span> 件</template>
 <template id="叠卡-读屏"><span data-v="heading"></span>，共 <span data-v="count"></span> 条</template>
 <template id="卡-时段"><div class="页眉"><span data-v="time"></span><span data-slot="segments">共 <span data-v="count"></span> 段</span><span class="不知" data-slot="unknown-top"></span></div><div class="名" data-v="name"></div><p class="文" data-slot="summary" data-v="text"></p><div class="章列" data-slot="stamps"><span>在场</span><span class="章列" data-slot="stamp-names"></span></div><span class="不知" data-slot="unknown-bottom"></span></template>
 <template id="名字章"><span class="印" role="button" tabindex="0" data-v="initial"></span></template>
@@ -893,9 +1016,32 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="知情提示-部分线索"><span><span data-v="name"></span>不知情：板上 <span data-v="count"></span> 张线索</span></template>
 
 <!-- 页面包乙：仅模板，按原顺序拼入条目.html。值由 textContent 填充。 -->
+<template id="详情-固定介绍"><div class="拿介"><div class="介体"></div><button type="button" class="钮 小 介开" aria-expanded="false" hidden>展开</button><div class="介尾"></div></div></template>
+<template id="详情-对象牌"><div class="卡 小卡 介卡" tabindex="0" role="button"><div class="介头"><span class="型标" aria-hidden="true"></span><span class="名" data-v="name"></span></div><p class="介文" data-v="text"></p></div></template>
+<template id="详情-组标"><span class="型标" aria-hidden="true"></span></template>
+<template id="详情-线索展开"><div class="线索开"><div class="开文" data-slot="text"></div><div class="开人"><span class="值键">知情角色</span><span data-slot="names"></span></div><button type="button" class="钮 小" data-clue data-提="这条线索关联的故事线和对象">线索详情</button></div></template>
+<template id="图板-小题"><h3 class="板小题"><span data-v="label"></span><small data-v="round"></small></h3></template>
+<template id="图板-日说明"><p>时间段按先后排列，共 <span data-v="count"></span> 页。</p></template>
+<template id="图板-回说明"><p>有进展的故事线 <span data-v="stories"></span> 条，线索 <span data-v="clues"></span> 条。</p></template>
+<template id="图板-中心类"><span data-v="kind"></span>　截至第<span data-v="r"></span>回</template>
+<template id="图板-未出现"><p class="板提醒">截至第<span data-v="r"></span>回尚未出现，第<span data-v="first"></span>回首次出现。</p></template>
+<template id="图板-没有线索"><p class="板提醒">截至第<span data-v="r"></span>回没有线索。</p></template>
+<template id="图板-空板"><p class="板提醒">现在显示的种类里，这块板上没有卡片。</p></template>
+<template id="图板-跳首现"><button type="button" class="钮 小">跳到第<span data-v="first"></span>回</button></template>
+<template id="图板-详情钮"><button type="button" class="钮 小">详情</button></template>
+<template id="图板-张数"><span data-v="count"></span> 张</template>
+<template id="图板-未解标"><span class="未解标" aria-hidden="true"></span></template>
+<template id="图板-收着的-对象">其余 <span data-v="count"></span> 个</template>
+<template id="图板-收着的-线索">其余 <span data-v="count"></span> 条</template>
+<template id="图板-收着的-故事线">其余 <span data-v="count"></span> 条</template>
+<template id="图板-收着的-未决事项">其余 <span data-v="count"></span> 件</template>
+<template id="图板-组"><div class="板组"><h3 class="板小题"><span data-v="kind"></span><small data-v="count"></small></h3></div></template>
+<template id="图板-行"><button type="button" class="板行"><span class="行标" data-slot="mark"></span><span class="行字"><b data-v="name"></b><small data-v="note" data-slot="note"></small></span></button></template>
+<template id="图筛-钮"><button type="button" class="钮 小 筛" data-v="kind"></button></template>
+<template id="图筛-故事线说明">故事线和未决事项</template>
 <template id="详情-小卡"><div class="卡 小卡" tabindex="0" role="button"></div></template>
 <template id="详情-铺"><div class="铺" data-slot="cards"></div></template>
-<template id="详情-中心按钮"><button type="button" class="钮 小">以它为中心</button></template>
+<template id="详情-中心按钮"><button type="button" class="钮 小" data-提="把这张卡放到板的正中，看和它有关的卡">以它为中心</button></template>
 <template id="详情-回次按钮"><button type="button" class="钮 小">查看第<span data-v="r"></span>回</button></template>
 <template id="详情-刻度钮"><button type="button" class="刻"><i data-v="r"></i></button></template>
 <template id="详情-回次文字">第<span data-v="r"></span>回</template>
@@ -917,30 +1063,22 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="详情-游戏日按钮"><button type="button" class="钮 小">查看游戏日</button></template>
 <template id="详情-合页注"><span data-v="date"></span>　共 <span data-v="count"></span> 段</template>
 <template id="详情-日期注"><span data-v="date"></span></template>
-<template id="详情-清单标"><span class="带">对象</span></template>
-<template id="详情-清单名称">未摆出的对象</template>
-<template id="详情-对象数">共 <span data-v="count"></span> 个</template>
 <template id="详情-日签"><div class="日签" data-slot="days"></div></template>
 <template id="详情-日签钮"><button type="button" class="日" data-v="day"></button></template>
 <template id="详情-近况标"><span class="带">近况</span></template>
 <template id="详情-本回标"><span class="带">这一回</span></template>
 <template id="详情-无日期">本回无游戏内日期记录</template>
 <template id="详情-未归属"><p class="空话">未归入故事线</p></template>
+<template id="详情-无人">无</template>
+<template id="详情-展开">展开</template>
 <template id="详情-来源标"><span class="源标" data-v="kind"></span></template>
 <template id="详情-不知情"><span class="大不知"><span data-v="role"></span>不知情</span></template>
 <template id="详情-不知情文字"><span class="不知文"><span data-v="role"></span>不知情</span></template>
-<template id="模式-返回"><button type="button" id="板返回" class="钮 小 板返回" hidden>返回</button></template>
 <template id="模式-游戏日名">游戏日</template>
 <template id="模式-回次名">回次</template>
-<template id="模式-其他对象"><button type="button" class="钮 小" id="其他对象钮">未摆出的对象 <span data-v="count"></span> 个</button></template>
-<template id="模式-日板头"><span data-v="date"></span><small>时间段按先后排列，共 <span data-v="count"></span> 页</small></template>
-<template id="模式-游戏日期"><span data-v="date"></span></template>
-<template id="模式-本回说明">这一回的战役记录</template>
-<template id="模式-回次板头"><span data-v="round"></span><small data-slot="hint"></small><span data-slot="button"></span></template>
-<template id="模式-近况钮"><button type="button" class="钮 小">近况</button></template>
-<template id="模式-本回钮"><button type="button" class="钮 小">本回</button></template>
-<template id="模式-中心空板头"><span data-v="name"></span><small>截至第<span data-v="r"></span>回没有线索</small></template>
-<template id="模式-中心板头"><span data-v="name"></span><small>截至第<span data-v="r"></span>回</small></template>
+<template id="模式-近况钮"><button type="button" class="钮 小" data-提="概要全文、未决事项、时间段和故事线">近况</button></template>
+<template id="模式-本回钮"><button type="button" class="钮 小" data-提="这一回的时间段、未决事项和故事线">本回概况</button></template>
+<template id="模式-回到最新回"><button type="button" class="钮 小">回到第<span data-v="r"></span>回</button></template>
 <template id="模式-截至回次">截至<span data-v="round"></span></template>
 <template id="检索-加N文字">+<span data-v="count"></span></template>
 <template id="检索-加N说明">还有 <span data-v="count"></span> 个已选标签，打开标签面板</template>
@@ -991,23 +1129,39 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="检索-多人知情"><span data-v="names"></span>等 <span data-v="count"></span> 人</template>
 <template id="检索-知情名单"><span data-v="names"></span></template>
 <template id="检索-无人知情">知情角色：无</template>
-<template id="图例-不知情">不知情</template>
-<template id="图例-板"><div class="例头"><h2>图例</h2><button type="button" class="钮 小" id="图例收">收起</button></div><div class="例栏">
-<section><h3>故事线卡和线</h3><div class="例四"><figure><span class="例格" data-example="story" data-category="委托" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>委托</figcaption></figure><figure><span class="例格" data-example="story" data-category="调查" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>调查</figcaption></figure><figure><span class="例格" data-example="story" data-category="事务" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>事务</figcaption></figure><figure><span class="例格" data-example="story" data-category="关系" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>关系</figcaption></figure></div><ul><li><span class="例格 线格"><span class="例 "></span></span><span>细金线：故事线到线索</span></li><li><span class="例格 线格"><span class="例 次"></span></span><span>细金虚线：未决事项到故事线</span></li><li><span class="例格 线格"><span class="例 细"></span></span><span>细灰线：线索到名牌</span></li><li><span class="例格 线格"><svg class="关系样例" viewBox="0 0 40 38" aria-hidden="true"><path d="M4.0 17.0 L36.0 17.0"/></svg></span><span>墨色粗线：两者有关</span></li><li><span class="例格 线格"><span class="例 绳"></span></span><span>灰线带箭头：时间先后，箭头指向后</span></li></ul><p class="关系线说明">按住一张卡，看它和板上其他卡的关系。</p></section>
-<section><h3>线索卡<small>左上角标记＝来源</small></h3><ul><li><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state=""><span class="缩"><div class="卡"></div></span></span><span>人物陈述</span></li><li><span class="例格" data-example="slip" data-source="V" data-label="亲眼所见" data-summary="目击情形" data-origin="目击地点" data-state=""><span class="缩"><div class="卡"></div></span></span><span>亲眼所见</span></li><li><span class="例格" data-example="slip" data-source="D" data-label="文书内容" data-summary="文书正文" data-origin="具体来源" data-state=""><span class="缩"><div class="卡"></div></span></span><span>文书内容</span></li><li><span class="例格" data-example="slip" data-source="I" data-label="物件所得" data-summary="物件提供的信息" data-origin="具体来源" data-state=""><span class="缩"><div class="卡"></div></span></span><span>物件所得</span></li><li><span class="例格" data-example="slip" data-source="A" data-label="行动结果" data-summary="行动及其结果" data-origin="具体来源" data-state=""><span class="缩"><div class="卡"></div></span></span><span>行动结果</span></li><li><span class="例格" data-example="slip" data-source="O" data-label="其他" data-summary="其他来源的信息" data-origin="具体来源" data-state=""><span class="缩"><div class="卡"></div></span></span><span>其他</span></li></ul></section>
-<section><h3>名牌<small>底形＝类型，变化＝子类；角色按大小分三级</small></h3><ul><li><span class="例格" data-example="obj" data-type="角色" data-grade="玩家角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><span>玩家角色</span></li><li><span class="例格" data-example="obj" data-type="角色" data-grade="具名角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><span>具名角色</span></li><li><span class="例格" data-example="obj" data-type="角色" data-grade="未具名角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><span>未具名角色</span></li><li><span class="例格" data-example="obj" data-type="地点" data-grade="场所" data-name="地点名称"><span class="缩"><div class="卡"></div></span></span><span>地点</span></li><li><span class="例格" data-example="obj" data-type="组织" data-grade="机构" data-name="组织名称"><span class="缩"><div class="卡"></div></span></span><span>组织</span></li><li><span class="例格" data-example="obj" data-type="物件" data-grade="器具" data-name="物件名称"><span class="缩"><div class="卡"></div></span></span><span>物件</span></li><li><span class="例格" data-example="obj" data-type="事件" data-grade="冲突" data-name="事件名称"><span class="缩"><div class="卡"></div></span></span><span>事件</span></li></ul></section>
-<section><h3>卡的状态</h3><ul><li><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state="选中"><span class="缩"><div class="卡"></div></span></span><span>金色粗外框：选中</span></li><li><span class="例格" data-example="story" data-category="调查" data-name="故事线名称" data-recent="故事线近况" data-state="中心"><span class="缩"><div class="卡"></div></span></span><span>卡上方标「中心」、阴影加大：中心卡</span></li><li><span class="例格" data-example="obj" data-type="角色" data-grade="玩家角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><span>名牌细金框：玩家角色</span></li><li><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state="未知"><span class="缩"><div class="卡"></div></span></span><span>卡顶写「不知情」、卡面转灰：所选角色不知情</span></li><li><span class="有选"><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state=""><span class="缩"><div class="卡"></div></span></span></span><span>卡片变淡：与选中的卡无关</span></li></ul></section>
-<section><h3>名牌图标</h3><div class="子类图例"><div class="子类图例行"><strong>角色</strong><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="玩家角色" aria-hidden="true"></span></span>玩家角色</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="具名角色" aria-hidden="true"></span></span>具名角色</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="未具名角色" aria-hidden="true"></span></span>未具名角色</span></div></div><div class="子类图例行"><strong>组织</strong><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="机构" aria-hidden="true"></span></span>机构</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="共同体" aria-hidden="true"></span></span>共同体</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="团队" aria-hidden="true"></span></span>团队</span></div></div><div class="子类图例行"><strong>地点</strong><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="区域" aria-hidden="true"></span></span>区域</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="聚落" aria-hidden="true"></span></span>聚落</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="场所" aria-hidden="true"></span></span>场所</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="路径" aria-hidden="true"></span></span>路径</span></div></div><div class="子类图例行"><strong>物件</strong><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="器具" aria-hidden="true"></span></span>器具</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="资料" aria-hidden="true"></span></span>资料</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="物资" aria-hidden="true"></span></span>物资</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="陈设" aria-hidden="true"></span></span>陈设</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="遗存" aria-hidden="true"></span></span>遗存</span></div></div><div class="子类图例行"><strong>事件</strong><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="活动" aria-hidden="true"></span></span>活动</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="冲突" aria-hidden="true"></span></span>冲突</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="轶闻" aria-hidden="true"></span></span>轶闻</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="回忆" aria-hidden="true"></span></span>回忆</span></div></div></div></section>
+<template id="说明-不知情">不知情</template>
+<template id="说明-板"><div class="说头"><h2>说明</h2><div class="说签" role="tablist"><button type="button" class="钮 小" role="tab" data-说页="卡片" aria-selected="true">卡片</button><button type="button" class="钮 小" role="tab" data-说页="连线" aria-selected="false">连线</button><button type="button" class="钮 小" role="tab" data-说页="操作" aria-selected="false">操作</button></div><button type="button" class="钮 小" id="说明收">收起</button></div>
+<div class="例栏" data-页体="卡片">
+<section><h3>故事线</h3><div class="例四"><figure><span class="例格" data-example="story" data-category="委托" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>委托</figcaption></figure><figure><span class="例格" data-example="story" data-category="调查" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>调查</figcaption></figure><figure><span class="例格" data-example="story" data-category="事务" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>事务</figcaption></figure><figure><span class="例格" data-example="story" data-category="关系" data-name="故事线名称" data-recent="故事线近况" data-state=""><span class="缩"><div class="卡"></div></span></span><figcaption>关系</figcaption></figure></div></section>
+<section><h3>线索<small>左上角的图标是来源</small></h3><div class="例源"><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state=""><span class="缩"><div class="卡"></div></span></span><div class="源列"><span class="源标" data-源="S">人物陈述</span><span class="源标" data-源="V">亲眼所见</span><span class="源标" data-源="D">文书内容</span><span class="源标" data-源="I">物件所得</span><span class="源标" data-源="A">行动结果</span><span class="源标" data-源="O">其他</span></div></div></section>
+<section class="例宽"><h3>角色、组织、地点、物件、事件<small>图标分小类</small></h3><ul><li><span class="例格" data-example="obj" data-type="角色" data-grade="具名角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="玩家角色" aria-hidden="true"></span></span>玩家角色</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="具名角色" aria-hidden="true"></span></span>具名角色</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="角色" data-子类="未具名角色" aria-hidden="true"></span></span>未具名角色</span></div></li><li><span class="例格" data-example="obj" data-type="组织" data-grade="机构" data-name="组织名称"><span class="缩"><div class="卡"></div></span></span><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="机构" aria-hidden="true"></span></span>机构</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="共同体" aria-hidden="true"></span></span>共同体</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="组织" data-子类="团队" aria-hidden="true"></span></span>团队</span></div></li><li><span class="例格" data-example="obj" data-type="地点" data-grade="场所" data-name="地点名称"><span class="缩"><div class="卡"></div></span></span><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="区域" aria-hidden="true"></span></span>区域</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="聚落" aria-hidden="true"></span></span>聚落</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="场所" aria-hidden="true"></span></span>场所</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="地点" data-子类="路径" aria-hidden="true"></span></span>路径</span></div></li><li><span class="例格" data-example="obj" data-type="物件" data-grade="器具" data-name="物件名称"><span class="缩"><div class="卡"></div></span></span><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="器具" aria-hidden="true"></span></span>器具</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="资料" aria-hidden="true"></span></span>资料</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="物资" aria-hidden="true"></span></span>物资</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="陈设" aria-hidden="true"></span></span>陈设</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="物件" data-子类="遗存" aria-hidden="true"></span></span>遗存</span></div></li><li><span class="例格" data-example="obj" data-type="事件" data-grade="冲突" data-name="事件名称"><span class="缩"><div class="卡"></div></span></span><div class="子类图例列"><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="活动" aria-hidden="true"></span></span>活动</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="冲突" aria-hidden="true"></span></span>冲突</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="轶闻" aria-hidden="true"></span></span>轶闻</span><span class="子类图例项"><span class="子类图例底"><span class="型标" data-型="事件" data-子类="回忆" aria-hidden="true"></span></span>回忆</span></div></li></ul></section>
+<section><h3>卡片的状态</h3><ul><li><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state="选中"><span class="缩"><div class="卡"></div></span></span><span>粗外框：选中</span></li><li><span class="例格" data-example="story" data-category="调查" data-name="故事线名称" data-recent="故事线近况" data-state="中心"><span class="缩"><div class="卡"></div></span></span><span>卡上方标「中心」、阴影加大：中心卡</span></li><li><span class="例格" data-example="obj" data-type="角色" data-grade="玩家角色" data-name="角色名称"><span class="缩"><div class="卡"></div></span></span><span>名牌带细框：玩家角色</span></li><li><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state="未知"><span class="缩"><div class="卡"></div></span></span><span>卡顶写「不知情」、卡面转灰：所选角色不知情</span></li><li><span class="有选"><span class="例格" data-example="slip" data-source="S" data-label="人物陈述" data-summary="人物陈述内容" data-origin="说话人" data-state=""><span class="缩"><div class="卡"></div></span></span></span><span>变淡：与指着的或选中的卡无关</span></li></ul></section>
 <section><h3>其他</h3><ul><li><span class="例格" data-example="issue" data-name="未决事项" data-recent="近况"><span class="缩"><div class="卡"></div></span></span><span>未决事项：圈问号标记</span></li><li><span class="例格" data-example="stack" data-count="6"><span class="缩"><div class="卡"></div></span></span><span>卡片组：点了在原地铺开</span></li><li><span class="例格" data-example="page" data-day="游戏日" data-period="时段" data-location="地点" data-count="1" data-summary="时段概述"><span class="缩"><div class="卡"></div></span></span><span>时段卡：游戏日内的时间段</span></li><li><span class="例格" data-example="page" data-day="游戏日" data-period="时段" data-location="地点" data-count="3" data-summary="时段概述"><span class="缩"><div class="卡"></div></span></span><span>合页：连续时间段</span></li><li><span class="例格"><span class="印">名</span></span><span>在场：本时段的玩家角色</span></li></ul></section>
-</div></template>
+</div>
+<div data-页体="连线" hidden><ul class="说列">
+<li><span class="例格 线格"><span class="例 "></span></span><span><b>故事线和线索</b><small>这条线索属于这条故事线。中心卡和它的线索也用这种线。</small></span></li>
+<li><span class="例格 线格"><span class="例 细"></span></span><span><b>线索和名牌</b><small>最细的线：这条线索提到这个角色、组织、地点、物件或事件。</small></span></li>
+<li><span class="例格 线格"><svg class="关系样例" viewBox="0 0 40 38" aria-hidden="true"><path d="M4.0 17.0 L36.0 17.0"/></svg></span><span><b>两者有关</b><small>粗线：两张卡直接关联。指着一张卡时，它和板上别的卡的这种线也会补画出来。</small></span></li>
+<li><span class="例格 线格"><span class="例 次"></span></span><span><b>未决事项</b><small>虚线：这件事属于这条故事线。</small></span></li>
+<li><span class="例格 线格"><span class="例 绳"></span></span><span><b>时间先后</b><small>带箭头：箭头指向后面的时间段。</small></span></li>
+</ul></div>
+<div data-页体="操作" hidden><ul class="说列">
+<li><span><b>指着一张卡</b><small>它和相连的卡亮着，别的变淡。触屏上按住一张卡，效果一样。</small></span></li>
+<li><span><b>点一张卡</b><small>打开详情。点卡片组，在原处铺开，一次最多 12 张。</small></span></li>
+<li><span><b>双击一张卡</b><small>故事线、角色、组织、地点、物件、事件放到正中，看和它有关的卡。再双击正中那张，回到上一块板。</small></span></li>
+<li><span><b>拖一张卡</b><small>挪开它，线跟着走。换到别的板再回来，还在原处。</small></span></li>
+<li><span><b>拖空白处、滚轮</b><small>移动板面、放大缩小。触屏上用两指。</small></span></li>
+<li><span><b>复位</b><small>恢复自动排列，把整块板放进屏幕。</small></span></li>
+<li><span><b>显示</b><small>关掉一种，板上就不摆这种卡。关掉线索以后，线索两头的卡直接连线。</small></span></li>
+<li><span><b>卡片</b><small>左上角这块板里的名单。指着一行，板上那张卡就亮；点一行，和点那张卡一样。</small></span></li>
+<li><span><b>按玩家角色看</b><small>所选角色不知情的线索和时间段，卡面转灰，写着“不知情”。</small></span></li>
+</ul></div></template>
 
-<template id="模式-中心未出现"><span data-v="name"></span><small>截至第<span data-v="r"></span>回尚未出现，第<span data-v="first"></span>回首次出现</small><button type="button" class="钮 小 跳首现">跳到第<span data-v="first"></span>回</button></template>
 <template id="模式-不知情数"><span class="不知数" aria-hidden="true" data-v="count"></span></template>
 <template id="模式-不知情说明"><p class="不知说明" aria-hidden="true"></p></template>
 <template id="模式-角色线索提示"><span><span data-v="name"></span>不知情：板上 <span data-v="count"></span> 张线索</span></template>
 <template id="模式-角色时段提示"><span><span data-v="name"></span>不知情：本日 <span data-v="count"></span> 个时段的线索</span></template>
 <!-- 分页详情文字；脚本只填数值和已有数据。 -->
-<template id="详情-概览">概览</template>
 <template id="详情-关联线索节点">关联线索节点</template>
 <template id="详情-关联故事线">关联故事线</template>
 <template id="详情-关联对象术语">关联对象术语</template>
@@ -1024,6 +1178,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
 <template id="详情-时间段">时间段</template>
 <template id="详情-故事线">故事线</template>
 <template id="详情-收起">收起</template>
+<template id="详情-铺开">铺开</template>
+<template id="详情-其余"><button type="button" class="余摞" aria-expanded="false"><span class="余数" data-v="label"></span><span class="余签" data-slot="names" aria-hidden="true"></span><span class="余动">铺开</span></button></template>
 <template id="详情-历法名">历法</template>
 <template id="详情-在场名">在场</template>
 <template id="详情-变化组">本回新增与变化</template>
@@ -1100,13 +1256,13 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   const pageRelationObjs = ids => ids.filter(id => byId[id] && !isPC(id));
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) / 4294967296; };
 
-  const st = { axis: 'round', day: days.length - 1, mode: 'round', k: D.N, center: null, expanded: new Set(), spreadCounts: new Map(), boardHistory: [], role: '', sel: null, nodes: [], edges: [], view: { x: 0, y: 0, s: 1 } };
+  const st = { axis: 'round', day: days.length - 1, mode: 'round', k: D.N, center: null, expanded: new Set(), spreadCounts: new Map(), boardHistory: [], role: '', sel: null, hover: null, off: new Set(), dragged: new Map(), nodes: [], edges: [], view: { x: 0, y: 0, s: 1 } };
   // ==== 核对用纯函数：结束 ====
   const board = $('板'), canvas = $('画布'), cardLayer = $('卡层'), lineLayer = $('线层');
 
   // ---------- 角色 ----------
   const roleSel = $('角色'), roleMenu = $('角色名单'), roleBox = roleSel.closest('.角色');
-  // 角色名换行后，板头仍接在顶栏下面，不依赖固定的手机栏高。
+  // 角色名换行后，左上角的板仍接在顶栏下面，不依赖固定的手机栏高。
   if (typeof ResizeObserver === 'function') {
     const roleTop = roleBox.parentElement;
     const syncRoleTop = () => document.documentElement.style.setProperty('--角色顶高', roleTop.getBoundingClientRect().height + 'px');
@@ -1216,8 +1372,6 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     return typeof value === 'string' && value && [...data.S, ...data.O].some(n => n.id === value) ? value : null;
   }
   // ==== 核对用纯函数：结束 ====
-  function relationLegend() { return templateHtml(clone('关系线图例')); }
-  function relationLegendNote() { return templateHtml(clone('关系线说明')); }
   function roundNameHtml(card, round, label) {
     const count = (card.g || []).filter(g => g.r === round).flatMap(g => g.i || []).length;
     return templateHtml(clone('回次线索数', { label, count }));
@@ -1254,6 +1408,13 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     return items;
   }
 
+  // ---------- 种类：板下面那排开关、名单和卡片组都按这七种分；未决事项跟着故事线，中心卡和时段页不属于哪一种 ----------
+  const OBJECT_KINDS = ['角色', '组织', '地点', '物件', '事件'], KINDS = ['故事线', '线索', ...OBJECT_KINDS];
+  const FIRST = 6; // 每种先摆几张
+  const firstOf = list => (list.length <= FIRST + 1 ? list.length : FIRST); // 只剩一张时直接摆出来，不为它单做一摞
+  const nodeKind = n => (n.kind === 'page' || n.center ? '' : n.cat ?? (n.kind === 'slip' ? '线索' : n.kind === 'obj' ? n.ref.t : '故事线'));
+  const isUnnamed = id => String(id).split('-')[2]?.startsWith('U');
+
   // 所有板上的一摞共用张数与收起入口；expanded 留给查找结果定位线索。
   function spreadGroup(nodes, edges, items, base, group, parent, options = {}) {
     const count = st.spreadCounts?.get(group) ?? (options.legacyKey && st.expanded.has(options.legacyKey) ? items.length : 0);
@@ -1263,14 +1424,46 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       // 只在运行时保留剩余编号，三种条目形状统一取身份；页面JSON不增加字段。
       const hiddenIds = items.slice(show.length).map(item => typeof item === 'string' ? item : Array.isArray(item) ? item[0] : item.it.id);
       addNode(nodes, key, { key, kind: 'stack', more, group, ...options, hiddenIds });
-      edges.push([parent, key, options.inner ? 'relation' : 'main']);
+      edges.push([parent, key, options.edge ?? (options.inner ? 'relation' : 'main')]);
     }
     if (show.length > base) {
       const key = 'H:' + group;
       addNode(nodes, key, { key, kind: 'stack', collapse: true, group, ...options });
-      edges.push([parent, key, options.inner ? 'relation' : 'main']);
+      edges.push([parent, key, options.edge ?? (options.inner ? 'relation' : 'main')]);
     }
     return show;
+  }
+  // 对象按大类分开摆：ids 已排好先后，每类先摆几张由 base 定；返回摆出来的编号和“收着的编号 → 哪一摞”
+  function spreadKinds(nodes, edges, ids, group, parent, options = {}) {
+    const shown = new Set(), stackOf = new Map();
+    OBJECT_KINDS.forEach(kind => {
+      const list = ids.filter(id => byId[id].t === kind); if (!list.length) return;
+      const key = 'K:种类:' + kind, direct = options.direct;
+      const show = spreadGroup(nodes, edges, list, options.base?.(kind, list) ?? firstOf(list), group + ':' + kind, parent,
+        { cat: kind, label: kind, objects: true, stackKey: key, inner: !!direct && list.some(id => direct.has(id)), edge: direct ? (list.some(id => direct.has(id)) ? 'relation' : 'sub') : undefined });
+      show.forEach(id => shown.add(id)); list.slice(show.length).forEach(id => stackOf.set(id, key));
+    });
+    return { shown, stackOf };
+  }
+  // 线索在板上的位置：自己那张卡，或收着它的那一摞
+  function clueHomes(nodes) {
+    const homes = new Map();
+    nodes.forEach(n => { if (n.kind === 'slip') homes.set(n.ref.id, n.key); else if (n.kind === 'stack' && !n.collapse && n.cat === '线索') n.hiddenIds.forEach(id => homes.set(id, n.key)); });
+    return homes;
+  }
+  // 关掉几种以后的板：卡和线一起去掉。线索藏起来时，它两头的卡直接连上，关系不断
+  function filterKinds(built, off) {
+    if (!off.size) return built;
+    const gone = new Map(built.nodes.filter(n => off.has(nodeKind(n))).map(n => [n.key, n])); if (!gone.size) return built;
+    const nodes = built.nodes.filter(n => !gone.has(n.key)), byKey = new Map(built.nodes.map(n => [n.key, n]));
+    const edges = built.edges.filter(([a, b]) => !gone.has(a) && !gone.has(b));
+    const joined = new Set(edges.flatMap(([a, b]) => [a + '|' + b, b + '|' + a])), around = new Map();
+    built.edges.forEach(([a, b]) => [[a, b], [b, a]].forEach(([x, y]) => { if (gone.get(x)?.kind === 'slip' && byKey.has(y) && !gone.has(y)) { if (!around.has(x)) around.set(x, []); around.get(x).push(y); } }));
+    around.forEach(keys => {
+      const heads = keys.filter(k => byKey.get(k).center || byKey.get(k).kind === 'story');
+      heads.forEach(a => keys.forEach(b => { if (a === b || heads.includes(b) && !byKey.get(a).center || joined.has(a + '|' + b)) return; joined.add(a + '|' + b).add(b + '|' + a); edges.push([a, b, 'sub']); }));
+    });
+    return { ...built, nodes, edges, pinned: built.pinned.filter(k => !gone.has(k)) };
   }
 
   function buildRound(k) {
@@ -1289,19 +1482,33 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     stories.forEach(s => addNode(nodes, 'S:' + s.id, { key: 'S:' + s.id, kind: 'story', ref: s }));
     buckets.forEach(({ s, items }) => {
       const show = spreadGroup(nodes, edges, items, per, 'round:' + k + ':' + s.id, 'S:' + s.id,
-        { ref: s, stackKey: 'K:' + s.id, legacyKey: s.id });
+        { ref: s, cat: '线索', stackKey: 'K:' + s.id, legacyKey: s.id });
       show.forEach(({ it, r }) => addNode(nodes, 'L:' + it.id, { key: 'L:' + it.id, kind: 'slip', ref: it, r }));
     });
     const unfiled = all.filter(id => !owned.has(id));
     if (unfiled.length) {
       // 保留查名字使用的分组身份；没有挂靠卡时，一摞也不画虚构连线。
-      const show = spreadGroup(nodes, [], unfiled, per, 'unfiled:' + k, null, { legacyKey: 'unfiled:' + k });
+      const show = spreadGroup(nodes, [], unfiled, per, 'unfiled:' + k, null, { cat: '线索', legacyKey: 'unfiled:' + k });
       show.forEach(id => addNode(nodes, 'L:' + id, { key: 'L:' + id, kind: 'slip', ref: clueRef(id), r: k }));
     }
     [...nodes.values()].filter(n => n.kind === 'slip').forEach(n => {
       stories.forEach(s => { if (memberships.get(s.id).has(n.ref.id)) edges.push(['S:' + s.id, n.key, 'main']); });
-      slipObjects(n.ref.c).forEach(o => { addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o] }); edges.push([n.key, 'O:' + o, 'sub']); });
     });
+    // 这一回出现的对象全都算上：先摆连着板上线索多的，其余进各自种类的卡片组
+    const homes = clueHomes(nodes), links = new Map();
+    all.forEach(id => slipObjects([id]).forEach(o => { if (!links.has(o)) links.set(o, new Set()); links.get(o).add(homes.get(id)); }));
+    D.O.filter(o => (o.g || []).some(g => +g.r === k)).forEach(o => { if (!links.has(o.id)) links.set(o.id, new Set()); });
+    const onBoard = o => [...links.get(o)].filter(key => nodes.get(key)?.kind === 'slip').length;
+    const ranked = [...links.keys()].map(o => [o, isUnnamed(o) ? 1 : 0, onBoard(o), links.get(o).size]).sort((a, b) => !a[2] - !b[2] || a[1] - b[1] || b[2] - a[2] || b[3] - a[3]).map(([o]) => o);
+    // 只连着收起来的线索的对象不先摆，免得卡片孤零零的；它们在卡片组里
+    const { shown, stackOf } = spreadKinds(nodes, edges, ranked, 'round:' + k, null, { base: (kind, list) => Math.min(firstOf(list), list.filter(o => onBoard(o)).length) });
+    ranked.filter(o => shown.has(o)).forEach(o => {
+      addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o] });
+      const keys = [...links.get(o)].filter(Boolean), slips = keys.filter(key => nodes.get(key)?.kind === 'slip');
+      (slips.length ? slips : keys).forEach(key => edges.push([key, 'O:' + o, 'sub']));
+    });
+    const packed = new Set();
+    stackOf.forEach((stack, o) => links.get(o).forEach(key => { if (nodes.get(key)?.kind === 'slip' && !packed.has(key + stack)) { packed.add(key + stack); edges.push([key, stack, 'sub']); } }));
     if (k === D.N) {
       D.I.filter(x => x.rr === D.N).forEach(x => {
         const to = x.s.filter(s => nodes.has('S:' + s)).map(s => 'S:' + s);
@@ -1331,15 +1538,17 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     pages.forEach(p => pageObjs(p).filter(o => !isPC(o)).forEach(o => cnt.set(o, (cnt.get(o) ?? 0) + 1)));
     // 高频对象按原顺序和上限铺开；低频对象接在后面，默认全部收进同一摞，点击后沿用分批铺开。
     const threshold = dense ? 3 : 2;
-    const frequent = [...cnt].filter(([, n]) => n >= threshold).sort((a, b) => b[1] - a[1]);
-    const candidates = frequent.concat([...cnt].filter(([, n]) => n < threshold));
-    const hung = spreadGroup(nodes, edges, candidates, Math.min(frequent.length, dense ? 8 : 12), 'day:' + di, keys[0], { objects: true });
-    hung.forEach(([o]) => {
+    const ranked = [...cnt].sort((a, b) => b[1] - a[1]).map(([o]) => o);
+    const quota = {}; let room = dense ? 8 : 12;
+    ranked.forEach(o => { const t = byId[o].t; if (room && cnt.get(o) >= threshold && (quota[t] ?? 0) < FIRST) { quota[t] = (quota[t] ?? 0) + 1; room--; } });
+    const { shown: hung } = spreadKinds(nodes, edges, ranked, 'day:' + di, null, { base: kind => quota[kind] ?? 0 });
+    const hungCount = [...nodes.values()].filter(n => n.kind === 'stack').length + hung.size;
+    ranked.filter(o => hung.has(o)).forEach(o => {
       addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o] });
       pages.forEach(p => { if (pageObjs(p).includes(o)) edges.push(['T:' + p.id, 'O:' + o, 'sub']); });
     });
     // 行距等量过页高再定（gridPos），两行之间留出挂名牌的一带
-    return { nodes: [...nodes.values()], edges, pinned: keys, grid: { keys, cols, gx, band: hung.length ? 112 : 56 } };
+    return { nodes: [...nodes.values()], edges, pinned: keys, grid: { keys, cols, gx, band: hungCount ? 112 : 56 } };
   }
   // 时间板：每行按这一行最高的页往下排，页顶对齐，麻绳才是直的
   function gridPos(g, idx) {
@@ -1373,44 +1582,44 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const ck = (c.kind === 'story' ? 'S:' : c.kind === 'issue' ? 'I:' : 'O:') + id;
     addNode(nodes, ck, { key: ck, kind: c.kind, ref: c, center: true });
     const items = nodeItems(c.g, k).reverse();
-    const show = spreadGroup(nodes, edges, items, 12, 'older:' + k + ':' + id, ck,
-      { ref: c, older: true, stackKey: 'K:' + id });
+    const show = spreadGroup(nodes, edges, items, firstOf(items), 'older:' + k + ':' + id, ck,
+      { ref: c, older: true, cat: '线索', stackKey: 'K:' + id });
     show.forEach(({ it, r }) => {
       const key = 'L:' + it.id;
       addNode(nodes, key, { key, kind: 'slip', ref: isCharacter(c) ? clueRef(it.id) : it, r });
       edges.push([ck, key, 'main']);
     });
-    // 人物板只直连人物和组织；故事线板直连全部五类对象。地点等对象板保持原状。
-    const rel = relatedOf(id, D), direct = c.kind === 'story' ? Object.values(rel).flat()
-      : isCharacter(c) ? [...rel.named, ...rel.unnamed, ...rel.orgs] : [];
-    const visibleDirect = direct.filter(o => appeared(byId[o]));
-    const unnamed = visibleDirect.filter(o => rel.unnamed.includes(o));
-    const relKey = '关系:' + id;
-    const shownUnnamed = spreadGroup(nodes, edges, unnamed, 0, 'unnamed:' + k + ':' + id, ck,
-      { ref: c, relation: true, inner: true, stackKey: 'K:' + relKey, legacyKey: relKey, objects: true });
-    const hiddenUnnamed = new Set(unnamed.filter(o => !shownUnnamed.includes(o)));
-    visibleDirect.filter(o => !hiddenUnnamed.has(o)).forEach(o => {
-      addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o], inner: true });
-      edges.push([ck, 'O:' + o, 'relation']);
+    // 直接关联的对象不分哪一类都直连中心；另外算上板上这几条线索提到的。先后：直接关联的在前，再看和中心有多少条共同线索；未具名角色排在具名的后面
+    const direct = new Set(Object.values(relatedOf(id, D)).flat().filter(o => appeared(byId[o])));
+    const total = new Map(), near = new Map(), add = (m, o) => m.set(o, (m.get(o) ?? 0) + 1);
+    items.forEach(({ it }) => slipObjects([it.id]).forEach(o => add(total, o)));
+    show.forEach(({ it }) => slipObjects([it.id]).forEach(o => { if (o !== id && appeared(byId[o])) add(near, o); }));
+    const ranked = [...new Set([...direct, ...near.keys()])].map(o => [o, isUnnamed(o) ? 1 : 0, direct.has(o) ? 0 : 1, total.get(o) ?? 0])
+      .sort((a, b) => a[1] - b[1] || a[2] - b[2] || b[3] - a[3]).map(([o]) => o);
+    const { shown, stackOf } = spreadKinds(nodes, edges, ranked, 'kinds:' + k + ':' + id, ck, { direct });
+    ranked.filter(o => shown.has(o)).forEach(o => {
+      addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o], inner: direct.has(o) });
+      if (direct.has(o)) edges.push([ck, 'O:' + o, 'relation']);
     });
-    const objCount = new Map();
-    [...nodes.values()].filter(n => n.kind === 'slip').forEach(n => {
-      if (c.kind !== 'story') slipStories(n.ref.c).filter(s => appeared(byId[s])).forEach(s => { addNode(nodes, 'S:' + s, { key: 'S:' + s, kind: 'story', ref: byId[s] }); edges.push([n.key, 'S:' + s, 'sub']); });
-      slipObjects(n.ref.c).filter(o => o !== id && appeared(byId[o])).forEach(o => objCount.set(o, (objCount.get(o) ?? 0) + 1));
+    // 故事线也照每种先摆 6 张：板上线索挂着的在前，其余是中心自己写明关联的
+    const storyNear = new Map();
+    if (c.kind !== 'story') show.forEach(({ it }) => slipStories([it.id]).filter(s => appeared(byId[s])).forEach(s => add(storyNear, s)));
+    const stories = c.kind === 'story' ? [] : [...new Set([...[...storyNear].sort((a, b) => b[1] - a[1]).map(([s]) => s), ...(c.s || []).filter(s => byId[s] && appeared(byId[s]))])];
+    const storyKey = 'K:种类:故事线';
+    const shownStories = new Set(spreadGroup(nodes, edges, stories, firstOf(stories), 'stories:' + k + ':' + id, ck, { cat: '故事线', label: '故事线', unit: '故事线', objects: true, stackKey: storyKey }));
+    shownStories.forEach(s => { addNode(nodes, 'S:' + s, { key: 'S:' + s, kind: 'story', ref: byId[s] }); if (!storyNear.has(s)) edges.push([ck, 'S:' + s, 'main']); });
+    // 线索连到它提到的卡；那张卡收着时连到收着它的那一摞，同一摞只连一次
+    show.forEach(({ it }) => {
+      const from = 'L:' + it.id, to = new Set();
+      slipStories([it.id]).forEach(s => { if (stories.includes(s)) to.add(shownStories.has(s) ? 'S:' + s : storyKey); });
+      slipObjects([it.id]).forEach(o => { if (shown.has(o)) to.add('O:' + o); else if (stackOf.has(o)) to.add(stackOf.get(o)); });
+      to.forEach(key => edges.push([from, key, 'sub']));
     });
-    const rankedObj = [...objCount.entries()].sort((a, b) => b[1] - a[1]).map(([o]) => o);
-    const overflow = rankedObj.slice(18).filter(o => !nodes.has('O:' + o) && !hiddenUnnamed.has(o));
-    const shownOverflow = spreadGroup(nodes, edges, overflow, 0, 'outer:' + k + ':' + id, ck, { objects: true });
-    const keepObj = new Set([...rankedObj.slice(0, 18), ...shownOverflow]);
-    [...nodes.values()].filter(n => n.kind === 'slip').forEach(n => {
-      // 折叠的无专名人物保留线索连接，目标改为同一叠卡，展开后恢复逐人连接。
-      const linked = slipObjects(n.ref.c).filter(o => keepObj.has(o));
-      if (linked.some(o => hiddenUnnamed.has(o))) edges.push([n.key, 'K:' + relKey, 'sub']);
-      linked.filter(o => !hiddenUnnamed.has(o)).forEach(o => { addNode(nodes, 'O:' + o, { key: 'O:' + o, kind: 'obj', ref: byId[o] }); edges.push([n.key, 'O:' + o, 'sub']); });
-    });
-    if (c.kind === 'story') D.I.filter(x => x.s.includes(id) && appeared(x)).forEach(x => { addNode(nodes, 'I:' + x.id, { key: 'I:' + x.id, kind: 'issue', ref: x }); edges.push([ck, 'I:' + x.id, 'sub']); });
-    // 没有线索的对象：至少把它牵涉的故事线钉上
-    if (c.kind === 'obj' && !show.length) c.s.filter(s => appeared(byId[s])).forEach(s => { addNode(nodes, 'S:' + s, { key: 'S:' + s, kind: 'story', ref: byId[s] }); edges.push([ck, 'S:' + s, 'main']); });
+    if (c.kind === 'story') {
+      const issues = D.I.filter(x => x.s.includes(id) && appeared(x)).map(x => x.id);
+      spreadGroup(nodes, edges, issues, firstOf(issues), 'issues:' + k + ':' + id, ck, { cat: '故事线', label: '未决事项', unit: '未决事项', objects: true, stackKey: 'K:种类:未决事项', edge: 'sub' })
+        .forEach(x => { addNode(nodes, 'I:' + x, { key: 'I:' + x, kind: 'issue', ref: byId[x] }); edges.push([ck, 'I:' + x, 'sub']); });
+    }
     return { nodes: [...nodes.values()], edges, pinned: [ck], empty: !show.length };
   }
 
@@ -1450,7 +1659,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       tag.remove(); return false;
     });
     list.classList.remove('量');
-    put(el, 'count-line', clone('叠卡-' + (result.remaining ? '余数' : '总数') + (n.objects ? '-对象' : '-线索'),
+    put(el, 'count-line', clone('叠卡-' + (result.remaining ? '余数' : '总数') + '-' + (n.unit ?? (n.objects ? '对象' : '线索')),
       { count: result.remaining || result.total }));
   }
 
@@ -1460,7 +1669,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       const f = clone('卡-故事线', { category: r.c, round: r.rr, name: r.n, status: r.rt });
       const mark = ['委托', '调查', '事务', '关系'].includes(r.c) ? one('故事分类标') : null;
       if (mark) mark.dataset.分类 = r.c;
-      put(f, 'mark', fragment(mark)); hide(f, 'recent', !!n.mini); hide(f, 'status', !!n.mini);
+      put(f, 'mark', fragment(mark)); hide(f, 'recent', !!n.mini); hide(f, 'status', !!n.mini && !n.lead);
       return f;
     }
     if (n.kind === 'slip') {
@@ -1478,11 +1687,11 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     }
     if (n.kind === 'issue') {
       const f = clone('卡-未决事项', { name: r.n, status: r.rt, round: r.rr });
-      hide(f, 'status', !!n.mini); hide(f, 'recent', !!n.mini); return f;
+      hide(f, 'status', !!n.mini && !n.lead); hide(f, 'recent', !!n.mini); return f;
     }
     if (n.kind === 'stack') {
-      const id = n.collapse ? '叠卡-收起' : n.relation ? '叠卡-关系' : n.objects ? '叠卡-对象' : n.older ? '叠卡-早前线索' : n.group?.startsWith('unfiled:') ? '叠卡-未归线索' : '叠卡-其余线索';
-      return clone(id, { count: n.more, type: D.O.find(o => String(o.id).split('-')[2]?.startsWith('U'))?.u ?? '' });
+      const id = n.collapse ? '叠卡-收起' : n.label ? '叠卡-种类' : n.older ? '叠卡-早前线索' : n.group?.startsWith('unfiled:') ? '叠卡-未归线索' : '叠卡-其余线索';
+      return clone(id, { count: n.more, ...(n.label ? { type: n.label } : {}) });
     }
     if (n.kind === 'page') {
       const pcs = n.mini ? [] : pagePCs(r);
@@ -1492,7 +1701,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       slotElements(f, n.mini ? 'unknown-top' : 'unknown-bottom').forEach(el => el.remove());
       const stamps = fragment(pcs.map(o => {
         const name = byId[o].n, el = one('名字章', { initial: initial(name) });
-        Object.assign(el.dataset, { go: o, n: name }); el.title = name;
+        Object.assign(el.dataset, { go: o, n: name }); el.dataset.提 = name;
         el.setAttribute('aria-label', one('名字章说明', { name }).textContent); return el;
       }));
       put(f, 'stamp-names', stamps); hide(f, 'stamps', !pcs.length); return f;
@@ -1528,8 +1737,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
       ghost.className = '画布 残影'; ghost.querySelector('svg')?.remove();
     }
-    const built = st.axis === 'day' ? buildDay(st.day, innerWidth) : st.mode === 'round' ? buildRound(st.k) : buildEntity(st.center, st.k);
-    st.nodes = built.nodes; st.edges = built.edges;
+    const built = st.axis === 'day' ? buildDay(st.day, innerWidth) : st.mode === 'round' ? buildRound(st.k) : buildEntity(st.center, st.k), shownBoard = filterKinds(built, st.off);
+    st.hover = null; st.nodes = shownBoard.nodes; st.edges = shownBoard.edges;
     const idx = new Map(st.nodes.map(n => [n.key, n]));
     st.edges = st.edges.filter(([a, b]) => idx.has(a) && idx.has(b));
     cardLayer.innerHTML = '';
@@ -1543,14 +1752,15 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       if (n.kind === 'stack' && !n.collapse) {
         const names = stackNames(n), heading = el.querySelector('.源标').textContent;
         el.dataset.stackCount = n.more;
-        el.title = names.join('\n');
-        el.setAttribute('aria-label', clone('叠卡-读屏', { heading, count: n.more }).textContent + '\n' + el.title);
+        el.dataset.提 = names.join('\n');
+        el.setAttribute('aria-label', clone('叠卡-读屏', { heading, count: n.more }).textContent + '\n' + names.join('\n'));
         fillStackPreview(el, n);
       }
     });
     // 所有卡摆正（设计方案第四节），不再有手钉的歪斜
     st.nodes.forEach(n => { n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; n.rot = 0; });
-    layout(built.pinned, idx, built.grid ? gridPos(built.grid, idx) : built.pos);
+    layout(shownBoard.pinned, idx, built.grid ? gridPos(built.grid, idx) : built.pos);
+    const restored = placeDragged(idx);
     st.nodes.forEach(n => { n.el.style.visibility = ''; place(n); });
     st.empty = !!built.empty; st.first = built.first ?? null;
     updateHeader();
@@ -1560,7 +1770,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     st.sel = null; // 换板时先收起补画，再画新板。
     drawLines();
     setSelection(keepView && idx.has(selection) ? selection : null);
-    if (!keepView) fit();
+    if (restored) { stopView(); Object.assign(st.view, restored); applyView(); } else if (!keepView) fit();
     // 对准组时取布局终点；tween 会暂时把现有节点移回动画起点。
     const settled = keepView ? st.nodes.map(n => ({ ...n })) : undefined;
     if (!animate) return settled;
@@ -1582,7 +1792,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function tween(moves, ms) {
     if (!moves.length) return;
     const id = ++tweenId, t0 = performance.now();
-    const at = e => { moves.forEach(([n, x0, y0, x1, y1]) => { n.x = x0 + (x1 - x0) * e; n.y = y0 + (y1 - y0) * e; place(n); }); drawLines(); setSelection(st.sel); };
+    const at = e => { moves.forEach(([n, x0, y0, x1, y1]) => { n.x = x0 + (x1 - x0) * e; n.y = y0 + (y1 - y0) * e; place(n); }); paintFocus(); };
     at(0);
     const step = now => {
       if (id !== tweenId) { at(1); return; }
@@ -1609,7 +1819,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   // 目标宽高比取全览时真正能用的那块区域（fit 的 W:H，不是整个窗口：顶部、回轴、边距都占地方）。
   // 力导向只负责大致的横/竖倾向，布局最后再按这个比例整体拉伸一次（stretchTo），保证电脑横向铺开、手机纵向。
   let KX = 1, KY = 1, TARGET = 1;
-  const fitArea = () => { const phone = innerWidth < 760, top = phone ? 140 : 110, bottom = 120, side = phone ? 12 : 40; return { phone, top, bottom, side, W: innerWidth - side * 2, H: Math.max(120, innerHeight - top - bottom) }; };
+  const fitArea = () => { const phone = innerWidth < 760, top = phone ? 170 : 60, bottom = phone ? 130 : 80, side = phone ? 12 : 40, left = phone ? side : 220; return { phone, top, bottom, side, W: innerWidth - side - left, H: Math.max(120, innerHeight - top - bottom) }; };
   function setAspect() {
     const a = fitArea(), A = Math.max(0.35, Math.min(2.4, a.W / a.H));
     TARGET = A * 0.9;   // 留一点余量，别正好顶满
@@ -1632,7 +1842,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const P = pinnedKeys.map(k => idx.get(k));
     // 有固定位置的照位置钉；其余钉在一圈椭圆上（正中有本回概况时，一条故事线也放到圈上）
     const ringP = P.filter(n => !pos?.has(n.key));
-    const ring = ringP.length > 1 || (ringP.length === 1 && pos?.size) ? 200 + 52 * Math.max(ringP.length, 2) : 0;
+    const ring = ringP.length > 1 || (ringP.length === 1 && pos?.size) ? 160 + 44 * Math.max(ringP.length, 2) : 0;
     ringP.forEach((n, i) => { const a = -Math.PI / 2 + (2 * Math.PI * i) / ringP.length; n.x = Math.cos(a) * ring * KX; n.y = Math.sin(a) * ring * KY; });
     P.filter(n => pos?.has(n.key)).forEach(n => { const p = pos.get(n.key); n.x = p.x; n.y = p.y; });
     const cx0 = P.reduce((s, n) => s + n.x, 0) / (P.length || 1), cy0 = P.reduce((s, n) => s + n.y, 0) / (P.length || 1);
@@ -1695,18 +1905,18 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     }
     // 有直接关系时以每圈递增容量排内圈，其他卡移至外圈；再沿用拉伸和去重叠。
     // 圈距按名牌与叠卡宽度留量；最终可见尺寸与全览占比交 test-full 实量。
-    const inner = nodes.filter(n => n.inner);
+    const inner = nodes.filter(n => n.inner).sort((a, b) => (a.kind === 'stack') - (b.kind === 'stack')); // 收着的卡片组排在最外一圈
     if (inner.length) {
       let offset = 0, ring = 0, radius = 0;
       while (offset < inner.length) {
         const band = inner.slice(offset, offset + 8 + ring * 8);
-        radius = 250 + ring * 240;
+        radius = 210 + ring * 180;
         band.forEach((n, i) => { const a = -Math.PI / 2 + i * Math.PI * 2 / band.length; n.x = cx0 + Math.cos(a) * radius * KX; n.y = cy0 + Math.sin(a) * radius * KY; });
         offset += band.length; ring++;
       }
       nodes.filter(n => !n.inner && !n.pin).forEach(n => {
         const a = Math.atan2((n.y - cy0) / KY, (n.x - cx0) / KX);
-        const r = Math.max(radius + 320, Math.hypot((n.x - cx0) / KX, (n.y - cy0) / KY));
+        const r = Math.min(radius + 380, Math.max(radius + 210, Math.hypot((n.x - cx0) / KX, (n.y - cy0) / KY)));
         n.x = cx0 + Math.cos(a) * r * KX; n.y = cy0 + Math.sin(a) * r * KY;
       });
     }
@@ -1751,13 +1961,26 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       placed.push(n);
     });
   }
+  // 拖过的卡按“哪一块板”分开记，重摆、铺开一摞、换板再回来都放回拖到的地方，别的卡让开它；「复位」清掉这一块板的。
+  // 从“返回”回来时另有离开那一刻的全部位置和缩放（returnTo），照原样放。返回值是要还原的缩放和平移。
+  const boardKey = () => [st.axis, st.axis === 'day' ? st.day : st.mode + '|' + (st.center ?? '') + '|' + st.k].join('|');
+  const offKey = () => [...st.off].sort().join('、');
+  let returnTo = null;
+  function placeDragged(idx) {
+    const moved = st.dragged.get(boardKey());
+    const back = returnTo && returnTo.off === offKey() && returnTo.width === innerWidth && returnTo.height === innerHeight ? returnTo : null; returnTo = null;
+    st.nodes.forEach(n => { const to = moved?.get(n.key); if (to) n.home = { x: n.x, y: n.y }; const at = back?.places.get(n.key) ?? to; if (at) { n.x = at.x; n.y = at.y; if (to) n.pin = true; } });
+    if (!back && moved?.size && [...moved.keys()].some(k => idx.has(k))) removeOverlap(st.nodes);
+    return back?.view ?? null;
+  }
+  const rememberDrag = n => { const k = boardKey(); if (!st.dragged.has(k)) st.dragged.set(k, new Map()); st.dragged.get(k).set(n.key, { x: n.x, y: n.y }); };
   // 位置写在 transform；卡一律摆正，rotate 恒为 0
   function place(n) { n.el.style.transform = `translate(${n.x - n.w / 2}px,${n.y - n.h / 2}px)`; n.el.style.rotate = '0deg'; }
 
   // ---------- 线 ----------
   function drawLines() {
     const idx = new Map(st.nodes.map(n => [n.key, n]));
-    const extra = supplementalRelations(st.nodes, st.edges, st.sel);
+    const extra = supplementalRelations(st.nodes, st.edges, focusKey());
     const defs = one('时序箭头').firstElementChild;
     const paths = [...st.edges, ...extra].map(([a, b, t, supplement]) => {
       const A = idx.get(a), B = idx.get(b), ax = A.x, ay = A.y, bx = B.x, by = B.y;
@@ -1794,39 +2017,41 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     updateRoleCount(st.role ? (st.axis === 'day' ? unkP : unk) : 0, note.textContent);
   }
 
-  // ---------- 选中：高亮这张卡和直接相连的 ----------
-  function setSelection(key) {
-    st.sel = key;
+
+  // ---------- 看关系：鼠标指着的卡，或选中的卡，和它直接相连的亮着，别的变淡。移开鼠标就还原成选中的样子 ----------
+  function focusKey() { return st.hover && st.nodes.some(n => n.key === st.hover) ? st.hover : st.sel; }
+  function paintFocus() {
+    const key = focusKey();
     drawLines();
     board.classList.toggle('有选', !!key);
     const near = new Set(key ? [key] : []);
     if (key) [...st.edges, ...supplementalRelations(st.nodes, st.edges, key)].forEach(([a, b]) => { if (a === key) near.add(b); if (b === key) near.add(a); });
-    st.nodes.forEach(n => { n.el.classList.toggle('亮', near.has(n.key)); n.el.classList.toggle('选中', n.key === key); });
+    st.nodes.forEach(n => { n.el.classList.toggle('亮', near.has(n.key)); n.el.classList.toggle('选中', n.key === st.sel); n.el.classList.toggle('指着', n.key === st.hover); });
     lineLayer.querySelectorAll('path').forEach(p => p.classList.toggle('亮', !!key && (p.dataset.a === key || p.dataset.b === key)));
-    updateReset();
   }
-
+  function setSelection(key) { st.sel = key; paintFocus(); updateReset(); }
+  // 从一张卡挪到另一张要经过空白处，等一小会儿再还原，板面不闪
+  let hoverTimer = 0;
+  function setHover(key, wait = key ? 60 : 140) {
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => { if (st.hover === key) return; st.hover = key; paintFocus(); }, wait);
+  }
+  function dropHover() { clearTimeout(hoverTimer); st.hover = null; }
+  const canHover = e => e.pointerType === 'mouse' || e.pointerType === 'pen';
+  board.addEventListener('pointerover', e => { if (canHover(e) && !ptrs.size) setHover(e.target.closest('.卡')?.dataset.key ?? null); });
+  board.addEventListener('pointerleave', () => { if (st.hover) setHover(null); });
   // ---------- 视图：拖动、缩放、全览 ----------
-  // 底栏折行与安全区都算进实测上沿，控件在它上方留14px；不做位置过渡。
-  function fixedControlBottom(height, footerTop) { return height - footerTop + 14; }
-  // 极窄矮屏仍保留50px徽记；超过预算的板头在自身内部滚动，按钮不裁掉。
-  function fixedHeaderHeight(headerTop, footerTop, controlHeight) { return Math.max(50, footerTop - headerTop - controlHeight - 22); }
+  // 左上角的板最高到底部浮块上面：底部折成几行，板就矮多少，多的在板里滚动。
   function syncFixedControls() {
-    const footer = document.querySelector('.回轴').getBoundingClientRect();
-    const header = document.querySelector('.板头').getBoundingClientRect();
-    if (!footer.height || !header.height) { requestAnimationFrame(syncFixedControls); return; }
-    document.documentElement.style.setProperty('--控件底距', fixedControlBottom(innerHeight, footer.top) + 'px');
-    const controlHeight = Math.max(...['.缩放', '.图例'].map(s => document.querySelector(s).getBoundingClientRect().height));
-    document.documentElement.style.setProperty('--板头限高', fixedHeaderHeight(header.top, footer.top, controlHeight) + 'px');
-    // 名字在手机截断后，悬停仍能取得全名；title直接取现有模板文字，不另造文案。
-    const name = $('板题').firstElementChild;
-    if (name) name.title = name.textContent;
+    const dock = document.querySelector('.图底').getBoundingClientRect(), panel = $('图板').getBoundingClientRect();
+    if (!dock.height) { requestAnimationFrame(syncFixedControls); return; }
+    document.documentElement.style.setProperty('--图底上', (innerHeight - dock.top) + 'px');
+    document.documentElement.style.setProperty('--图板限高', Math.max(60, dock.top - panel.top - 12) + 'px');
   }
   if (typeof ResizeObserver === 'function') {
     const dockObserver = new ResizeObserver(syncFixedControls);
-    ['.回轴', '.板头', '.顶'].forEach(s => dockObserver.observe(document.querySelector(s)));
+    ['.图底', '.顶'].forEach(s => dockObserver.observe(document.querySelector(s)));
   }
-  new MutationObserver(syncFixedControls).observe($('板题'), { childList: true, subtree: true });
   addEventListener('resize', syncFixedControls);
   requestAnimationFrame(syncFixedControls);
   function applyView() {
@@ -1851,34 +2076,34 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     requestAnimationFrame(step);
   }
   const stopView = () => { viewAnim++; glideId++; };
-  // 只供全览使用；布局仍沿用 fitArea，避免改变力导向和内外圈。
-  function visibleArea(width, height, heads = [], controls = []) {
-    const top = Math.max(0, ...heads.filter(r => r && r.height > 0).map(r => r.bottom)) + 8;
-    const bottom = Math.min(height, ...controls.filter(r => r && r.height > 0).map(r => r.top)) - 8;
-    return { left: 8, top, W: Math.max(1, width - 16), H: Math.max(1, bottom - top) };
+  // 整块板放进屏幕：上面让开顶栏，下面让开底部浮块。左上角的板：手机上让在它下面；宽屏先试占满全宽，有卡压到板底下才往右让，一点一点试，取让得最少的。
+  function visibleArea() {
+    const phone = innerWidth < 760, panel = $('图板').getBoundingClientRect();
+    const top = (phone ? panel.bottom : document.querySelector('.顶').getBoundingClientRect().bottom) + 8, bottom = document.querySelector('.图底').getBoundingClientRect().top - 8;
+    return { phone, panel, left: 8, top, W: Math.max(1, innerWidth - 16), H: Math.max(1, bottom - top) };
   }
+  // 要把卡放到板旁边时用：宽屏从板的右边算起
+  function clearArea() { const a = visibleArea(), left = a.phone ? a.left : a.panel.right + 10; return { ...a, left, W: Math.max(1, innerWidth - 8 - left) }; }
   function overviewTarget(bounds, area) {
     const w = Math.max(1, bounds.maxX - bounds.minX), h = Math.max(1, bounds.maxY - bounds.minY);
     const s = Math.min(1.1, area.W / w, area.H / h);
     return { s, x: area.left + (area.W - w * s) / 2 - bounds.minX * s,
       y: area.top + (area.H - h * s) / 2 - bounds.minY * s };
   }
-  function fit(smooth) {
-    if (!st.nodes.length) return;
-    const xs = st.nodes.flatMap(n => [n.x - n.w / 2, n.x + n.w / 2]), ys = st.nodes.flatMap(n => [n.y - n.h / 2, n.y + n.h / 2]);
-    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
-    const rects = selectors => selectors.map(s => document.querySelector(s)?.getBoundingClientRect());
-    const area = visibleArea(innerWidth, innerHeight, rects(['.顶', '.板头']), rects(['.回轴', '.缩放']));
-    const t = overviewTarget({ minX, maxX, minY, maxY }, area);
-    if (smooth) animateView(t, 300); else { stopView(); Object.assign(st.view, t); applyView(); }
-  }
-  // 与 fit 使用同一全览算法；可代入复位后的卡坐标，不改布局或筛选。
+  const boundsOf = nodes => ({ minX: Math.min(...nodes.map(n => n.x - n.w / 2)), maxX: Math.max(...nodes.map(n => n.x + n.w / 2)), minY: Math.min(...nodes.map(n => n.y - n.h / 2)), maxY: Math.max(...nodes.map(n => n.y + n.h / 2)) });
+  // 可代入复位后的卡坐标，不改布局或筛选。
   function resetOverview(nodes = st.nodes) {
     if (!nodes.length) return st.view;
-    const xs = nodes.flatMap(n => [n.x - n.w / 2, n.x + n.w / 2]), ys = nodes.flatMap(n => [n.y - n.h / 2, n.y + n.h / 2]);
-    const rects = selectors => selectors.map(s => document.querySelector(s)?.getBoundingClientRect());
-    const area = visibleArea(innerWidth, innerHeight, rects(['.顶', '.板头']), rects(['.回轴', '.缩放']));
-    return overviewTarget({ minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) }, area, innerWidth < 760);
+    const area = visibleArea(), b = boundsOf(nodes), p = area.panel; let t = overviewTarget(b, area);
+    if (area.phone) return t;
+    const covered = v => nodes.some(n => { const l = (n.x - n.w / 2) * v.s + v.x, u = (n.y - n.h / 2) * v.s + v.y; return l < p.right + 10 && u < p.bottom + 10 && l + n.w * v.s > p.left && u + n.h * v.s > p.top; });
+    for (let i = 1; i <= 12 && covered(t); i++) { const left = 8 + (p.right + 4) * i / 12; t = overviewTarget(b, { ...area, left, W: Math.max(1, innerWidth - 8 - left) }); }
+    return t;
+  }
+  function fit(smooth) {
+    if (!st.nodes.length) return;
+    const t = resetOverview();
+    if (smooth) animateView(t, 300); else { stopView(); Object.assign(st.view, t); applyView(); }
   }
   function updateReset() {
     const target = resetOverview(), v = st.view;
@@ -1888,11 +2113,12 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function resetBoard() {
     stopView();
     const target = resetOverview(st.nodes.map(n => n.home ? { ...n, ...n.home } : n));
+    st.dragged.delete(boardKey());
     const moves = st.nodes.filter(n => n.home).map(n => [n, n.x, n.y, n.home.x, n.home.y]);
     setSelection(null);
     if (reduceMotion()) {
       moves.forEach(([n, , , x, y]) => { n.x = x; n.y = y; place(n); });
-      drawLines(); Object.assign(st.view, target); applyView();
+      paintFocus(); Object.assign(st.view, target); applyView();
     } else { tween(moves, 320); animateView(target, 320); }
     updateReset();
   }
@@ -1929,7 +2155,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   // 名字章在松手时开详情，阻止触摸兼容点击再落到新详情的小卡。
   board.addEventListener('touchstart', e => { if (e.target.closest('.印[data-go]')) e.preventDefault(); }, { passive: false });
   board.addEventListener('pointerdown', e => {
-    stopView();
+    stopView(); dropHover();
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     board.setPointerCapture(e.pointerId);
     if (ptrs.size > 1 || pinching) {
@@ -1972,6 +2198,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     if (action === 'open') { if (drag.stamp) openDetail(drag.stamp, true); else tapCard(drag.card); }
     else if (action === 'clear') setSelection(null);
     // 松手：取消上提和拖动阴影，保留拖到的位置；拖板继续惯性滑动
+    if (drag?.card?.lift) rememberDrag(drag.card);
     putDown();
     if (drag && !drag.card && moved && performance.now() - drag.lt < 80) glide(drag.velX, drag.velY);
     drag = null;
@@ -2048,8 +2275,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       if (n.collapse) { st.spreadCounts.delete(n.group); if (n.legacyKey) st.expanded.delete(n.legacyKey); }
       else st.spreadCounts.set(n.group, (st.spreadCounts.get(n.group) ?? 0) + 12);
       const settled = render({ keepView: true });
-      const rects = selectors => selectors.map(s => document.querySelector(s)?.getBoundingClientRect());
-      const area = visibleArea(innerWidth, innerHeight, rects(['.顶', '.板头']), rects(['.回轴', '.缩放']));
+      const area = clearArea();
       const nodes = settled || st.nodes;
       let target;
       if (n.collapse) {
@@ -2083,7 +2309,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   // 捕获阶段判定遮罩状态，避免同一次 Esc 关详情后又清掉板上选中。
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
-    if (!$('拿起来看').hidden || !$('图例板').hidden || $('查').getAttribute('aria-expanded') === 'true') return;
+    if (!$('拿起来看').hidden || !$('说明板').hidden || $('查').getAttribute('aria-expanded') === 'true') return;
     setSelection(null);
   }, true);
 
@@ -2107,6 +2333,13 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const el = one('详情-小卡'); el.className += ' ' + cardClass(n);
     Object.assign(el.dataset, attrs); el.append(cardContent(n)); return el;
   };
+  // 关联分页里的牌：故事线、未决事项带近况，对象带介绍；各露三行，点开看全文
+  const leadCard = id => { const c = byId[id]; if (!c) return null; const el = mini({ kind: c.kind, ref: c, lead: true }, { go: id }); el.classList.add('带文'); return el; };
+  function objectCard(id) {
+    const c = byId[id]; if (!c) return null;
+    const el = one('详情-对象牌', { name: c.n, text: c.x }), icon = el.querySelector('.型标');
+    icon.dataset.型 = 图标类型(c.t); if (c.u) icon.dataset.子类 = c.u; el.dataset.go = id; return el;
+  }
   const miniOf = id => {
     const c = byId[id]; if (!c) return null;
     return c.kind === 'page' ? mini({ kind: 'page', ref: detailPageData(c), dense: true }, { go: id }) : mini({ kind: c.kind, ref: c }, { go: id });
@@ -2155,19 +2388,56 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     const button = (value, label, count) => { const el = detailButton('分页分类', { 类: key, 值: value }, label, detailNode('span', '分页数', count)); el.setAttribute('aria-pressed', String((current || '') === value)); return el; };
     return detailNode('div', '分页分类条', button('', detailText('全部'), total), items.map(([value, count]) => button(value, value, count)));
   }
+  // 分组的排法，各分页同一套：组按顺序从左往右摆，只有一两张的几组并在同一行，排满一行的独占一行，牌一样宽。
+  // 张数多的组先露 6 张（和板上每种先摆几张一样），其余收成一条，点它在原处铺开；只多出一行（3 张）以内的不收，只看一类、或只有一组时全摆开
+  const groupCard = id => (byId[id].kind === 'obj' ? objectCard(id) : leadCard(id));
+  const openedGroups = data => new Set((data.铺开 || '').split('|').filter(Boolean));
+  function detailGroups(groups, data, all) {
+    const box = detailNode('div', '组排' + (groups.some(g => g.unit !== '对象') ? ' 带文排' : '')), opened = openedGroups(data);
+    groups.forEach(({ key, mark, name, unit, ids }) => {
+      const first = all || groups.length === 1 || ids.length <= FIRST + 3 ? ids.length : FIRST, open = opened.has(key), rest = ids.slice(first);
+      const group = detailNode('section', '详情组', detailNode('h3', '组题', mark, name, detailNode('small', null, detailText({ 对象: '个数', 故事线: '条数', 未决事项: '件数' }[unit], { count: ids.length }))), minis(ids.slice(0, first).map(groupCard)));
+      group.dataset.宽 = Math.min(ids.length, 4); group.dataset.组名 = key;
+      if (rest.length) {
+        const more = 乙装('详情-其余', { label: 乙文('图板-收着的-' + unit, { count: rest.length }) }, { names: 乙集(rest.slice(0, 12).map(id => detailNode('span', '摞签', byId[id].n))) });
+        more.dataset.余 = rest.join(','); more.dataset.提 = rest.map(id => byId[id].n).join('\n'); group.append(more); if (open) spreadRest(more, true);
+      }
+      box.append(group);
+    });
+    return box;
+  }
+  function spreadRest(more, open) {
+    const grid = more.parentElement.querySelector('.铺'), cards = open ? more.dataset.余.split(',').map(groupCard) : [];
+    if (open) { cards.forEach(el => el.classList.add('余出')); grid.append(...cards); } else grid.querySelectorAll('.余出').forEach(el => el.remove());
+    more.setAttribute('aria-expanded', String(open)); more.querySelector('.余动').textContent = detailText(open ? '收起' : '铺开'); return cards;
+  }
+  function toggleRest(more) {
+    const panel = more.closest('.拿'), box = more.closest('.拿体'), open = more.getAttribute('aria-expanded') !== 'true', top = more.getBoundingClientRect().top;
+    const opened = openedGroups(panel.dataset), key = more.parentElement.dataset.组名; opened[open ? 'add' : 'delete'](key); panel.dataset.铺开 = [...opened].join('|');
+    spreadRest(more, open).forEach(el => detailAnimate(el, 'translateY(-8px)'));
+    if (!open) box.scrollTop += more.getBoundingClientRect().top - top; // 收起以后这一条还在原来的高度，不用再往回找
+  }
+  // 和这一张同在一条线索里的次数多的排前面，先露出来的就是关系最近的
+  function nearFirst(ids, groups) {
+    const times = new Map(); clueUnits(groups).flatMap(u => u.cs).forEach(id => [...(D.C[id].o || []), ...(D.C[id].s || [])].forEach(o => times.set(o, (times.get(o) || 0) + 1)));
+    return [...ids].sort((a, b) => (times.get(b) || 0) - (times.get(a) || 0));
+  }
   function detailStories(ids, data, controls, content) {
     const categories = [...new Set([...storyOrder, ...ids.map(id => byId[id].c)])].filter(c => ids.some(id => byId[id].c === c));
     const bar = detailFilters('线类', data.线类, categories.map(c => [c, ids.filter(id => byId[id].c === c).length]), ids.length); if (bar) controls.append(bar);
-    content.append(minis(ids.filter(id => !data.线类 || byId[id].c === data.线类).map(miniOf)) || detailEmpty());
+    if (!ids.length) { content.append(detailEmpty()); return; }
+    content.append(detailGroups(categories.filter(c => !data.线类 || data.线类 === c).map(c => { const mark = one('故事分类标'); mark.dataset.分类 = c; return { key: '故事线/' + c, mark, name: c, unit: '故事线', ids: ids.filter(id => byId[id].c === c) }; }), data, !!data.线类));
   }
+  // 对象先按大类选，再按小类分组
+  const kindsOfObject = t => [...new Set(D.O.filter(o => o.t === t).map(o => o.u || o.t))];
   function detailObjects(ids, data, controls, content) {
     const categories = [...new Set([...objectOrder, ...ids.map(id => byId[id].t)])].filter(c => ids.some(id => byId[id].t === c));
     const bar = detailFilters('型', data.型, categories.map(c => [c, ids.filter(id => byId[id].t === c).length]), ids.length); if (bar) controls.append(bar);
-    if (!ids.length) content.append(detailEmpty());
-    categories.filter(c => !data.型 || data.型 === c).forEach(c => {
-      const group = ids.filter(id => byId[id].t === c);
-      content.append(detailNode('section', '详情组', detailNode('h3', null, c, detailNode('small', null, detailText('个数', { count: group.length }))), minis(group.map(miniOf))));
-    });
+    if (!ids.length) { content.append(detailEmpty()); return; }
+    content.append(detailGroups(categories.filter(c => !data.型 || data.型 === c).flatMap(c => kindsOfObject(c).map(u => {
+      const mark = one('详情-组标'); mark.dataset.型 = 图标类型(c); mark.dataset.子类 = u;
+      return { key: '对象/' + c + '/' + u, mark, name: u, unit: '对象', ids: ids.filter(id => byId[id].t === c && (byId[id].u || c) === u) };
+    })).filter(g => g.ids.length), data, !!data.型));
   }
   // 同一线索只保留首次声明；同一句摘要合并为一个单元，保持正文首次出现的顺序。
   function clueUnits(groups, source = '') {
@@ -2184,7 +2454,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   const clueCount = groups => unitCount(clueUnits(groups));
   const detailClue = (it, round) => {
     const node = { kind: 'slip', ref: it, r: round }, el = one('详情-小卡'); el.className += ' ' + cardClass(node) + ' 摘卡';
-    Object.assign(el.dataset, { slip: it.c[0], r: round }); el.append(cardContent(node)); return el;
+    Object.assign(el.dataset, { slip: it.c[0], r: round }); el.setAttribute('aria-expanded', 'false'); el.append(cardContent(node)); return el;
   };
   function detailStack(unit) {
     const el = detailClue({ id: unit.cs[0], c: [unit.cs[0]], m: unit.it.m }, unit.r);
@@ -2195,7 +2465,30 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   }
   const unitCard = unit => unit.cs.length === 1 ? detailClue(clueRef(unit.cs[0], unit.it.m || undefined), unit.r) : detailStack(unit);
   const clueGrid = units => minis(units.map(unitCard), '线索铺');
+  // 展开的那块插在被点那张卡所在的一行后面，卡自己不挪位置；同一片里一次只开一条，宽窄变了再重新找行尾
+  function placeClue(grid) {
+    const panel = grid.querySelector(':scope>.线索开'), card = grid.querySelector(':scope>.摘卡[data-slip][aria-expanded=true]'); if (!panel || !card) return;
+    panel.hidden = true; // 先当它不在，量出每行到哪张卡为止
+    const cards = [...grid.children].filter(x => x !== panel); let last = card;
+    for (let i = cards.indexOf(card) + 1; i < cards.length && Math.abs(cards[i].offsetTop - card.offsetTop) < 4; i++) last = cards[i];
+    if (last.nextElementSibling !== panel) last.after(panel);
+    panel.hidden = false;
+    panel.style.setProperty('--尖', (card.offsetLeft - panel.offsetLeft + card.offsetWidth / 2) + 'px');
+  }
+  function closeClue(grid) { grid.querySelector(':scope>.线索开')?.remove(); grid.querySelector(':scope>.摘卡[data-slip][aria-expanded=true]')?.setAttribute('aria-expanded', 'false'); }
+  function toggleClue(card) {
+    const grid = card.parentElement, was = card.getAttribute('aria-expanded') === 'true'; closeClue(grid); if (was) return;
+    const c = D.C[card.dataset.slip]; if (!c) return;
+    card.setAttribute('aria-expanded', 'true');
+    const panel = 乙装('详情-线索展开', {}, { text: paras(c.x), names: (c.w || []).length ? stamps(c.w) : detailNode('span', '详情无', detailText('无人')) });
+    if (st.role && !(c.w || []).includes(st.role)) panel.querySelector('.开人').append(one('详情-不知情', { role: clean(st.role) }));
+    const button = panel.querySelector('[data-clue]'); button.dataset.clue = card.dataset.slip; button.dataset.r = card.dataset.r;
+    card.after(panel); placeClue(grid); detailAnimate(panel, 'translateY(-8px)');
+    const box = card.closest('.拿体'), low = panel.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
+    if (low > 0) box.scrollBy({ top: Math.min(low + 16, card.getBoundingClientRect().top - box.getBoundingClientRect().top - 8), behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }
   function toggleStack(stack) {
+    closeClue(stack.parentElement);
     const count = stack.querySelector('.叠数'), ids = stack.dataset.叠.split(',');
     if (stack.getAttribute('aria-expanded') === 'true') {
       let next = stack.nextElementSibling; while (next?.classList.contains('叠出')) { const old = next; next = next.nextElementSibling; old.remove(); }
@@ -2220,7 +2513,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
         const count = unitCount(units.filter(u => u.r === r)), el = one('详情-刻度钮', { r });
         el.classList.toggle('有', !!count); el.classList.toggle('当', r === round); el.disabled = !count; el.querySelector('i').hidden = r !== round;
         el.setAttribute('aria-label', detailText(count ? '刻度有' : '刻度无', { r, count }));
-        if (count) { el.dataset.回 = r; el.title = detailText('刻度题', { label: roundLabel(r), count }); } ticks.push(el);
+        if (count) { el.dataset.回 = r; el.dataset.提 = detailText('刻度题', { label: roundLabel(r), count }); } ticks.push(el);
       }
       blocks.push(detailNode('div', '十回', detailNode('span', '十号', start), detailNode('div', '十格', ticks)));
     }
@@ -2233,10 +2526,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function detailModel(el) {
     const data = el.dataset;
     const tab = (key, name, count) => [key, detailText(name), count];
-    const overview = tab('概览', '概览', null), clues = n => tab('线索', '关联线索节点', n), objects = n => tab('对象', '关联对象术语', n), stories = n => tab('故事线', '关联故事线', n);
-    if (data.详情种 === 'list') {
-      const ids = validIds((data.ids || '').split(','), 'obj'); return { tabs: [tab('对象', '清单名称', ids.length)], 对象: (controls, content) => detailObjects(ids, data, controls, content) };
-    }
+    const clues = n => tab('线索', '关联线索节点', n), objects = n => tab('对象', '关联对象术语', n), stories = n => tab('故事线', '关联故事线', n);
     if (data.详情种 === 'brief') {
       const round = +data.详情id, latest = round === D.N, dates = roundDays[round] || [];
       const issues = validIds(D.I.filter(x => latest || x.rr === round).map(x => x.id), 'issue');
@@ -2245,26 +2535,27 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       const groupNames = ['变化组', '未变组', '久未变组'].map(k => detailText(k));
       const groupName = id => groupNames[byId[id].rr === D.N ? 0 : D.N - byId[id].rr >= 3 ? 2 : 1];
       const tabs = [tab('事项', '未决事项', issues.length), tab('时段', '时间段', pages.length), tab('故事线', '故事线', lines.length)];
-      return { tabs: latest ? [overview, ...tabs] : [tabs[1], tabs[0], tabs[2]],
-        概览: (controls, content) => { content.append(detailSection(detailText('概要'), paras(D.gist))); if (D.calendar) content.append(detailValue(detailText('历法名'), D.calendar)); },
+      return { tabs: latest ? tabs : [tabs[1], tabs[0], tabs[2]],
+        文: latest ? 乙集(detailSection(detailText('概要'), paras(D.gist))) : null, 尾: latest && D.calendar ? 乙集(detailValue(detailText('历法名'), D.calendar)) : null,
         事项: (controls, content) => {
-          if (!latest) { content.append(minis(issues.map(miniOf)) || detailEmpty()); return; }
+          if (!latest) { content.append(minis(issues.map(leadCard)) || detailEmpty()); return; }
           const categories = groupNames.filter(k => issues.some(id => groupName(id) === k));
           const bar = detailFilters('组', data.组, categories.map(k => [k, issues.filter(id => groupName(id) === k).length]), issues.length); if (bar) controls.append(bar);
-          if (!issues.length) content.append(detailEmpty());
-          categories.filter(k => !data.组 || data.组 === k).forEach(k => { const ids = issues.filter(id => groupName(id) === k); content.append(detailNode('section', '详情组', detailNode('h3', null, k, detailNode('small', null, detailText('件数', { count: ids.length }))), minis(ids.map(miniOf)))); });
+          if (!issues.length) { content.append(detailEmpty()); return; }
+          content.append(detailGroups(categories.filter(k => !data.组 || data.组 === k).map(k => ({ key: '事项/' + k, mark: null, name: k, unit: '未决事项', ids: issues.filter(id => groupName(id) === k) })), data, !!data.组));
         },
         时段: (controls, content) => { if (dates.length) controls.append(乙装('详情-日签', {}, { days: 乙集(dates.map(day => { const b = one('详情-日签钮', { day }); b.dataset.day = day; return b; })) })); content.append(minis(pages.map(miniOf)) || detailEmpty()); },
         故事线: (controls, content) => detailStories(lines, data, controls, content) };
     }
     if (data.详情种 === 'slip') {
       const c = D.C[data.详情id] || {}, lines = validIds(c.s, 'story'), ids = validIds(c.o, 'obj');
-      return { tabs: [overview, stories(lines.length), objects(ids.length)],
-        概览: (controls, content) => { content.append(detailSection(detailText('已知信息'), paras(c.x)), detailSection(detailText('知情角色'), (c.w || []).length ? stamps(c.w) : null)); if (st.role && !(c.w || []).includes(st.role)) content.append(clone('详情-不知情', { role: clean(st.role) })); if (!lines.length) content.append(clone('详情-未归属')); },
+      return { tabs: [stories(lines.length), objects(ids.length)],
+        文: 乙集(detailSection(detailText('已知信息'), paras(c.x))),
+        尾: 乙集(detailValue(detailText('知情角色'), (c.w || []).length ? stamps(c.w) : detailText('无人')), st.role && !(c.w || []).includes(st.role) ? one('详情-不知情', { role: clean(st.role) }) : null, lines.length ? null : one('详情-未归属')),
         故事线: (controls, content) => detailStories(lines, data, controls, content), 对象: (controls, content) => detailObjects(ids, data, controls, content) };
     }
     if (data.详情种 === 'page') {
-      const p = detailPageData(byId[data.详情id]), ids = validIds(pageRelationObjs(pageObjs(p)), 'obj'), multiple = p.s.length > 1;
+      const p = detailPageData(byId[data.详情id]), ids = nearFirst(validIds(pageRelationObjs(pageObjs(p)), 'obj'), p.s.flatMap(s => s.g)), multiple = p.s.length > 1;
       const segmentTitle = (s, index, overviewPage = false) => {
         // 新数据直接保留原标题；旧生成器按第一个间隔点拆成h/l，缺title时按原分隔符还原，保留续段号。
         const title = s.title ?? [s.h, s.l].filter(Boolean).join('·');
@@ -2273,12 +2564,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
         const label = [title, s.l && !title.includes(s.l) ? s.l : ''].filter(Boolean).join('　');
         return detailNode('p', '段题', detailText('段数', { index: index + 1 }), detailNode('small', null, label));
       };
-      return { tabs: [overview, clues(clueCount(p.s.flatMap(s => s.g || []))), objects(ids.length)],
-        概览: (controls, content) => {
-          p.s.forEach((s, index) => { const pcs = multiple ? segmentPCs(s) : pagePCs(p); content.append(detailNode('div', '分段', segmentTitle(s, index, true), detailSection(detailText('概述'), paras(s.x)), s.a ? detailValue(detailText('锚点'), s.a) : null, pcs.length ? detailValue(detailText('在场名'), detailStamps(pcs)) : null)); });
-          const onDay = st.axis === 'day' && days[st.day] === p.d, button = one('详情-游戏日按钮'); button.dataset.day = p.d;
-          content.append(detailNode('p', '钮列', !onDay && button, roundBtns(pageRounds(p))));
-        },
+      const onDay = st.axis === 'day' && days[st.day] === p.d, dayButton = one('详情-游戏日按钮'); dayButton.dataset.day = p.d;
+      return { tabs: [clues(clueCount(p.s.flatMap(s => s.g || []))), objects(ids.length)],
+        文: 乙集(p.s.map((s, index) => { const pcs = multiple ? segmentPCs(s) : pagePCs(p); return detailNode('div', '分段', segmentTitle(s, index, true), detailSection(detailText('概述'), paras(s.x)), s.a ? detailValue(detailText('锚点'), s.a) : null, pcs.length ? detailValue(detailText('在场名'), detailStamps(pcs)) : null); })),
+        尾: 乙集(detailNode('p', '钮列', !onDay && dayButton, roundBtns(pageRounds(p)))),
         线索: (controls, content) => {
           // 合页全段共同去重，再归回首次声明的段；页签计数与铺出的线索一致。
           const seen = new Set(), texts = new Set();
@@ -2289,34 +2578,42 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
           });
         }, 对象: (controls, content) => detailObjects(ids, data, controls, content) };
     }
-    const c = byId[data.详情id], lines = c.kind === 'story' ? null : validIds(c.s, 'story');
-    const ids = validIds(c.kind === 'issue' ? c.o : relatedIds(c.id), 'obj');
-    const tabs = [overview, clues(clueCount(c.g))]; if (lines) tabs.push(stories(lines.length)); tabs.push(objects(ids.length));
+    const c = byId[data.详情id], lines = c.kind === 'story' ? null : nearFirst(validIds(c.s, 'story'), c.g);
+    const ids = nearFirst(validIds(c.kind === 'issue' ? c.o : relatedIds(c.id), 'obj'), c.g);
+    const tabs = [clues(clueCount(c.g))]; if (lines) tabs.push(stories(lines.length)); tabs.push(objects(ids.length));
     return { tabs,
-      概览: (controls, content) => content.append(detailSection(detailText(c.kind === 'obj' ? '介绍' : c.kind === 'story' ? '开端' : '概要'), paras(c.kind === 'story' ? c.st : c.x), c.kind === 'story' ? c.sr : null), detailSection(detailText('近况'), paras(c.rt), c.rr)),
+      // 未决事项的概要常有好几段，近况写在前面，不会被收到下面去
+      文: c.kind === 'issue' ? 乙集(detailSection(detailText('近况'), paras(c.rt), c.rr), detailSection(detailText('概要'), paras(c.x)))
+        : 乙集(detailSection(detailText(c.kind === 'obj' ? '介绍' : '开端'), paras(c.kind === 'story' ? c.st : c.x), c.kind === 'story' ? c.sr : null), detailSection(detailText('近况'), paras(c.rt), c.rr)),
       线索: (controls, content) => detailRuler(c.g || [], data, controls, content), 故事线: (controls, content) => detailStories(lines, data, controls, content), 对象: (controls, content) => detailObjects(ids, data, controls, content) };
   }
   function drawDetail(el) {
     const model = detailModel(el), selected = model.tabs.some(t => t[0] === el.dataset.页 && t[2] !== 0) ? el.dataset.页 : (model.tabs.find(t => t[2] !== 0) || model.tabs[0])[0]; el.dataset.页 = selected;
     let bar = el.querySelector('.分页签条');
+    if (!bar && (model.文 || model.尾)) {
+      const lead = one('详情-固定介绍'); lead.querySelector('.介体').append(model.文 || 乙集()); lead.querySelector('.介尾').append(model.尾 || 乙集());
+      if (!lead.querySelector('.介尾').childNodes.length) lead.querySelector('.介尾').remove(); el.querySelector('.拿头').after(lead);
+    }
     if (!bar) {
       bar = detailNode('div', '分页签条'); bar.setAttribute('role', 'tablist');
       model.tabs.forEach(([key, name, count]) => { const b = detailButton('分页签', { 页: key }, name, count == null ? null : detailNode('span', '分页数', count)); b.setAttribute('role', 'tab'); if (count != null) b.dataset.数 = count; b.disabled = count === 0; bar.append(b); });
-      bar.append(detailNode('span', '分页线')); bar.hidden = model.tabs.length < 2; el.querySelector('.拿头').after(bar);
+      bar.append(detailNode('span', '分页线')); bar.hidden = model.tabs.length < 2; (el.querySelector('.拿介') || el.querySelector('.拿头')).after(bar);
     }
     bar.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.页 === selected)));
     const positionLine = () => { const b = bar.querySelector('[aria-selected=true]'), line = bar.querySelector('.分页线'); if (b?.offsetWidth) { line.style.left = b.offsetLeft + 'px'; line.style.width = b.offsetWidth + 'px'; bar.classList.add('就位'); } };
     queueMicrotask(positionLine);
+    const keepLead = el.querySelector('.拿体>.拿介'); if (keepLead) el.querySelector('.拿头').after(keepLead); // 矮屏时介绍在正文里，重画分页前先挪出来
     el.querySelector('.页控')?.remove(); const controls = detailNode('div', '页控'), content = el.querySelector('.拿体'); bar.after(controls);
-    content.replaceChildren(); content.classList.toggle('读文', selected === '概览'); model[selected](controls, content); placeDetailControls(el); markRole(); queueMicrotask(() => sizeClues(el));
+    content.replaceChildren(); model[selected](controls, content); placeDetailControls(el); markRole(); queueMicrotask(() => { sizeClues(el); sizeLead(el); });
   }
   // 只移动现有节点，不重建分页内容，保留筛选、叠卡展开和滚动现场。
   function placeDetailControls(el) {
     const controls = el.querySelector('.页控'), content = el.querySelector('.拿体'), ruler = el.querySelector('.分页刻');
     if (!controls || !content) return;
-    const scroll = content.scrollTop, short = matchMedia('(max-height:560px)').matches;
-    if (short) { if (ruler) controls.append(ruler); content.prepend(controls); }
+    const scroll = content.scrollTop, short = matchMedia('(max-height:560px)').matches, lead = el.querySelector('.拿介');
+    if (short) { if (ruler) controls.append(ruler); content.prepend(controls); if (lead) content.prepend(lead); }
     else {
+      if (lead) el.querySelector('.拿头').after(lead);
       el.querySelector('.分页签条').after(controls);
       if (ruler) (matchMedia('(max-width:767px)').matches ? content : controls).prepend(ruler);
       // 固定区的分类在刻度前面；手机刻度则留在内容顶部。
@@ -2327,9 +2624,16 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function sizeClues(root) {
     root.querySelectorAll('.卡.摘卡').forEach(c => {
       const title = c.querySelector('.线索题'), text = c.querySelector('.文'); if (!text || !c.offsetHeight || !c.offsetWidth) return;
-      const titleLines = title?.offsetHeight ? Math.min(2, Math.max(1, Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight)))) : 0;
+      const titleLines = title?.offsetHeight ? Math.min(3, Math.max(1, Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight)))) : 0;
       text.style.setProperty('-webkit-line-clamp', String(4 - titleLines)); text.style.height = (4 - titleLines) + 'lh'; text.style.minHeight = '0';
     });
+  }
+  // 介绍一屏放不下时才有「展开」；展开以后这一块自己滚动，下面的分页照样看得到
+  function sizeLead(root) {
+    const lead = root.querySelector('.拿介'); if (!lead) return;
+    const text = lead.querySelector('.介体'), button = lead.querySelector('.介开'), open = lead.classList.contains('开'); if (!text.offsetWidth) return;
+    if (open) lead.classList.remove('开'); const more = text.scrollHeight > text.clientHeight + 4; if (open && more) lead.classList.add('开');
+    lead.classList.toggle('长', more); button.hidden = !more;
   }
   const detailAnimate = (el, from = 'none') => { if (el?.animate && !reduceMotion()) el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
   function detailHeader(el) {
@@ -2348,8 +2652,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   function liftObj(c) { const mark = one('详情-对象标'); mark.dataset.型 = 图标类型(c.t); if (c.u) mark.dataset.子类 = c.u; mark.setAttribute('aria-label', c.t); return pagedSheet(c.id, '', '拿-对象 型-' + c.t + (c.u ? ' 子-' + c.u : ''), mark, c.n, [c.u ? c.t + '·' + c.u : c.t, detailRange(c)].filter(Boolean).join('　'), c.id); }
   function liftIssue(c) { return pagedSheet(c.id, '', '拿-未解', one('详情-事项标'), c.n, detailRange(c)); }
   function liftPage(p) { p = detailPageData(p); return pagedSheet(p.id, 'page', '拿-时段', one('详情-时段标', { title: detailText('时段名称') + (p.h ? '·' + p.h : '') }), p.l, clone(p.s.length > 1 ? '详情-合页注' : '详情-日期注', { date: p.d, count: p.s.length })); }
-  function openBoardObjects(ids) { show(pagedSheet('清单', 'list', '拿-对象清单', one('详情-清单标'), detailText('清单名称'), clone('详情-对象数', { count: validIds(ids, 'obj').length }), '', { ids: ids.join(',') })); setSelection(null); }
-  function liftBrief(round) { const dates = roundDays[round] || []; return pagedSheet(String(round), 'brief', '拿-近况', one(round === D.N ? '详情-近况标' : '详情-本回标'), roundLabel(round), round === D.N ? D.now : dates.length ? dayRange(dates) : clone('详情-无日期')); }
+    function liftBrief(round) { const dates = roundDays[round] || []; return pagedSheet(String(round), 'brief', '拿-近况', one(round === D.N ? '详情-近况标' : '详情-本回标'), roundLabel(round), round === D.N ? D.now : dates.length ? dayRange(dates) : clone('详情-无日期')); }
   function liftSlip(it, round) { const id = typeof it === 'string' ? it : it.id || it.c[0], mark = one('详情-来源标', { kind: sourceName(id) }); mark.dataset.源 = srcLetter(id); return pagedSheet(id, 'slip', '拿-线索 源-' + srcLetter(id), mark, sourceTitle(id), roundLabel(clueRound(id) || round)); }
 
   function markRole() {
@@ -2357,7 +2660,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       const ids = el.dataset.slip || el.dataset.叠;
       const u = ids ? unknownTo(ids.split(',')) : unknownTo(pageClues(detailPageData(byId[el.dataset.go])));
       el.classList.toggle('未知', u);
-      const tag = el.querySelector('.不知'); if (tag) { tag.replaceChildren(u ? clone('详情-不知情文字', { role: clean(st.role) }) : 乙集()); tag.title = tag.textContent; }
+      const tag = el.querySelector('.不知'); if (tag) { tag.replaceChildren(u ? clone('详情-不知情文字', { role: clean(st.role) }) : 乙集()); tag.dataset.提 = tag.textContent; }
     });
   }
   const flyFrom = (f, el) => {
@@ -2388,7 +2691,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     }
     // 返回时保留上一张的分页、筛选、叠卡展开和滚动现场；克隆节点仍由委托事件处理。
     detailSizeObserver.disconnect();
-    if (el.classList.contains('分页')) { if (back) { placeDetailControls(el); queueMicrotask(() => sizeClues(el)); } else drawDetail(el); detailSizeObserver.observe(el); }
+    if (el.classList.contains('分页')) { if (back) { placeDetailControls(el); queueMicrotask(() => { sizeClues(el); sizeLead(el); }); } else drawDetail(el); detailSizeObserver.observe(el); }
     backBtn.hidden = !history.length; markRole();
     const f = liftFrom; liftFrom = null;
     if (el.animate && !reduceMotion()) {
@@ -2440,20 +2743,23 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       drawDetail(panel); const content = panel.querySelector('.拿体'); content.scrollTop = 0;
       detailAnimate(content, control.dataset.页 ? `translateX(${keys.indexOf(control.dataset.页) > keys.indexOf(previous) ? 40 : -40}px)` : 'none'); return;
     }
+    const more = e.target.closest('.介开');
+    if (more) { const lead = more.closest('.拿介'), open = lead.classList.toggle('开'); more.setAttribute('aria-expanded', String(open)); more.textContent = detailText(open ? '收起' : '展开'); if (!open) lead.querySelector('.介体').scrollTop = 0; return; }
+    const rest = e.target.closest('[data-余]'); if (rest) { toggleRest(rest); return; }
     const stack = e.target.closest('[data-叠]'); if (stack) { toggleStack(stack); return; }
+    const clue = e.target.closest('[data-clue]'); if (clue) { liftFrom = clue.getBoundingClientRect(); openSlip(clueRef(clue.dataset.clue), +clue.dataset.r, true); return; }
     const from = e.target.closest('.小卡,.小历'); if (from) liftFrom = from.getBoundingClientRect();
     const a = e.target.closest('[data-go]'); if (a) { openDetail(a.dataset.go, true); return; }
     const f = e.target.closest('[data-focus]'); if (f) { closeDetail(); focusOn(f.dataset.focus); return; }
     const dg = e.target.closest('[data-daygo]'); if (dg) { openPage(dg.dataset.daygo, true); return; }
     const dy = e.target.closest('[data-day]'); if (dy) { closeDetail(); setAxis('day', days.indexOf(dy.dataset.day)); return; }
     const rd = e.target.closest('[data-round]'); if (rd) { closeDetail(); st.mode = 'round'; st.k = +rd.dataset.round; st.expanded.clear(); setAxis('round'); return; }
-    const s = e.target.closest('[data-slip]'); if (s) { const it = findItem(s.dataset.slip.split(',')); if (it) openSlip(it, +s.dataset.r, true); }
+    const s = e.target.closest('[data-slip]'); if (s) toggleClue(s);
   });
   body.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const t = e.target.closest('[role="button"]'); if (!t) return; e.preventDefault(); t.click();
   });
-  function findItem(ids) { const id = ids[0]; return D.C[id] ? clueRef(id) : null; }
   backBtn.onclick = () => {
     if (!history.length) return;
     const previous = history.pop(); show(previous.node, false, true);
@@ -2463,7 +2769,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   // 隐藏时不量卡；显示、容器变宽及字体就绪后再定高。观察框而非卡，避免卡高反馈循环。
   const detailSizeObserver = new ResizeObserver(() => {
     const panel = detail.querySelector('.拿.分页:not(.详情残影)');
-    if (panel && !detail.hidden) sizeClues(panel);
+    if (panel && !detail.hidden) { sizeClues(panel); sizeLead(panel); panel.querySelectorAll('.线索铺').forEach(placeClue); }
   });
   addEventListener('resize', () => {
     clearTimeout(detailResize); detailResize = setTimeout(() => {
@@ -2485,6 +2791,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     async 拿起来看(id) {
       if (Object.hasOwn(D.C, id)) openSlip(clueRef(id), clueRound(id));
       else if (Object.hasOwn(byId, id)) openDetail(id);
+      else if (/^B\d+$/.test(id) && +id.slice(1) >= 1 && +id.slice(1) <= D.N) openBrief(+id.slice(1)); // B＋回次：这一回的近况
       else throw new RangeError(String(id));
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       await Promise.all(detail.getAnimations({ subtree: true }).map(a => a.finished.catch(() => {})));
@@ -2495,68 +2802,131 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   // ---------- 11：模式切换 ----------
   let boardSnapshot = null, returningBoard = false;
   const boardPosition = () => ({ axis: st.axis, k: st.k, day: st.day, mode: st.mode, center: st.center });
+  // 换板前记下离开时的样子：缩放和平移、每张卡的位置、选中的卡
   function rememberBoard() {
     const position = boardPosition();
-    if (boardSnapshot && !returningBoard && Object.keys(position).some(key => position[key] !== boardSnapshot[key])) st.boardHistory.push({ ...boardSnapshot, sel: st.sel, selectedCard: st.nodes.find(n => n.key === st.sel) });
+    if (boardSnapshot && !returningBoard && Object.keys(position).some(key => position[key] !== boardSnapshot[key])) st.boardHistory.push({ ...boardSnapshot, sel: st.sel, selectedCard: st.nodes.find(n => n.key === st.sel),
+      look: { view: { ...st.view }, places: new Map(st.nodes.map(n => [n.key, { x: n.x, y: n.y }])), off: offKey(), width: innerWidth, height: innerHeight } });
     boardSnapshot = { ...position, expanded: new Set(st.expanded), spreadCounts: new Map(st.spreadCounts) };
   }
   function returnBoard() {
     const previous = st.boardHistory.pop(); if (!previous) return;
-    const { expanded, spreadCounts, sel, selectedCard, ...position } = previous;
-    Object.assign(st, position, { expanded: new Set(expanded), spreadCounts: new Map(spreadCounts) }); returningBoard = true;
+    const { expanded, spreadCounts, sel, selectedCard, look, ...position } = previous;
+    Object.assign(st, position, { expanded: new Set(expanded), spreadCounts: new Map(spreadCounts) }); returningBoard = true; returnTo = look;
     try { setAxis(st.axis, st.day); } finally { returningBoard = false; }
-    if (selectedCard?.kind === 'slip' && !st.nodes.some(n => n.key === sel)) {
+    if (selectedCard?.kind === 'slip' && !st.nodes.some(n => n.key === sel) && !st.off.has('线索')) {
       delete selectedCard.home; st.nodes.push(selectedCard); cardLayer.appendChild(selectedCard.el); place(selectedCard); applyRole(); fit();
     }
     setSelection(st.nodes.some(n => n.key === sel) ? sel : null);
     if (boardBack.hidden) $('板题').focus({ preventScroll: true });
   }
-  const boardBack = one('模式-返回'); boardBack.onclick = returnBoard; $('回本回').before(boardBack); $('板题').tabIndex = -1;
+  const boardBack = $('板返回'); boardBack.onclick = returnBoard;
   function focusOn(id) { st.mode = 'entity'; st.center = id; setAxis('round'); }
   function setAxis(axis, di) {
     st.axis = axis; if (axis === 'day' && di >= 0) st.day = di;
     const slider = $('回次'); slider.min = 1;
     slider.max = axis === 'day' ? days.length : D.N; slider.value = axis === 'day' ? st.day + 1 : st.k;
     slider.setAttribute('aria-label', 乙文(axis === 'day' ? '模式-游戏日名' : '模式-回次名'));
-    $('按回次').setAttribute('aria-pressed', String(axis === 'round')); $('按日').setAttribute('aria-pressed', String(axis === 'day')); render();
+    $('按回次').setAttribute('aria-pressed', String(axis === 'round')); $('按日').setAttribute('aria-pressed', String(axis === 'day')); drawKinds(); render();
   }
-  function boardObjectRemainder() {
-    const visible = new Set(st.nodes.filter(n => n.kind === 'obj').map(n => n.ref.id));
-    const candidates = st.axis === 'day' ? [...new Set(D.T.filter(p => p.d === days[st.day]).flatMap(pageObjs))].filter(id => !isPC(id)) : st.mode === 'round' ? D.O.filter(o => (o.g || []).some(g => g.r === st.k)).map(o => o.id) : [];
-    return candidates.filter(id => !visible.has(id));
+
+  // ---------- 左上角的板：现在是哪块板、它的介绍、常用按钮、板上有哪些卡 ----------
+  const panel = $('图板'), panelList = $('板列');
+  // 手机上先收成一行标题，不占板面；宽屏先打开
+  let panelOpen = innerWidth >= 760, listOpen = false;
+  function syncPanel() {
+    panel.classList.toggle('折', !panelOpen); $('板身').hidden = !panelOpen; $('板折').setAttribute('aria-expanded', String(panelOpen));
+    $('板卡题').setAttribute('aria-expanded', String(listOpen)); panelList.hidden = !listOpen; updateReset();
   }
-  function showObjectRemainder() {
-    const ids = boardObjectRemainder(); if (!ids.length) return;
-    const button = one('模式-其他对象', { count: ids.length }); button.onclick = () => openBoardObjects(ids); $('板题').append(button);
+  $('板折').onclick = () => { panelOpen = !panelOpen; syncPanel(); };
+  $('板卡题').onclick = () => { listOpen = !listOpen; drawList(); syncPanel(); };
+  const roundOf = r => (r ? detailText('回次文字', { r }) : '');
+  const panelPart = (label, text, round) => fragment(one('图板-小题', { label, round: roundOf(round) }), paras(text));
+  function panelButton(id, run, values) { const b = one(id, values); b.onclick = run; return b; }
+  // 滑条右边那行字：拖着的时候就跟着换，松手才换板。宽度按这条轴上最长的一个定死，字换长换短时滑条不会跟着伸缩
+  const axisName = $('回名'), axisRuler = document.createElement('canvas').getContext('2d');
+  const axisText = v => { const text = st.axis === 'day' ? days[v - 1] : roundLabel(v); return st.axis === 'day' || st.mode === 'round' ? text : clone('模式-截至回次', { round: text }).textContent; };
+  function showAxis(v) { axisName.textContent = axisText(v); $('回次').setAttribute('aria-valuetext', axisName.textContent); }
+  function sizeAxis() {
+    const style = getComputedStyle(axisName); axisRuler.font = style.font; let widest = 0;
+    for (let v = +$('回次').max; v > 0; v--) widest = Math.max(widest, axisRuler.measureText(axisText(v)).width);
+    axisName.style.width = Math.ceil(widest + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)) + 1 + 'px';
   }
   function updateHeader() {
-    const previous = st.boardHistory.at(-1), latest = st.axis === 'round' && st.mode === 'round' && st.k === D.N;
-    boardBack.hidden = !previous || (!latest && previous.axis === 'round' && previous.mode === 'round' && previous.k === D.N);
-    const t = $('板题');
+    boardBack.hidden = !st.boardHistory.length;
+    const latest = st.mode === 'round' && st.k === D.N, trail = $('板径'), title = $('板题'), intro = $('板介'), buttons = $('板钮');
+    const home = panelButton('模式-回到最新回', () => { st.mode = 'round'; st.k = D.N; st.expanded.clear(); setAxis('round'); }, { r: D.N });
+    intro.className = '板介';
     if (st.axis === 'day') {
-      const d = days[st.day], n = D.T.filter(p => p.d === d).length;
-      t.replaceChildren(clone('模式-日板头', { date: d, count: n })); $('回本回').hidden = false; $('回名').textContent = d; $('回次').value = st.day + 1; showObjectRemainder(); return;
+      const d = days[st.day];
+      trail.textContent = [乙文('模式-游戏日名'), D.calendar].filter(Boolean).join('　'); title.textContent = d;
+      intro.replaceChildren(clone('图板-日说明', { count: D.T.filter(p => p.d === d).length })); buttons.replaceChildren(home);
+    } else if (st.mode === 'round') {
+      const ds = roundDays[st.k];
+      trail.textContent = latest ? D.now : ds ? dayRange(ds) : 乙文('详情-无日期'); title.textContent = roundLabel(st.k);
+      if (latest) { intro.classList.add('限'); intro.replaceChildren(paras(D.gist)); }
+      else intro.replaceChildren(clone('图板-回说明', { stories: D.S.filter(s => (s.g || []).some(g => +g.r === st.k)).length, clues: Object.keys(D.C).filter(id => clueRound(id) === st.k).length }));
+      buttons.replaceChildren(panelButton(latest ? '模式-近况钮' : '模式-本回钮', () => openBrief(st.k)), ...(latest ? [] : [home]));
+    } else {
+      const c = byId[st.center];
+      trail.replaceChildren(clone('图板-中心类', { kind: c.kind === 'story' ? [乙文('详情-故事线'), c.c].join('·') : c.u || c.t, r: st.k })); title.textContent = c.n;
+      const note = st.first !== null ? one('图板-未出现', { r: st.k, first: st.first }) : st.empty ? one('图板-没有线索', { r: st.k }) : null;
+      intro.replaceChildren(...[note, panelPart(detailText(c.kind === 'story' ? '开端' : '介绍'), c.kind === 'story' ? c.st : c.x, c.kind === 'story' ? c.sr : null), panelPart(detailText('近况'), c.rt, c.rr)].filter(Boolean));
+      buttons.replaceChildren(panelButton('图板-详情钮', () => { liftFrom = panel.getBoundingClientRect(); openDetail(c.id); setSelection(null); }),
+        ...(st.first !== null ? [panelButton('图板-跳首现', () => { st.k = st.first; st.expanded.clear(); render(); }, { first: st.first })] : []), home);
     }
-    const ds = roundDays[st.k];
-    if (st.mode === 'round') {
-      const hint = st.k === D.N ? document.createTextNode(D.now) : ds ? clone('模式-游戏日期', { date: dayRange(ds) }) : clone('模式-本回说明');
-      const button = one(st.k === D.N ? '模式-近况钮' : '模式-本回钮'); button.id = '近况钮';
-      const header = clone('模式-回次板头', { round: roundLabel(st.k) });
-      header.querySelector('[data-slot="hint"]').replaceChildren(hint); header.querySelector('[data-slot="button"]').replaceWith(button);
-      t.replaceChildren(header);
-    } else if (st.first !== null) {
-      const header = clone('模式-中心未出现', { name: byId[st.center].n, r: st.k, first: st.first });
-      header.querySelector('.跳首现').onclick = () => { st.k = st.first; st.expanded.clear(); render(); };
-      t.replaceChildren(header);
-    } else t.replaceChildren(clone(st.empty ? '模式-中心空板头' : '模式-中心板头', { name: byId[st.center].n, r: st.k }));
-    $('回本回').hidden = st.mode === 'round' && st.k === D.N;
-    $('回名').replaceChildren(st.mode === 'round' ? document.createTextNode(roundLabel(st.k)) : clone('模式-截至回次', { round: roundLabel(st.k) }));
-    $('回次').value = st.k; showObjectRemainder();
-    const nb2 = $('近况钮'); if (nb2) nb2.onclick = () => openBrief(st.k);
+    const at = st.axis === 'day' ? st.day + 1 : st.k; $('回次').value = at; showAxis(at); sizeAxis();
+    if (!st.nodes.length) intro.prepend(one('图板-空板'));
+    drawList(); syncPanel(); syncFixedControls();
   }
-  $('回本回').onclick = () => { st.mode = 'round'; st.k = D.N; st.expanded.clear(); setAxis('round'); };
+  // 名单：一行一张卡，按种类分组；收着的写在这一种的最后一行，点它就铺开。点一行等于点板上那张卡，指着一行板上那张卡就亮
+  function rowOf(n) {
+    const c = n.ref; let mark, name, note = '';
+    if (n.kind === 'stack') { mark = one('线索源标', { name: '' }); mark.dataset.源 = '叠'; name = 乙文('图板-收着的-' + (n.unit ?? (n.objects ? '对象' : '线索')), { count: n.more }); note = n.label || n.kind !== 'stack' ? '' : n.ref?.kind === 'story' && !n.older ? n.ref.n : ''; }
+    else if (n.kind === 'slip') { mark = one('线索源标', { name: '' }); mark.dataset.源 = srcLetter(c.c[0]); name = sourceTitle(c.c[0]); note = cluePreview(c, D.C[c.c[0]]); }
+    else if (n.kind === 'story') { mark = one('故事分类标'); mark.dataset.分类 = c.c; name = c.n; }
+    else if (n.kind === 'issue') { mark = one('图板-未解标'); name = c.n; }
+    else if (n.kind === 'page') { mark = null; name = c.l; note = c.h; }
+    else { mark = one('详情-组标'); mark.dataset.型 = 图标类型(c.t); mark.dataset.子类 = c.u; name = c.n; }
+    const row = one('图板-行', { name, note }); hide(row, 'note', !note); put(row, 'mark', fragment(mark)); row.dataset.key = n.key; return row;
+  }
+  function drawList() {
+    const cards = st.nodes.filter(n => !n.collapse), shown = cards.filter(n => n.kind !== 'stack');
+    $('板卡数').textContent = 乙文('图板-张数', { count: shown.length });
+    if (!listOpen) { panelList.replaceChildren(); return; }
+    const scroll = panel.scrollTop, issueKind = detailText('未决事项'), pageKind = detailText('时间段');
+    const kindOf = n => (n.center ? '' : n.kind === 'page' ? pageKind : n.kind === 'issue' || n.label === issueKind ? issueKind : nodeKind(n));
+    panelList.replaceChildren(...[pageKind, '故事线', issueKind, ...OBJECT_KINDS, '线索'].map(kind => {
+      const list = cards.filter(n => kindOf(n) === kind); if (!list.length) return null;
+      const box = one('图板-组', { kind, count: list.reduce((s, n) => s + (n.kind === 'stack' ? n.more : 1), 0) });
+      box.append(...list.filter(n => n.kind !== 'stack').map(rowOf), ...list.filter(n => n.kind === 'stack').map(rowOf)); return box;
+    }).filter(Boolean));
+    panel.scrollTop = scroll;
+  }
+  const rowNode = e => st.nodes.find(n => n.key === e.target.closest('.板行')?.dataset.key);
+  panelList.addEventListener('click', e => { const n = rowNode(e); if (n) { dropHover(); clickCard(n); } });
+  panelList.addEventListener('pointerover', e => { if (canHover(e)) setHover(rowNode(e)?.key ?? null); });
+  panelList.addEventListener('pointerleave', () => setHover(null));
+
+  // ---------- 显示的种类：关掉一种，板上和名单里都不摆；换板以后照旧 ----------
+  const kindBox = $('图筛列'), kindToggle = $('筛开');
+  function drawKinds() {
+    kindBox.replaceChildren(...KINDS.filter(kind => st.axis !== 'day' || OBJECT_KINDS.includes(kind)).map(kind => {
+      const b = one('图筛-钮', { kind }); b.dataset.kind = kind; b.setAttribute('aria-pressed', String(!st.off.has(kind))); if (kind === '故事线') b.dataset.提 = 乙文('图筛-故事线说明'); return b;
+    }));
+    kindToggle.classList.toggle('有关', st.off.size > 0);
+  }
+  function showKind(kind) { if (st.off.delete(kind)) drawKinds(); }
+  kindBox.addEventListener('click', e => {
+    const kind = e.target.closest('[data-kind]')?.dataset.kind; if (!kind) return;
+    st.off.has(kind) ? st.off.delete(kind) : st.off.add(kind); drawKinds(); render(); kindBox.querySelector('[data-kind="' + kind + '"]')?.focus({ preventScroll: true });
+  });
+  const toggleKinds = open => { kindBox.classList.toggle('开', open); kindToggle.setAttribute('aria-expanded', String(open)); };
+  kindToggle.onclick = () => toggleKinds(!kindBox.classList.contains('开'));
+  document.addEventListener('click', e => { if (!e.target.closest('.图筛')) toggleKinds(false); });
   const setK = k => { st.k = Math.max(1, Math.min(D.N, k)); st.expanded.clear(); render(); };
   const setDay = i => { st.day = Math.max(0, Math.min(days.length - 1, i)); render(); };
+  $('回次').addEventListener('input', e => showAxis(+e.target.value));
   $('回次').addEventListener('change', e => (st.axis === 'day' ? setDay(+e.target.value - 1) : setK(+e.target.value)));
   $('回次').addEventListener('keydown', e => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
@@ -2570,7 +2940,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   roleSel.addEventListener('change', () => { st.role = roleSel.value; applyRole(); drawLines(); setSelection(st.sel); });
 
   // ---------- 查名字 ----------
-  // 弹出的列表和图例：开时淡入加轻移 200 毫秒，收时 150 毫秒
+  // 弹出的列表和说明：开时淡入加轻移 200 毫秒，收时 150 毫秒
   function reveal(el, dy) {
     el._anim?.cancel(); el._anim = null;
     if (!el.hidden) return;
@@ -2859,6 +3229,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
     requestAnimationFrame(async () => {
       if (hit.kind === 'story' || hit.kind === 'obj') { focusOn(hit.target); openDetail(hit.target); return; }
       if (hit.kind === 'issue') { openDetail(hit.target); return; }
+      if (hit.kind === 'clue') showKind('线索');
       st.mode = 'round'; st.k = hit.r; st.expanded.clear();
       if (hit.kind === 'clue') D.S.forEach(s => { if (s.g.some(g => +g.r === hit.r && g.i.some(it => it.c.includes(hit.target)))) st.expanded.add(s.id); });
       if (hit.kind === 'clue' && !clueMentions(hit.target).length) st.expanded.add('unfiled:' + hit.r);
@@ -2924,10 +3295,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
   mobileSearch.addEventListener('change', () => { closeSearch(); });
   /* ==检索结束== */
 
-  // ---------- 13：图例 ----------
-  const legendBtn = $('图例钮'), legend = $('图例板');
+  // ---------- 13：说明：卡片、连线、操作三页 ----------
+  const legendBtn = $('说明钮'), legend = $('说明板');
   function buildLegend() {
-    legend.replaceChildren(clone('图例-板'));
+    legend.replaceChildren(clone('说明-板'));
     legend.querySelectorAll('[data-example]').forEach(el => {
       const d = el.dataset;
       let n;
@@ -2939,36 +3310,63 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.图例板,.角色名单,.顶,.
       else if (d.example === 'obj') n = { kind: 'obj', ref: { t: d.type, u: d.grade, n: d.name } };
       else if (d.example === 'page') n = { kind: 'page', ref: { d: d.day, h: d.period, l: d.location, s: Array.from({ length: +d.count }, () => ({ x: d.summary, o: [], g: [] })) } };
       else if (d.example === 'issue') n = { kind: 'issue', ref: { n: d.name, rr: D.N, rt: d.recent } };
-      // 六枚沿用图例原计数，只取格式类别标签，不读取战役里的真实名字。
+      // 六枚是六种来源的名字，只取格式类别标签，不读取战役里的真实名字。
       else n = { kind: 'stack', more: +d.count, legendNames: Object.values(srcName).slice(0, +d.count) };
       const card = el.querySelector('.卡'); card.className += ' ' + cardClass(n); card.append(cardContent(n));
       if (n.kind === 'stack') card._stack = n;
       if (d.state) card.classList.add(d.state);
     });
-    legend.querySelectorAll('.未知 .不知').forEach(tag => tag.replaceChildren(clone('图例-不知情')));
-    $('图例收').onclick = closeLegend;
+    legend.querySelectorAll('.未知 .不知').forEach(tag => tag.replaceChildren(clone('说明-不知情')));
+    $('说明收').onclick = closeLegend;
+    legend.querySelectorAll('[data-说页]').forEach(b => { b.onclick = () => legendPage(b.dataset.说页); }); legendPage('卡片');
+  }
+  function legendPage(name) {
+    legend.querySelectorAll('[data-说页]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.说页 === name)));
+    legend.querySelectorAll('[data-页体]').forEach(p => { p.hidden = p.dataset.页体 !== name; }); legend.scrollTop = 0; if (!legend.hidden) fitThumbs();
   }
   function fitThumbs() {
-    legend.querySelectorAll('.缩').forEach(z => {
+    legend.querySelectorAll('[data-页体]:not([hidden]) .缩').forEach(z => {
       const c = z.firstElementChild, cell = z.parentElement;
-      // 图例打开后才有可量宽度，先排小签再量缩略比例。
+      // 说明打开后才有可量宽度，先排小签再量缩略比例。
       if (c._stack) fillStackPreview(c, c._stack);
       z.style.setProperty('--s', Math.min(cell.clientWidth / c.offsetWidth, cell.clientHeight / c.offsetHeight, 0.5).toFixed(3));
     });
   }
   function openLegend() {
     legend._anim?.cancel(); legend._anim = null;
-    if (!legend.querySelector('.例栏')) buildLegend();
+    if (!legend.querySelector('.说头')) buildLegend();
     const was = legend.hidden; legend.hidden = false; fitThumbs(); legendBtn.setAttribute('aria-expanded', 'true');
-    if (was && !reduceMotion()) legend.animate([{ opacity: 0, translate: '0 -18px', rotate: '-2.4deg' }, { opacity: 1, translate: '0 0', rotate: '-.6deg' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (was && !reduceMotion()) legend.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
   }
   function closeLegend() { legendBtn.setAttribute('aria-expanded', 'false'); conceal(legend, 10); }
   legendBtn.onclick = () => (legend.hidden || legend._anim ? openLegend() : closeLegend());
   addEventListener('keydown', e => { if (e.key === 'Escape' && detail.hidden && !legend.hidden) closeLegend(); });
 
+
+  // ---------- 悬停说明：全页一种样子。写在 data-提 上；还写着 title 的，指到时换过来，不出浏览器自带的那种 ----------
+  // 鼠标停 0.35 秒才出，出在元素下面，放不下就出在上面；点下去、滚动、按 Esc、移开都收。最高半屏，多的省略。
+  {
+    const tip = document.createElement('div'); tip.className = '提示'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.append(tip);
+    let now = null, next = null, timer = 0;
+    const close = () => { clearTimeout(timer); now = next = null; tip.hidden = true; };
+    const find = t => { const el = t?.closest?.('[data-提],[title]'); if (el?.title) { el.dataset.提 = el.title; el.removeAttribute('title'); } return el; };
+    const open = el => {
+      if (!el.isConnected || !el.dataset.提) return; now = el; next = null; tip.textContent = el.dataset.提; tip.style.webkitLineClamp = ''; tip.hidden = false;
+      const line = parseFloat(getComputedStyle(tip).lineHeight) || 19, most = innerHeight * .5;
+      if (tip.scrollHeight > most) tip.style.webkitLineClamp = String(Math.max(1, Math.floor((most - 12) / line)));
+      const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let y = r.bottom + 8; if (y + h > innerHeight - 6) y = r.top - h - 8;
+      tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(6, y) + 'px';
+    };
+    document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const el = find(e.target); if (el === now || (el && el === next)) return; close(); if (el) { next = el; timer = setTimeout(() => open(el), 350); } });
+    document.addEventListener('pointermove', () => { if (now && !now.isConnected) close(); }, { passive: true });
+    document.addEventListener('pointerdown', close, true); document.addEventListener('wheel', close, { capture: true, passive: true }); document.addEventListener('scroll', close, true); document.documentElement.addEventListener('pointerleave', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); addEventListener('resize', close);
+    document.addEventListener('focusin', e => { const el = find(e.target); if (el && e.target.matches?.(':focus-visible')) { close(); open(el); } });
+    document.addEventListener('focusout', close);
+  }
   // ---------- 14：结尾 ----------
   const opening = openingCenter(document.documentElement.getAttribute('data-开板'), D);
-  if (opening) focusOn(opening); else render();
+  drawKinds(); if (opening) focusOn(opening); else render();
 })();
 
 </script>
