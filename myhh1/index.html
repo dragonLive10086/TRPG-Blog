@@ -41,6 +41,9 @@
   --详情高度7:18px;
   --详情最小高2:130px;
 
+  /* 动效的三档时长和两条曲线，用法见 21-动效.css。 */
+  --快:.16s;--中:.26s;--慢:.36s;--缓:cubic-bezier(.2,.8,.2,1);--缓出:cubic-bezier(.4,0,.6,1);
+
   --纸:#FFFFFF;
   --墨:#1D2227;
   --灰:#5B636C;
@@ -143,7 +146,7 @@ button,input,select{font:inherit;color:inherit}
 .卡:focus-visible{outline:2px solid var(--牌字);outline-offset:4px;box-shadow:0 0 0 3px var(--墨)}
 .钮,.角色按钮,#检索钮,.检索关闭{box-sizing:border-box;min-height:var(--钮高);padding:var(--钮内距);border-width:var(--钮边);border-style:solid;border-radius:var(--钮圆角);font:var(--钮字重) var(--钮字)/var(--钮行高) var(--无衬)}
 .名章,.名签,.全部签,.查询标签,.查询小块,.日签 .日,.小历,.展开钮{box-sizing:border-box;min-height:var(--签高);padding:var(--签内距);border-width:var(--签边);border-style:solid;border-radius:var(--签圆角);font:var(--签字重) var(--签字)/var(--签行高) var(--无衬)}
-.钮{background:var(--纸);color:var(--墨);border-color:color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent);cursor:pointer;transition:background-color .12s,border-color .12s,color .12s}
+.钮{background:var(--纸);color:var(--墨);border-color:color-mix(in srgb,var(--线) calc(var(--线不透明度) * 100%),transparent);cursor:pointer}
 .钮:hover{background:var(--悬停);border-color:var(--墨)}
 .钮:active{translate:0 1px}
 .钮[aria-pressed="true"],.钮[aria-expanded="true"]{background:var(--墨);color:var(--纸);border-color:var(--墨)}
@@ -169,7 +172,7 @@ button,input,select{font:inherit;color:inherit}
 .残影{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .线层{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 #卡层{position:absolute;left:0;top:0}
-.线层 path{fill:none;stroke:var(--故事线色);stroke-width:1.2;stroke-linecap:round;opacity:.55;transition:opacity .2s}
+.线层 path{fill:none;stroke:var(--故事线色);stroke-width:1.2;stroke-linecap:round;opacity:.55}
 .线层 path.次{stroke-dasharray:5 5}
 .线层 path.细{stroke:var(--细线色);stroke-width:1;opacity:.85}
 .线层 path.绳{stroke:var(--时间线色);stroke-width:1.5;opacity:.85}
@@ -181,7 +184,7 @@ button,input,select{font:inherit;color:inherit}
 .有选 .线层 path.细.亮{stroke-width:2}
 .有选 .线层 path.绳.亮{stroke-width:2.5}
 .有选 .线层 path.箭头.亮{opacity:1}
-.卡{position:absolute;left:0;top:0;width:var(--宽);background:var(--纸);color:var(--墨);font:400 var(--卡字)/var(--卡行高) var(--无衬);text-align:left;box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent);cursor:pointer;user-select:none;transition:opacity .2s ease-out,box-shadow .15s ease-out,translate .15s ease-out}
+.卡{position:absolute;left:0;top:0;width:var(--宽);background:var(--纸);color:var(--墨);font:400 var(--卡字)/var(--卡行高) var(--无衬);text-align:left;box-shadow:var(--影横) var(--影纵) var(--影糊) var(--影扩) color-mix(in srgb,var(--影色) calc(var(--影不透明度) * 100%),transparent),var(--影二横) var(--影二纵) var(--影二糊) var(--影二扩) color-mix(in srgb,var(--影二色) calc(var(--影二不透明度) * 100%),transparent);cursor:pointer;user-select:none}
 .卡:hover{translate:0 -2px}
 .卡:active{translate:0 0}
 .卡.提起{z-index:5;translate:0 -4px;cursor:grabbing}
@@ -494,7 +497,6 @@ button,input,select{font:inherit;color:inherit}
 .拿题 .源标.仅图{align-self:center;gap:0;font-size:var(--详情字号2);line-height:var(--详情行高3);color:inherit}
 .拿题 .源标.仅图::before{width:24px;height:var(--详情高度4)}
 @media (max-width:767px){.详情{padding:0;display:block}.拿.分页{width:100vw;height:100dvh;max-height:none;border-radius:0}.拿体{padding:14px 14px 28px}.拿头{flex-wrap:wrap}}
-@media (prefers-reduced-motion:reduce){.分页签条.就位 .分页线{transition:none}}
 /* 矮屏保留分页常驻，把本页控件交给内容区滚动；页头只占一行。 */
 @media (max-height:560px){
 .拿.分页 .拿体{min-height:var(--详情最小高2)}
@@ -643,7 +645,6 @@ button,input,select{font:inherit;color:inherit}
 .分页签条::-webkit-scrollbar{display:none}
 .分页签{flex:1 1 0;min-width:max-content;text-align:center;border:0;background:none;padding:var(--详情内距2);font:var(--详情字体1);color:var(--灰);cursor:pointer;white-space:nowrap}
 .分页线{position:absolute;bottom:0;left:0;width:0;height:var(--详情高度1);background:var(--墨);pointer-events:none}
-.分页签条.就位 .分页线{transition:left .22s cubic-bezier(.2,.7,.2,1),width .22s cubic-bezier(.2,.7,.2,1)}
 .分页签 .分页数{font:var(--详情字体2);margin-left:6px}
 .分页签:hover:not(:disabled){color:var(--墨)}
 .分页签[aria-selected=true]{color:var(--墨)}
@@ -939,6 +940,45 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
 .顶,.浮块,.图筛列.开{--牌字:var(--栏字,var(--板头字));--牌淡:var(--板头淡);color:var(--栏字,var(--板头字));background-color:var(--栏,var(--板头底))}
 .顶{background-image:var(--板头底图,none);background-size:100% 100%;background-repeat:no-repeat}
 .顶 .钮[aria-pressed="true"],.浮块 .钮[aria-pressed="true"],.图板 .钮[aria-pressed="true"]{color:var(--板头底)}
+/* 动效：同一种操作全页只有一种动法，时长只用三档（快、中、慢），曲线只用两条（缓、缓出），值在 01；做法和备团构件图鉴一致。
+   悬停　　　卡和牌上浮 2 像素、加影；一行的和按钮只换底色或边色。都是「快」。
+   展开收起　右边的小角转半圈；高度顺着变过去；周围的滑到新位置（慢）。
+   弹出　　　从略低、略小的样子浮上来（中）；收掉时淡出（快）。
+   换内容　　同一个框里换一批内容：淡入、上移 8 像素，一批依次错开（中）。
+   选中　　　选中的标记（色块、下划线）移过去（中）。
+   挪位置　　换板、复位、按钮缩放、铺开收起：慢；拖动和滚轮要跟手，不加过渡。
+   卡在板上的移动、收放时的高度由脚本 13-动效.js 逐帧做，时长也读这几个变量。 */
+@keyframes 文入{from{opacity:0;transform:translateY(8px)}}
+@keyframes 浮入{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes 幕入{from{opacity:0}}
+
+/* 悬停 */
+.卡{transition:opacity var(--中) ease-out,box-shadow var(--快) ease-out,translate var(--快) ease-out,outline-color var(--快)}
+.钮,.板圆,.板行,.分页签,.分页分类,.余摞,.刻,.名章,.名签,.日签 .日,.小历,.角色选项,.检索项,.查询标签,.查询小块{transition:background-color var(--快),border-color var(--快),color var(--快),box-shadow var(--快),translate var(--快)}
+.余摞:hover{translate:0 -2px}
+
+/* 连线：新画出来的淡入；指着、选中时变亮变淡都有过渡 */
+.线层 path{transition:opacity var(--中),stroke-width var(--快)}
+.线层 path.新线{animation:幕入 var(--中) ease-out backwards}
+.线层.换板 path.新线{animation-duration:var(--慢);animation-delay:var(--快)}
+
+/* 展开收起 */
+.板圆.折::before,.板卡题::after{transition:transform var(--中) var(--缓),margin var(--中) var(--缓)}
+
+/* 弹出和换内容 */
+.图板{animation:幕入 var(--慢) ease-out}
+.图底>.浮块{animation:浮入 var(--慢) var(--缓) backwards}
+.图底>.浮块:nth-child(2){animation-delay:.05s}
+.图底>.浮块:nth-child(3){animation-delay:.1s}
+.图底>.浮块:nth-child(n+4){animation-delay:.15s}
+.图筛列.开{animation:浮入 var(--中) var(--缓)}
+
+/* 选中的标记移过去 */
+.轴切{position:relative}
+.轴切 .钮{position:relative;z-index:1}
+.轴切.就位 .钮[aria-pressed="true"]{background:none;border-color:transparent}
+.轴切.就位::before{content:"";position:absolute;left:var(--块左);top:var(--块上);width:var(--块宽);height:var(--块高);border-radius:var(--钮圆角);background:var(--牌字);transition:left var(--中) var(--缓),width var(--中) var(--缓)}
+.分页签条.就位 .分页线{transition:left var(--中) var(--缓),width var(--中) var(--缓)}
 
 :root{--纸:#ECEAE4;--墨:#12141A;--灰:#5B5961;--金:#C23A2B;--牌底:#861F2B;--牌字:#F7F1EF;--牌淡:#E4C5CC;--烛光:#0E1420;--桌影:#050608;--深金:#A88A45;--故事线色:#A88A45;--细线色:#A6B5C5;--时间线色:#D7B968;--关系线色:#AEBBCA;--线:#96949A;--金边色:#96949A;--牌线:#A34751;--牌外线:#96949A;--牌边:#96949A;--未知纸:#DCDBD6;--关系墨:#ECEAE4;--委托:#9E2F2A;--调查:#2D5C7A;--事务:#4D6B4A;--关系:#8A6D2A;--栏:#101D30;--栏字:#FCF8F6;--悬停:#DBD9D4;--淡线:#CDCCC8;--板头字:#FCF8F6;--板头淡:#E4C5CC;--板头底:#101D30;--题影色:#861F2B;--滚基:#050608;--滚深基:#F7F1EF;--影色:#000000;--影二色:#000000;--常态晕色:#000000;--选晕色:#C23A2B;--金边:1px;--边厚:1px;--牌线宽:1px;--牌外线宽:1px;--牌边宽:1px;--圆角:0px;--故事圆角:0px;--牌圆角:0px;--切:3px;--牌切:3px;--选切:8px;--名字字距:0.4px;--故事字距:0.4px;--板头字距:0.4px;--影横:0px;--影纵:1px;--影糊:0px;--影扩:0px;--影二横:0px;--影二纵:0px;--影二糊:0px;--影二扩:0px;--常态晕宽:0px;--常态晕糊:0px;--选晕宽:0px;--选晕糊:0px;--故事线宽:1.2px;--线不透明度:1;--牌线不透明度:1;--影不透明度:0;--影二不透明度:0;--常态晕不透明度:0;--选晕不透明度:0;--关系线不透明度:0.85;--故事线不透明度:0.85;--题影不透明度:1;--衬:"Noto Serif SC","Source Han Serif SC","SimSun",serif;--正文字:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--朗读字:"KaiTi","STKaiti","Kaiti SC",serif;--边型:solid;--板头主图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%3E%3Cg%20transform%3D%22translate%281%201%29%20scale%28.4%29%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2258%22%20fill%3D%22%23B74036%22%20opacity%3D%220.13%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2250%22%20fill%3D%22%23B74036%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2249.5%22%20fill%3D%22none%22%20stroke%3D%22%23C66A5D%22%20stroke-opacity%3D%220.4%22%20stroke-width%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--板头底图:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%2050%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22head%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2224.718932842261324%22%20y1%3D%22-67.91470981712828%22%20x2%3D%22535.2810671577387%22%20y2%3D%22117.91470981712828%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23101D30%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23020306%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%2250%22%20fill%3D%22url%28%23head%29%22%2F%3E%3C%2Fsvg%3E");--底板纹理:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20560%20334%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22night%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22133.6%22%20r%3D%221%22%20gradientTransform%3D%22translate%28280%20133.6%29%20scale%28395.9797974644666%20283.4083978995683%29%20translate%28-280%20-133.6%29%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E1420%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22edges%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.017857142857142856%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.9571428571428572%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23050608%22%20stop-opacity%3D%221%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v1%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2210.135225065445582%22%20y1%3D%22-15.026089089121513%22%20x2%3D%22549.8647749345544%22%20y2%3D%22349.0260890891215%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.2975%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.14901960784313725%22%2F%3E%3Cstop%20offset%3D%220.3025%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v2%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%226.7758242562308055%22%20y1%3D%22344.43385437313486%22%20x2%3D%22553.2241757437691%22%20y2%3D%22-10.433854373134835%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.6575000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.66%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.1411764705882353%22%2F%3E%3Cstop%20offset%3D%220.6625%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22v3%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22-2.828823757332202%22%20y1%3D%22162.06320451774437%22%20x2%3D%22562.8288237573322%22%20y2%3D%22171.93679548225563%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.7675000000000001%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.77%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220.12549019607843137%22%2F%3E%3Cstop%20offset%3D%220.772%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%237A2A22%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22fade%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22280%22%20cy%3D%22183.7%22%20r%3D%221%22%20gradientTransform%3D%22translate%28280%20183.7%29%20scale%28395.9797974644666%20259.79103140793757%29%20translate%28-280%20-183.7%29%22%3E%3Cstop%20offset%3D%220.36%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%221%22%2F%3E%3Cstop%20offset%3D%220.85%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3Cmask%20id%3D%22veins%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23fade%29%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23night%29%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23edges%29%22%2F%3E%3Cg%20mask%3D%22url%28%23veins%29%22%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23v3%29%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23v2%29%22%2F%3E%3Crect%20width%3D%22560%22%20height%3D%22334%22%20fill%3D%22url%28%23v1%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--卡纸纹理:none;--名牌底纹:none;--故事线卡线饰:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%206%22%3E%3Cg%20fill%3D%22%23D7B968%22%3E%3Ccircle%20cx%3D%22226.5%22%20cy%3D%223%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22219.5%22%20cy%3D%223%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22212.5%22%20cy%3D%223%22%20r%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--板头左距:60px}</style></head>
 <body>
@@ -1299,12 +1339,12 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     $('角色选项-' + roleActive)?.scrollIntoView({ block: 'nearest' });
   }
   function closeRoleMenu(focus = false) {
-    roleMenu.hidden = true; roleSel.setAttribute('aria-expanded', 'false');
+    conceal(roleMenu, -4); roleSel.setAttribute('aria-expanded', 'false');
     if (focus) roleSel.focus();
   }
   function openRoleMenu() {
     roleActive = Math.max(0, roleNames.indexOf(roleSel.value));
-    roleMenu.hidden = false; roleSel.setAttribute('aria-expanded', 'true'); roleMenu.focus(); markRoleOption();
+    reveal(roleMenu, -14); roleSel.setAttribute('aria-expanded', 'true'); roleMenu.focus(); markRoleOption();
   }
   function chooseRole(i) {
     roleSel.value = roleNames[i]; roleSel.replaceChildren(clone(roleNames[i] ? '角色按钮姓名' : '角色按钮空名', { name: roleNames[i] }));
@@ -1723,24 +1763,16 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   }
 
   const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function render({ keepView = false } = {}) {
+  // source：新卡从哪一点散开；sink：离开的卡收进哪一摞
+  function render({ keepView = false, source = null, sink = null } = {}) {
     const selection = st.sel;
-    rememberBoard();
-    // 换板的动效：留下的卡从旧位置滑到新位置，新来的淡入，走掉的留在旧画布的残影里淡出
-    const animate = st.nodes.length > 0 && !reduceMotion();
-    const old = new Map(); let ghost = null;
-    if (animate) {
-      tweenId++;
-      const v = st.view;
-      st.nodes.forEach(n => old.set(n.key, { x: n.x * v.s + v.x, y: n.y * v.s + v.y }));
-      ghost = canvas.cloneNode(true);
-      ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-      ghost.className = '画布 残影'; ghost.querySelector('svg')?.remove();
-    }
+    const before = boardBefore();
+    settleCards(); settleView(); rememberBoard();
     const built = st.axis === 'day' ? buildDay(st.day, innerWidth) : st.mode === 'round' ? buildRound(st.k) : buildEntity(st.center, st.k), shownBoard = filterKinds(built, st.off);
     st.hover = null; st.nodes = shownBoard.nodes; st.edges = shownBoard.edges;
     const idx = new Map(st.nodes.map(n => [n.key, n]));
     st.edges = st.edges.filter(([a, b]) => idx.has(a) && idx.has(b));
+    lineLayer.classList.toggle('换板', !keepView);
     cardLayer.innerHTML = '';
     st.nodes.forEach(n => {
       const el = cardElement(n);
@@ -1766,41 +1798,15 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     updateHeader();
     applyRole();
     board.querySelectorAll('.新铺').forEach(el => el.classList.remove('新铺'));
-    ghost?.querySelectorAll('.新铺').forEach(el => el.classList.remove('新铺'));
     st.sel = null; // 换板时先收起补画，再画新板。
     drawLines();
     setSelection(keepView && idx.has(selection) ? selection : null);
-    if (restored) { stopView(); Object.assign(st.view, restored); applyView(); } else if (!keepView) fit();
-    // 对准组时取布局终点；tween 会暂时把现有节点移回动画起点。
-    const settled = keepView ? st.nodes.map(n => ({ ...n })) : undefined;
-    if (!animate) return settled;
-    const keep = new Set(st.nodes.map(n => n.key));
-    ghost.querySelectorAll('.卡').forEach(e => { if (keep.has(e.dataset.key)) e.remove(); });
-    board.insertBefore(ghost, canvas);
-    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' }).onfinish = () => ghost.remove();
-    const v = st.view, moves = [];
-    st.nodes.forEach(n => {
-      const o = old.get(n.key);
-      if (o) moves.push([n, (o.x - v.x) / v.s, (o.y - v.y) / v.s, n.x, n.y]);
-      else n.el.animate([{ opacity: 0, scale: 0.94 }, { opacity: getComputedStyle(n.el).opacity, scale: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
-    });
-    tween(moves, 320);
+    // 画面和卡都先摆到最后的样子，量完再从换之前的样子走过来；对准一组时要用终点位置，所以另存一份
+    const view = restored || (keepView ? null : st.nodes.length ? resetOverview() : null);
+    if (view) { stopView(); Object.assign(st.view, view); applyView(); }
+    const settled = st.nodes.map(n => ({ ...n }));
+    if (before) { boardAfter(before, { source, sink, view }); panelAfter(before); }
     return settled;
-  }
-  // 逐帧插值卡的位置并重画线，线一直连在卡上
-  let tweenId = 0;
-  function tween(moves, ms) {
-    if (!moves.length) return;
-    const id = ++tweenId, t0 = performance.now();
-    const at = e => { moves.forEach(([n, x0, y0, x1, y1]) => { n.x = x0 + (x1 - x0) * e; n.y = y0 + (y1 - y0) * e; place(n); }); paintFocus(); };
-    at(0);
-    const step = now => {
-      if (id !== tweenId) { at(1); return; }
-      const p = Math.min(1, (now - t0) / ms);
-      at(1 - Math.pow(1 - p, 3));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
   }
   // 键盘：空格只选中，回车拿起来看或操作一摞。
   cardLayer.addEventListener('keydown', e => {
@@ -1981,20 +1987,26 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   function drawLines() {
     const idx = new Map(st.nodes.map(n => [n.key, n]));
     const extra = supplementalRelations(st.nodes, st.edges, focusKey());
-    const defs = one('时序箭头').firstElementChild;
-    const paths = [...st.edges, ...extra].map(([a, b, t, supplement]) => {
+    if (!lineLayer.firstElementChild) lineLayer.append(one('时序箭头').firstElementChild);
+    // 已经画着的线只改走向，不重建：变亮变淡的过渡才接得上，挪卡时也省事
+    const old = new Map([...lineLayer.children].filter(el => el._line).map(el => [el._line, el])), used = new Map();
+    [...st.edges, ...extra].forEach(([a, b, t, supplement]) => {
       const A = idx.get(a), B = idx.get(b), ax = A.x, ay = A.y, bx = B.x, by = B.y;
       const cls = t === 'relation' ? (supplement ? '关 补' : '关') : t === 'rope' ? '绳' : A.kind === 'obj' || B.kind === 'obj' ? '细' : t === 'sub' ? '次' : '';
-      const el = one('板上连线').firstElementChild;
-      el.dataset.a = a; el.dataset.b = b; el.setAttribute('class', cls);
+      const base = [a, b, cls].join('|'), nth = used.get(base) ?? 0, key = base + '|' + nth; used.set(base, nth + 1);
+      let el = old.get(key); old.delete(key);
+      if (!el) {
+        el = one('板上连线').firstElementChild; el._line = key; el.dataset.a = a; el.dataset.b = b; el.setAttribute('class', (cls + ' 新线').trim());
+        el.addEventListener('animationend', () => el.classList.remove('新线'), { once: true });
+        if (t === 'rope') el.setAttribute('marker-mid', 'url(#时序)');
+        lineLayer.append(el);
+      }
       if (t === 'rope') {
         const mx = (ax + bx) / 2, my = (ay + by) / 2;
-        el.setAttribute('marker-mid', 'url(#时序)');
         el.setAttribute('d', 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' L' + bx.toFixed(1) + ' ' + by.toFixed(1));
       } else el.setAttribute('d', relationPath(A, B));
-      return el;
     });
-    lineLayer.replaceChildren(defs, ...paths);
+    old.forEach(el => el.remove());
   }
   function applyRole() {
     const slips = st.nodes.filter(n => n.kind === 'slip'); let unk = 0;
@@ -2047,6 +2059,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     if (!dock.height) { requestAnimationFrame(syncFixedControls); return; }
     document.documentElement.style.setProperty('--图底上', (innerHeight - dock.top) + 'px');
     document.documentElement.style.setProperty('--图板限高', Math.max(60, dock.top - panel.top - 12) + 'px');
+    placeAxisMark();
   }
   if (typeof ResizeObserver === 'function') {
     const dockObserver = new ResizeObserver(syncFixedControls);
@@ -2054,28 +2067,30 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   }
   addEventListener('resize', syncFixedControls);
   requestAnimationFrame(syncFixedControls);
-  function applyView() {
+  // inMotion：画面正在走，复位按钮等走完再算
+  function applyView(inMotion = false) {
     const s = st.view.s, big = s >= 0.5;
     canvas.style.setProperty('--名字章距', (big ? Math.max(26, 24.5 / s) : 26) + 'px');
     canvas.style.setProperty('--名字章热区', (big ? Math.max(25, 24.5 / s) : 25) + 'px');
-    canvas.style.transform = `translate(${st.view.x}px,${st.view.y}px) scale(${st.view.s})`; updateReset();
+    canvas.style.transform = `translate(${st.view.x}px,${st.view.y}px) scale(${st.view.s})`; if (!inMotion) updateReset();
   }
   // 视图平滑移过去（全览、放大缩小）；用户一动手就停
-  let viewAnim = 0, glideId = 0;
+  let viewAnim = 0, glideId = 0, viewTo = null;
   function animateView(t, ms) {
     const id = ++viewAnim;
     if (reduceMotion()) { Object.assign(st.view, t); applyView(); return; }
-    const from = { ...st.view }, t0 = performance.now();
+    const from = { ...st.view }, t0 = performance.now(); viewTo = { ...t };
     const step = now => {
       if (id !== viewAnim) return;
-      const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      const p = Math.max(0, Math.min(1, (now - t0) / ms)), e = 1 - Math.pow(1 - p, 3);
       st.view.x = from.x + (t.x - from.x) * e; st.view.y = from.y + (t.y - from.y) * e; st.view.s = from.s + (t.s - from.s) * e;
-      applyView();
-      if (p < 1) requestAnimationFrame(step);
+      if (p < 1) { applyView(true); requestAnimationFrame(step); } else { viewTo = null; applyView(); }
     };
     requestAnimationFrame(step);
   }
-  const stopView = () => { viewAnim++; glideId++; };
+  const stopView = () => { viewAnim++; glideId++; viewTo = null; };
+  // 又要换板了：上一次没走完的直接到终点，记下的才是那块板真正的样子
+  function settleView() { const t = viewTo; stopView(); if (t) { Object.assign(st.view, t); applyView(true); } }
   // 整块板放进屏幕：上面让开顶栏，下面让开底部浮块。左上角的板：手机上让在它下面；宽屏先试占满全宽，有卡压到板底下才往右让，一点一点试，取让得最少的。
   function visibleArea() {
     const phone = innerWidth < 760, panel = $('图板').getBoundingClientRect();
@@ -2102,24 +2117,26 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   }
   function fit(smooth) {
     if (!st.nodes.length) return;
-    const t = resetOverview();
-    if (smooth) animateView(t, 300); else { stopView(); Object.assign(st.view, t); applyView(); }
+    settleCards(); const t = resetOverview();
+    if (smooth) animateView(t, pace.slow); else { stopView(); Object.assign(st.view, t); applyView(); }
   }
   function updateReset() {
-    const target = resetOverview(), v = st.view;
-    const movedCard = st.nodes.some(n => n.home && (Math.abs(n.x - n.home.x) > 1 || Math.abs(n.y - n.home.y) > 1));
+    // 正在走的按终点算，按钮不会一路闪
+    const goal = new Map((moving || []).map(m => [m.n, { ...m.n, x: m.x1, y: m.y1 }])), nodes = st.nodes.map(n => goal.get(n) ?? n);
+    const target = resetOverview(nodes), v = viewTo ?? st.view;
+    const movedCard = nodes.some(n => n.home && (Math.abs(n.x - n.home.x) > 1 || Math.abs(n.y - n.home.y) > 1));
     $('适应').disabled = !st.sel && !movedCard && Math.abs(v.x - target.x) <= 1 && Math.abs(v.y - target.y) <= 1 && Math.abs(v.s - target.s) <= 0.001;
   }
   function resetBoard() {
-    stopView();
+    stopView(); settleCards();
     const target = resetOverview(st.nodes.map(n => n.home ? { ...n, ...n.home } : n));
     st.dragged.delete(boardKey());
-    const moves = st.nodes.filter(n => n.home).map(n => [n, n.x, n.y, n.home.x, n.home.y]);
+    const moves = st.nodes.filter(n => n.home).map(n => ({ n, x0: n.x, y0: n.y, x1: n.home.x, y1: n.home.y }));
     setSelection(null);
     if (reduceMotion()) {
-      moves.forEach(([n, , , x, y]) => { n.x = x; n.y = y; place(n); });
+      moves.forEach(({ n, x1, y1 }) => { n.x = x1; n.y = y1; place(n); });
       paintFocus(); Object.assign(st.view, target); applyView();
-    } else { tween(moves, 320); animateView(target, 320); }
+    } else { tween(moves, pace.slow); animateView(target, pace.slow); }
     updateReset();
   }
   function zoomTarget(f, cx, cy) {
@@ -2176,7 +2193,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!moved && Math.hypot(dx, dy) < 5) return;
-    moved = true;
+    if (!moved) settleCards(); moved = true;
     if (drag.card) {
       if (!drag.card.home) drag.card.home = { x: drag.card.x, y: drag.card.y };
       // 拖卡：上提 4px、加大阴影并跟随指针移动，连线同步更新
@@ -2206,8 +2223,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   };
   board.addEventListener('pointerup', end); board.addEventListener('pointercancel', end);
   board.addEventListener('wheel', e => { e.preventDefault(); stopView(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
-  $('放大').onclick = () => animateView(zoomTarget(1.25, innerWidth / 2, innerHeight / 2), 220);
-  $('缩小').onclick = () => animateView(zoomTarget(0.8, innerWidth / 2, innerHeight / 2), 220);
+  $('放大').onclick = () => animateView(zoomTarget(1.25, innerWidth / 2, innerHeight / 2), pace.mid);
+  $('缩小').onclick = () => animateView(zoomTarget(0.8, innerWidth / 2, innerHeight / 2), pace.mid);
   $('适应').onclick = resetBoard;
   function crossesLayoutBreakpoint(before, after) { return (before < 760) !== (after < 760); }
   let layoutWidth = innerWidth;
@@ -2274,9 +2291,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       if (drag?.card === n) setSelection(selectionBefore);
       if (n.collapse) { st.spreadCounts.delete(n.group); if (n.legacyKey) st.expanded.delete(n.legacyKey); }
       else st.spreadCounts.set(n.group, (st.spreadCounts.get(n.group) ?? 0) + 12);
-      const settled = render({ keepView: true });
+      const nodes = render({ keepView: true, source: n.collapse ? null : origin, sink: n.collapse ? n.group : null });
       const area = clearArea();
-      const nodes = settled || st.nodes;
       let target;
       if (n.collapse) {
         const stack = nodes.find(x => x.group === n.group && !x.collapse)
@@ -2295,7 +2311,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
         board.addEventListener('pointerdown', clear, { once: true, signal: cleanup.signal, capture: true });
         addEventListener('keydown', clear, { once: true, signal: cleanup.signal, capture: true });
       }
-      if (target) { stopView(); animateView(target, 300); }
+      if (target) { stopView(); animateView(target, pace.slow); }
       // 重摆后把键盘焦点交给同组剩余的一摞或收起卡。
       const next = st.nodes.find(x => x.group === n.group && !x.collapse) || st.nodes.find(x => x.group === n.group);
       next?.el.focus({ preventScroll: true });
@@ -2414,8 +2430,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   function toggleRest(more) {
     const panel = more.closest('.拿'), box = more.closest('.拿体'), open = more.getAttribute('aria-expanded') !== 'true', top = more.getBoundingClientRect().top;
     const opened = openedGroups(panel.dataset), key = more.parentElement.dataset.组名; opened[open ? 'add' : 'delete'](key); panel.dataset.铺开 = [...opened].join('|');
-    spreadRest(more, open).forEach(el => detailAnimate(el, 'translateY(-8px)'));
-    if (!open) box.scrollTop += more.getBoundingClientRect().top - top; // 收起以后这一条还在原来的高度，不用再往回找
+    reflow(box, () => { spreadRest(more, open); if (!open) box.scrollTop += more.getBoundingClientRect().top - top; }); // 收起以后这一条还在原来的高度，不用再往回找
   }
   // 和这一张同在一条线索里的次数多的排前面，先露出来的就是关系最近的
   function nearFirst(ids, groups) {
@@ -2477,17 +2492,18 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   }
   function closeClue(grid) { grid.querySelector(':scope>.线索开')?.remove(); grid.querySelector(':scope>.摘卡[data-slip][aria-expanded=true]')?.setAttribute('aria-expanded', 'false'); }
   function toggleClue(card) {
-    const grid = card.parentElement, was = card.getAttribute('aria-expanded') === 'true'; closeClue(grid); if (was) return;
-    const c = D.C[card.dataset.slip]; if (!c) return;
-    card.setAttribute('aria-expanded', 'true');
+    const grid = card.parentElement, box = card.closest('.拿体'), was = card.getAttribute('aria-expanded') === 'true', c = D.C[card.dataset.slip];
+    if (was || !c) { reflow(box, () => closeClue(grid)); return; }
     const panel = 乙装('详情-线索展开', {}, { text: paras(c.x), names: (c.w || []).length ? stamps(c.w) : detailNode('span', '详情无', detailText('无人')) });
     if (st.role && !(c.w || []).includes(st.role)) panel.querySelector('.开人').append(one('详情-不知情', { role: clean(st.role) }));
     const button = panel.querySelector('[data-clue]'); button.dataset.clue = card.dataset.slip; button.dataset.r = card.dataset.r;
-    card.after(panel); placeClue(grid); detailAnimate(panel, 'translateY(-8px)');
-    const box = card.closest('.拿体'), low = panel.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom;
-    if (low > 0) box.scrollBy({ top: Math.min(low + 16, card.getBoundingClientRect().top - box.getBoundingClientRect().top - 8), behavior: reduceMotion() ? 'auto' : 'smooth' });
+    let low = 0, high = 0; // 展开的那块超出下边多少、这张卡离上边多远：趁还没开始滑的时候量
+    reflow(box, () => { closeClue(grid); card.setAttribute('aria-expanded', 'true'); card.after(panel); placeClue(grid);
+      const view = box.getBoundingClientRect(); low = panel.getBoundingClientRect().bottom - view.bottom; high = card.getBoundingClientRect().top - view.top; });
+    if (low > 0) box.scrollBy({ top: Math.min(low + 16, high - 8), behavior: reduceMotion() ? 'auto' : 'smooth' });
   }
-  function toggleStack(stack) {
+  function toggleStack(stack) { reflow(stack.closest('.拿体'), () => switchStack(stack)); }
+  function switchStack(stack) {
     closeClue(stack.parentElement);
     const count = stack.querySelector('.叠数'), ids = stack.dataset.叠.split(',');
     if (stack.getAttribute('aria-expanded') === 'true') {
@@ -2635,7 +2651,6 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     if (open) lead.classList.remove('开'); const more = text.scrollHeight > text.clientHeight + 4; if (open && more) lead.classList.add('开');
     lead.classList.toggle('长', more); button.hidden = !more;
   }
-  const detailAnimate = (el, from = 'none') => { if (el?.animate && !reduceMotion()) el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' }); };
   function detailHeader(el) {
     const title = el.querySelector('.拿题'), mark = title.firstElementChild, note = title.querySelector('.拿注');
     if (mark.classList.contains('名') || mark.classList.contains('型标')) return;
@@ -2686,7 +2701,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       const rect = detail.getBoundingClientRect(); outgoing.classList.add('详情残影'); outgoing.setAttribute('aria-hidden', 'true'); outgoing.inert = true;
       outgoing.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
       Object.assign(outgoing.style, { position: 'absolute', left: (oldRect.left - rect.left) + 'px', top: (oldRect.top - rect.top) + 'px', width: oldRect.width + 'px', height: oldRect.height + 'px', margin: '0', pointerEvents: 'none' });
-      body.append(outgoing); const animation = outgoing.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${back ? 64 : -64}px)` }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      body.append(outgoing); const animation = outgoing.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${back ? 8 : -8}%) scale(.985)` }], { duration: pace.slow, easing: pace.out, fill: 'forwards' });
       animation.finished.catch(() => {}).finally(() => outgoing.remove());
     }
     // 返回时保留上一张的分页、筛选、叠卡展开和滚动现场；克隆节点仍由委托事件处理。
@@ -2695,9 +2710,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     backBtn.hidden = !history.length; markRole();
     const f = liftFrom; liftFrom = null;
     if (el.animate && !reduceMotion()) {
-      if (opening) detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-      if (f && opening) el.animate([{ transform: flyFrom(f, el), opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      else el.animate([{ transform: `translateX(${back ? -64 : 64}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      if (opening) detail.animate([{ opacity: 0 }, { opacity: 1 }], { duration: pace.mid, easing: 'ease-out' });
+      if (f && opening) el.animate([{ transform: flyFrom(f, el), opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: pace.slow, easing: pace.ease });
+      else if (opening) popIn(el);
+      else el.animate([{ transform: `translateX(${back ? -8 : 8}%) scale(.985)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: pace.slow, easing: pace.ease });
     }
     (backBtn.hidden ? closeBtn : backBtn).focus({ preventScroll: true });
   }
@@ -2722,7 +2738,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     };
     setSelection(null);
     if (reduceMotion() || !el || !el.animate) { done(); return; }
-    const opt = { duration: 220, easing: 'cubic-bezier(.4,0,.7,.2)', fill: 'forwards' };
+    const opt = { duration: pace.mid, easing: pace.out, fill: 'forwards' };
     closing = [detail.animate([{ opacity: 1 }, { opacity: 0 }], opt)];
     if (n) closing.push(el.animate([{ transform: 'none', opacity: 1 }, { transform: flyFrom(n.el.getBoundingClientRect(), el), opacity: 0.5 }], opt));
     const mine = closing;
@@ -2741,10 +2757,11 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       else if (control.dataset.回) panel.dataset.回 = control.dataset.回;
       else panel.dataset[control.dataset.类] = control.dataset.值;
       drawDetail(panel); const content = panel.querySelector('.拿体'); content.scrollTop = 0;
-      detailAnimate(content, control.dataset.页 ? `translateX(${keys.indexOf(control.dataset.页) > keys.indexOf(previous) ? 40 : -40}px)` : 'none'); return;
+      const side = control.dataset.页 ? Math.sign(keys.indexOf(control.dataset.页) - keys.indexOf(previous)) : 0;
+      enter(content.querySelectorAll('.组题,.段题,.回题,.铺>*,.余摞,.拿体>:not(:has(.铺))'), side ? { x: side * 36 } : undefined); return;
     }
     const more = e.target.closest('.介开');
-    if (more) { const lead = more.closest('.拿介'), open = lead.classList.toggle('开'); more.setAttribute('aria-expanded', String(open)); more.textContent = detailText(open ? '收起' : '展开'); if (!open) lead.querySelector('.介体').scrollTop = 0; return; }
+    if (more) { const lead = more.closest('.拿介'), text = lead.querySelector('.介体'), open = !lead.classList.contains('开'); if (!open) text.scrollTop = 0; fold(text, null, () => { lead.classList.toggle('开', open); more.setAttribute('aria-expanded', String(open)); more.textContent = detailText(open ? '收起' : '展开'); }); return; }
     const rest = e.target.closest('[data-余]'); if (rest) { toggleRest(rest); return; }
     const stack = e.target.closest('[data-叠]'); if (stack) { toggleStack(stack); return; }
     const clue = e.target.closest('[data-clue]'); if (clue) { liftFrom = clue.getBoundingClientRect(); openSlip(clueRef(clue.dataset.clue), +clue.dataset.r, true); return; }
@@ -2827,7 +2844,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     const slider = $('回次'); slider.min = 1;
     slider.max = axis === 'day' ? days.length : D.N; slider.value = axis === 'day' ? st.day + 1 : st.k;
     slider.setAttribute('aria-label', 乙文(axis === 'day' ? '模式-游戏日名' : '模式-回次名'));
-    $('按回次').setAttribute('aria-pressed', String(axis === 'round')); $('按日').setAttribute('aria-pressed', String(axis === 'day')); drawKinds(); render();
+    $('按回次').setAttribute('aria-pressed', String(axis === 'round')); $('按日').setAttribute('aria-pressed', String(axis === 'day')); placeAxisMark(); drawKinds(); render();
   }
 
   // ---------- 左上角的板：现在是哪块板、它的介绍、常用按钮、板上有哪些卡 ----------
@@ -2838,8 +2855,8 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     panel.classList.toggle('折', !panelOpen); $('板身').hidden = !panelOpen; $('板折').setAttribute('aria-expanded', String(panelOpen));
     $('板卡题').setAttribute('aria-expanded', String(listOpen)); panelList.hidden = !listOpen; updateReset();
   }
-  $('板折').onclick = () => { panelOpen = !panelOpen; syncPanel(); };
-  $('板卡题').onclick = () => { listOpen = !listOpen; drawList(); syncPanel(); };
+  $('板折').onclick = () => { panelOpen = !panelOpen; fold(panel, $('板身'), syncPanel, updateReset); };
+  $('板卡题').onclick = () => { listOpen = !listOpen; if (listOpen) drawList(); fold(panel, panelList, syncPanel, updateReset); if (listOpen) enter(panelList.querySelectorAll('.板行')); };
   const roundOf = r => (r ? detailText('回次文字', { r }) : '');
   const panelPart = (label, text, round) => fragment(one('图板-小题', { label, round: roundOf(round) }), paras(text));
   function panelButton(id, run, values) { const b = one(id, values); b.onclick = run; return b; }
@@ -2911,7 +2928,10 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   // ---------- 显示的种类：关掉一种，板上和名单里都不摆；换板以后照旧 ----------
   const kindBox = $('图筛列'), kindToggle = $('筛开');
   function drawKinds() {
-    kindBox.replaceChildren(...KINDS.filter(kind => st.axis !== 'day' || OBJECT_KINDS.includes(kind)).map(kind => {
+    const kinds = KINDS.filter(kind => st.axis !== 'day' || OBJECT_KINDS.includes(kind)), now = [...kindBox.children];
+    // 还是那几种就只改按下的样子，变色才有过渡
+    if (now.map(b => b.dataset.kind).join() === kinds.join()) now.forEach(b => b.setAttribute('aria-pressed', String(!st.off.has(b.dataset.kind))));
+    else kindBox.replaceChildren(...kinds.map(kind => {
       const b = one('图筛-钮', { kind }); b.dataset.kind = kind; b.setAttribute('aria-pressed', String(!st.off.has(kind))); if (kind === '故事线') b.dataset.提 = 乙文('图筛-故事线说明'); return b;
     }));
     kindToggle.classList.toggle('有关', st.off.size > 0);
@@ -2940,17 +2960,17 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
   roleSel.addEventListener('change', () => { st.role = roleSel.value; applyRole(); drawLines(); setSelection(st.sel); });
 
   // ---------- 查名字 ----------
-  // 弹出的列表和说明：开时淡入加轻移 200 毫秒，收时 150 毫秒
+  // 弹出的列表和说明：开时浮上来，收时淡出
   function reveal(el, dy) {
     el._anim?.cancel(); el._anim = null;
     if (!el.hidden) return;
     el.hidden = false;
-    if (!reduceMotion()) el.animate([{ opacity: 0, translate: `0 ${dy}px` }, { opacity: 1, translate: '0 0' }], { duration: 200, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    popIn(el, dy);
   }
   function conceal(el, dy) {
     if (el.hidden || el._anim) return;
     if (reduceMotion()) { el.hidden = true; return; }
-    const a = el._anim = el.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `0 ${dy}px` }], { duration: 150, easing: 'ease-in', fill: 'forwards' });
+    const a = el._anim = el.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `0 ${dy}px` }], { duration: pace.fast, easing: pace.out, fill: 'forwards' });
     a.onfinish = () => { if (el._anim !== a) return; el._anim = null; el.hidden = true; a.cancel(); };
   }
   // ==== 核对用纯函数：开始 ====
@@ -3190,7 +3210,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       return group;
     }) : [one(q.value.trim() ? '检索-空文字' : '检索-空标签', { query: q.value })]));
     list.hidden = !searchModel.active;
-    if (searchOpen) reveal(searchPopup, -6);
+    if (searchOpen) reveal(searchPopup, -14);
     q.setAttribute('aria-expanded', String(searchOpen));
   }
   function runSearch(start) {
@@ -3318,7 +3338,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     });
     legend.querySelectorAll('.未知 .不知').forEach(tag => tag.replaceChildren(clone('说明-不知情')));
     $('说明收').onclick = closeLegend;
-    legend.querySelectorAll('[data-说页]').forEach(b => { b.onclick = () => legendPage(b.dataset.说页); }); legendPage('卡片');
+    legend.querySelectorAll('[data-说页]').forEach(b => { b.onclick = () => { fold(legend, null, () => legendPage(b.dataset.说页)); enter(legend.querySelector('[data-页体]:not([hidden])').children); }; }); legendPage('卡片');
   }
   function legendPage(name) {
     legend.querySelectorAll('[data-说页]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.说页 === name)));
@@ -3336,7 +3356,7 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
     legend._anim?.cancel(); legend._anim = null;
     if (!legend.querySelector('.说头')) buildLegend();
     const was = legend.hidden; legend.hidden = false; fitThumbs(); legendBtn.setAttribute('aria-expanded', 'true');
-    if (was && !reduceMotion()) legend.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (was) popIn(legend);
   }
   function closeLegend() { legendBtn.setAttribute('aria-expanded', 'false'); conceal(legend, 10); }
   legendBtn.onclick = () => (legend.hidden || legend._anim ? openLegend() : closeLegend());
@@ -3356,15 +3376,151 @@ html,body,.板,.拿,.拿 *,.查单,.查询浮层,.说板,.角色名单,.顶,.浮
       if (tip.scrollHeight > most) tip.style.webkitLineClamp = String(Math.max(1, Math.floor((most - 12) / line)));
       const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight; let y = r.bottom + 8; if (y + h > innerHeight - 6) y = r.top - h - 8;
       tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = Math.max(6, y) + 'px';
+      if (canMove(tip)) tip.animate([{ opacity: 0, translate: '0 4px' }, {}], { duration: pace.fast, easing: 'ease-out' });
     };
     document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const el = find(e.target); if (el === now || (el && el === next)) return; close(); if (el) { next = el; timer = setTimeout(() => open(el), 350); } });
     document.addEventListener('pointermove', () => { if (now && !now.isConnected) close(); }, { passive: true });
     document.addEventListener('pointerdown', close, true); document.addEventListener('wheel', close, { capture: true, passive: true }); document.addEventListener('scroll', close, true); document.documentElement.addEventListener('pointerleave', close);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); }); addEventListener('resize', close);
-    document.addEventListener('focusin', e => { const el = find(e.target); if (el && e.target.matches?.(':focus-visible')) { close(); open(el); } });
+    // 键盘移到的：等卡和详情停下来再出，位置才对
+    document.addEventListener('focusin', e => { const el = find(e.target); if (el && e.target.matches?.(':focus-visible')) { close(); next = el; timer = setTimeout(() => open(el), reduceMotion() ? 0 : pace.slow + 200); } });
     document.addEventListener('focusout', close);
   }
-  // ---------- 14：结尾 ----------
+  // ---------- 动效：同一种操作全页只有一种动法 ----------
+  // 时长只用三档（快、中、慢），曲线只用两条，都写在样式的变量里，这里只读，不另写数。做法和备团构件图鉴一致。
+  // 新出现的　　　　淡入、上移 8 像素；一批一起出来时依次错开，最多错开 160 毫秒
+  // 收放一块　　　　高度顺着变过去，里面的淡入淡出，周围的从原来的位置滑到新位置
+  // 换一块板　　　　留下的卡滑过去；换回次、换天时新卡从一边进来、旧卡朝另一边退出；以卡为中心、铺开时新卡从那张卡散开，收起时收回那一摞
+  // 弹出的　　　　　从略低、略小的样子浮上来
+  const pace = (() => {
+    const css = getComputedStyle(document.documentElement), text = name => css.getPropertyValue(name).trim();
+    const ms = name => (parseFloat(text(name)) || 0) * (text(name).endsWith('ms') ? 1 : 1000);
+    return { fast: ms('--快'), mid: ms('--中'), slow: ms('--慢'), ease: text('--缓') || 'ease', out: text('--缓出') || 'ease' };
+  })();
+  const stagger = (i, step = 14) => Math.min(i * step, 160);
+  const canMove = el => !!el?.animate && !reduceMotion();
+  // 在滚动区里看得见的才动，几百张也不卡
+  const inSight = (r, view) => r.width > 0 && r.bottom > view.top - 40 && r.top < view.bottom + 40;
+  const ENTER = { x: 0, y: 8 };
+  function enter(els, { x, y } = ENTER) {
+    const list = [...els].filter(canMove); if (!list.length) return;
+    const view = { top: 0, bottom: innerHeight };
+    list.filter(el => inSight(el.getBoundingClientRect(), view)).forEach((el, i) => el.animate(
+      [{ opacity: 0, transform: `translate(${x || 0}px,${y || 0}px)` }, {}], { duration: pace.mid, delay: stagger(i), easing: pace.ease, fill: 'backwards' }));
+  }
+  // 改版面：原来就在的从旧位置滑到新位置，新出来的淡入。挪得比一屏还远的不长途滑行，当作新出来的
+  const MOVERS = '.详情组,.分段,.回区,.铺>*,.余摞';
+  function reflow(box, change) {
+    if (!canMove(box)) { change(); return; }
+    const all = [...box.querySelectorAll(MOVERS)], old = new Map(all.map(el => [el, el.getBoundingClientRect()]));
+    all.forEach(el => el.getAnimations().forEach(a => { if (a.constructor === Animation) a.cancel(); })); // 上一次没滑完的从现在的位置接着滑
+    change();
+    const view = box.getBoundingClientRect(), shift = new Map(), fresh = [];
+    [...box.querySelectorAll(MOVERS)].forEach(el => {
+      const was = old.get(el), now = el.getBoundingClientRect(), parent = shift.get(el.parentElement.closest(MOVERS));
+      if (!was) { fresh.push(el); return; }
+      const x = was.left - now.left, y = was.top - now.top; shift.set(el, { x, y });
+      const dx = x - (parent?.x ?? 0), dy = y - (parent?.y ?? 0); // 外面那一层挪过的不再算一遍
+      if (Math.abs(dx) + Math.abs(dy) < 1 || !inSight(now, view) && !inSight(was, view)) return;
+      if (Math.abs(dy) > view.height) { fresh.push(el); return; }
+      el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: pace.slow, easing: pace.ease });
+    });
+    enter(fresh.filter(el => !fresh.some(o => o !== el && o.contains(el))), { y: -8 });
+  }
+  // 收放一块：box 是变高变矮的框，part 是里面藏起来或露出来的那一段；收起时 part 留到走完再藏。连点时从现在的大小接着走
+  const folding = new WeakMap();
+  function fold(box, part, change, done) {
+    if (!canMove(box)) { change(); done?.(); return; }
+    const from = { w: box.offsetWidth, h: box.offsetHeight }; folding.get(box)?.stop();
+    change();
+    const to = { w: box.offsetWidth, h: box.offsetHeight }, hidden = !!part?.hidden, size = s => ({ width: s.w + 'px', height: s.h + 'px', maxWidth: 'none', maxHeight: s.h + 'px' });
+    if (Math.abs(from.w - to.w) + Math.abs(from.h - to.h) < 1) { done?.(); return; }
+    if (hidden) part.hidden = false;
+    box.style.overflow = 'hidden';
+    const run = box.animate([size(from), size(to)], { duration: pace.slow, easing: pace.ease });
+    const fade = part?.animate(hidden ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: hidden ? pace.fast : pace.mid, fill: 'both', easing: pace.ease });
+    const stop = () => { if (folding.get(box) !== job) return; folding.delete(box); run.cancel(); fade?.cancel(); box.style.overflow = ''; if (hidden) part.hidden = true; };
+    const job = { stop }; folding.set(box, job);
+    run.onfinish = () => { stop(); done?.(); };
+  }
+  // 弹出的板：浮上来
+  const popIn = (el, dy = 14) => { if (canMove(el)) el.animate([{ opacity: 0, translate: `0 ${dy}px`, scale: .97 }, { opacity: 1, translate: '0 0', scale: 1 }], { duration: pace.mid, easing: pace.ease }); };
+
+  // 换板：先记下换之前每张卡在哪、画面缩放到哪，换完再从那里走到新的样子。卡和画面一起走，所以离开的卡也留在同一张画布里
+  const PAGE_SHIFT = .08;
+  function boardBefore() {
+    if (reduceMotion()) return null;
+    const first = !st.nodes.length && !boardSnapshot, leaving = document.createElement('div');
+    leaving.className = '残影'; leaving.setAttribute('aria-hidden', 'true'); leaving.inert = true;
+    return { first, leaving, view: { ...st.view }, position: boardSnapshot, at: new Map(st.nodes.map(n => [n.key, { x: n.x, y: n.y }])), nodes: new Map(st.nodes.map(n => [n.key, n])), panel: $('图板').offsetHeight, title: $('板题').textContent };
+  }
+  // 新卡从哪里来：指定了一摞就从那一摞；换了中心就从那张卡；换回次、换天按先后从右边或左边进来；第一次打开从正中散开
+  function boardEntry(before, source) {
+    const was = before.position, at = key => before.at.get(key), node = id => st.nodes.find(n => n.ref?.id === id && (n.kind === 'obj' || n.kind === 'story'));
+    if (source) return { from: source };
+    if (before.first || !was) { const c = st.nodes.find(n => n.center); return { from: c ? { x: c.x, y: c.y } : { x: st.nodes.reduce((s, n) => s + n.x, 0) / st.nodes.length, y: st.nodes.reduce((s, n) => s + n.y, 0) / st.nodes.length } }; }
+    if (was.axis !== st.axis) return { side: st.axis === 'day' ? 1 : -1 };
+    if (was.center !== st.center) {
+      const card = node(st.center) || node(was.center); if (card) return { from: at(card.key) || { x: card.x, y: card.y } };
+      return { side: st.center ? 1 : -1 };
+    }
+    const step = st.axis === 'day' ? st.day - was.day : st.k - was.k;
+    return step ? { side: Math.sign(step) } : {};
+  }
+  function boardAfter(before, { source, sink, view }) {
+    if (!st.nodes.length && !before.nodes.size) return;
+    const { from, side } = st.nodes.length ? boardEntry(before, source) : {}, keep = new Set(st.nodes.map(n => n.key));
+    const to = sink && st.nodes.find(n => n.group === sink && !n.collapse), shift = (side || 0) * innerWidth * PAGE_SHIFT;
+    before.nodes.forEach((n, key) => { if (keep.has(key)) return; Object.assign(n, before.at.get(key)); place(n); n.el.classList.remove('新铺', '选中', '指着', '亮'); before.leaving.append(n.el); });
+    if (before.leaving.childNodes.length) {
+      canvas.prepend(before.leaving);
+      if (to) before.leaving.childNodes.forEach(el => el.animate([{}, { transform: `translate(${to.x - to.w / 2}px,${to.y - to.h / 2}px)`, scale: .9 }], { duration: pace.mid, easing: pace.ease, fill: 'forwards' }));
+      before.leaving.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: side ? `translateX(${-shift / before.view.s}px)` : 'none' }], { duration: side ? pace.slow : pace.mid, easing: pace.out, fill: 'forwards' }).finished.catch(() => {}).finally(() => before.leaving.remove());
+    }
+    const moves = []; let fresh = 0;
+    [...st.nodes].sort((a, b) => (from ? Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y) : a.x - b.x)).forEach(n => {
+      const was = before.at.get(n.key);
+      if (was) { if (Math.abs(was.x - n.x) + Math.abs(was.y - n.y) > .5) moves.push({ n, x0: was.x, y0: was.y, x1: n.x, y1: n.y, wait: 0 }); return; }
+      const wait = stagger(fresh++, 8);
+      if (from || side) moves.push({ n, x0: from ? from.x : n.x + shift / (view?.s ?? st.view.s), y0: from ? from.y : n.y, x1: n.x, y1: n.y, wait });
+      n.el.animate([{ opacity: 0, scale: .9 }, {}], { duration: pace.mid, delay: wait, easing: pace.ease, fill: 'backwards' });
+    });
+    tween(moves, pace.slow);
+    if (view && !before.first) { Object.assign(st.view, before.view); applyView(true); animateView(view, pace.slow); }
+  }
+  // 左上角的板：换了一块板，标题和介绍跟着换，高度顺着变
+  function panelAfter(before) {
+    if (before.first || $('板题').textContent === before.title) return;
+    enter([document.querySelector('.板名'), $('板介'), $('板钮')]);
+    const h = panel.offsetHeight; if (Math.abs(h - before.panel) < 1 || folding.has(panel)) return;
+    const run = panel.animate([{ height: before.panel + 'px', maxHeight: before.panel + 'px' }, { height: h + 'px', maxHeight: h + 'px' }], { duration: pace.slow, easing: pace.ease });
+    run.onfinish = updateReset;
+  }
+  // 逐帧挪卡并重画线，线一直连在卡上；被打断时先一步走到终点
+  let tweenId = 0, moving = null;
+  function settleCards() {
+    tweenId++; const moves = moving; moving = null; if (!moves) return;
+    moves.forEach(({ n, x1, y1 }) => { n.x = x1; n.y = y1; place(n); });
+  }
+  function tween(moves, ms) {
+    settleCards(); if (!moves.length) return;
+    const id = tweenId, t0 = performance.now(), all = ms + Math.max(...moves.map(m => m.wait || 0)); moving = moves;
+    const at = t => { moves.forEach(({ n, x0, y0, x1, y1, wait = 0 }) => { const p = Math.max(0, Math.min(1, (t - wait) / ms)), e = 1 - Math.pow(1 - p, 3); n.x = x0 + (x1 - x0) * e; n.y = y0 + (y1 - y0) * e; place(n); }); drawLines(); };
+    at(0);
+    const step = now => {
+      if (id !== tweenId) return;
+      at(now - t0);
+      if (now - t0 < all) requestAnimationFrame(step); else { moving = null; paintFocus(); updateReset(); }
+    };
+    requestAnimationFrame(step);
+  }
+  // 底下「回次／游戏日」那块色块，跟着按下的按钮滑过去
+  function placeAxisMark() {
+    const box = document.querySelector('.轴切'), on = box.querySelector('[aria-pressed="true"]'); if (!on?.offsetWidth) return;
+    box.style.setProperty('--块左', on.offsetLeft + 'px'); box.style.setProperty('--块宽', on.offsetWidth + 'px'); box.style.setProperty('--块上', on.offsetTop + 'px'); box.style.setProperty('--块高', on.offsetHeight + 'px');
+    if (!box.classList.contains('就位')) requestAnimationFrame(() => box.classList.add('就位'));
+  }
+  // ---------- 15：结尾 ----------
   const opening = openingCenter(document.documentElement.getAttribute('data-开板'), D);
   drawKinds(); if (opening) focusOn(opening); else render();
 })();
